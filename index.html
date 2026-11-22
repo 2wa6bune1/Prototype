@@ -1,5 +1,6 @@
+<!-- 글쓰기 생각 지도 | 버전 1.6 최종본 | 첫 메인 노드 선택 화면 통일·시연 아이디어 타이핑·바로 생성 -->
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>글쓰기 생각 지도 · 1.5 최종본</title><meta name="description" content="질문에서 대화로 생각을 발전시키는 HCI 4조 프로토타입"><style>body{margin:0;padding:12px;background:light-dark(#ebeef3,#14151a);color-scheme:light dark}#writing-map-demo{width:100%;max-width:1600px;margin:auto}@media(max-width:500px){body{padding:0}#writing-map-demo{border-radius:0}}</style></head><body>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>글쓰기 생각 지도 · 1.6 최종본</title><meta name="description" content="질문에서 대화로 생각을 발전시키는 HCI 4조 프로토타입"><style>body{margin:0;padding:12px;background:light-dark(#ebeef3,#14151a);color-scheme:light dark}#writing-map-demo{width:100%;max-width:1600px;margin:auto}@media(max-width:500px){body{padding:0}#writing-map-demo{border-radius:0}}</style></head><body>
 <div id="writing-map-demo" lang="ko">
   <style>
     #writing-map-demo{color-scheme:light dark;--wm-bg:light-dark(#f8f7f3,#191c1a);--wm-paper:light-dark(#fffefa,#242824);--wm-ink:light-dark(#28392f,#e6ece3);--wm-dim:light-dark(#667167,#acb7aa);--wm-line:light-dark(#dedfd6,#444d43);--wm-soft:light-dark(#ecefe7,#30382f);--wm-green:light-dark(#345e46,#a4c7a8);--wm-on:light-dark(#fffefa,#1c2b20);--wm-tint:light-dark(#edf3e9,#2c3c2e);--wm-gold:light-dark(#806025,#dec58a);--wm-shadow:light-dark(#24382c17,#00000040);font-family:Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14px;line-height:1.55;color:var(--wm-ink);position:relative;background:var(--wm-bg);min-height:740px;isolation:isolate;overflow:hidden;border-radius:14px}
@@ -41,6 +42,10 @@
     #writing-map-demo .wm-develop-choice small{color:var(--wm-dim);font-size:11px}
     #writing-map-demo .wm-develop-choice span{font-size:12px;line-height:1.7;overflow-wrap:anywhere}
     #writing-map-demo .wm-develop-choice .wm-choice-source{font-size:11px;font-style:normal;line-height:1.55;color:var(--wm-dim);margin-top:auto}
+    #writing-map-demo .wm-develop-direct{cursor:default}
+    #writing-map-demo .wm-develop-direct label{display:flex;flex-direction:column;gap:8px;width:100%;flex:1;min-height:0}
+    #writing-map-demo .wm-develop-direct textarea{width:100%;min-height:85px;flex:1;resize:vertical;font-size:14px;line-height:1.6}
+    #writing-map-demo .wm-develop-direct .wm-btn{align-self:flex-end;margin-top:auto}
     @media(max-width:560px){#writing-map-demo .wm-develop-choices{grid-template-columns:1fr}#writing-map-demo .wm-develop-choice{min-height:0}}
     #writing-map-demo .wm-eval-method{display:block;margin-top:6px;color:var(--wm-dim);font-size:11px}
     #writing-map-demo .wm-method-reference{margin:22px 0 8px;padding:12px;border:1px solid var(--wm-line);border-radius:8px;font-size:12px;line-height:1.9;color:var(--wm-dim)}
@@ -191,6 +196,30 @@
     #writing-map-demo .wm-sources button{font-size:10px;padding:3px 7px;border:1px solid var(--wm-line);background:transparent;border-radius:5px;max-width:100%;white-space:normal;text-align:left}
     #writing-map-demo .wm-form-stack{display:grid;gap:15px}
     #writing-map-demo .wm-form-stack label{font-size:12px;display:grid;gap:6px}
+    #writing-map-demo .wm-main-idea-options{display:grid;grid-template-columns:1fr;grid-auto-rows:112px;gap:8px;padding:8px 20px 10px;overflow:auto;flex:1;min-height:0}
+    #writing-map-demo .wm-main-idea-option{display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-content:start;gap:3px;width:100%;min-height:0;padding:9px 12px;border:1px solid var(--wm-line);border-radius:10px;background:var(--wm-bg);color:var(--wm-ink);text-align:left;white-space:normal;overflow:hidden}
+    #writing-map-demo .wm-main-idea-option:hover:not(:disabled),#writing-map-demo .wm-main-idea-option:focus-visible:not(:disabled){border-color:var(--wm-green);background:var(--wm-tint)}
+    #writing-map-demo .wm-main-idea-option:disabled{opacity:.55;cursor:not-allowed}
+    #writing-map-demo .wm-main-idea-option strong{font-size:13px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+    #writing-map-demo .wm-main-idea-option span{font-size:12px;line-height:1.45;color:var(--wm-dim);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+    #writing-map-demo .wm-main-idea-option small{font-size:10px;line-height:1.2;color:var(--wm-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #writing-map-demo .wm-main-idea-custom-option{grid-template-rows:minmax(0,1fr) auto;gap:5px;text-align:left}
+    #writing-map-demo .wm-main-idea-custom-option label{display:grid;grid-template-rows:auto minmax(0,1fr);gap:4px;min-height:0;font-size:12px}
+    #writing-map-demo .wm-main-idea-custom-option textarea{width:100%;min-height:0;height:100%;resize:none;padding:5px 7px;border:1px solid var(--wm-line);border-radius:6px;background:var(--wm-paper);font-size:12px;line-height:1.4}
+    #writing-map-demo .wm-main-idea-custom-option .wm-btn{justify-self:end;padding:4px 8px;font-size:11px}
+    #writing-map-demo .wm-main-idea-chat{display:flex;flex-direction:column;flex:1;min-height:0}
+    #writing-map-demo .wm-main-idea-seed{margin:15px 20px 0;padding:11px 13px;border:1px solid var(--wm-line);border-radius:9px;background:var(--wm-tint);font-size:13px;line-height:1.7}
+    #writing-map-demo .wm-main-idea-seed strong{display:block;margin-bottom:4px;color:var(--wm-green);font-size:11px}
+    #writing-map-demo .wm-main-idea-messages{padding:14px 20px;overflow:auto;flex:1;min-height:120px;scroll-behavior:smooth}
+    #writing-map-demo .wm-main-idea-composer{padding:10px 20px 16px;border-top:1px solid var(--wm-line);flex-shrink:0}
+    #writing-map-demo .wm-main-idea-compose-row{display:flex;align-items:stretch;gap:8px}
+    #writing-map-demo .wm-main-idea-composer textarea{flex:1;min-width:0;min-height:58px;max-height:120px;resize:vertical;width:auto;padding:9px 10px;border:1px solid var(--wm-border-strong);border-radius:8px;background:var(--wm-bg);font-size:14px;line-height:1.6}
+    #writing-map-demo .wm-main-idea-send{flex-shrink:0;align-self:stretch}
+    #writing-map-demo .wm-main-idea-composer .wm-dialog-footer{padding:9px 0 0;border-top:0}
+    #writing-map-demo .wm-main-idea-review{display:grid;gap:13px;padding:18px 20px;overflow:auto;flex:1;min-height:0}
+    #writing-map-demo .wm-main-idea-review label{display:grid;gap:6px;font-size:12px}
+    #writing-map-demo .wm-main-idea-review textarea{min-height:160px;resize:vertical}
+    @media(max-width:760px){#writing-map-demo .wm-main-idea-options{padding:8px 14px 10px}#writing-map-demo .wm-main-idea-seed{margin:12px 14px 0}#writing-map-demo .wm-main-idea-messages{padding:12px 14px}#writing-map-demo .wm-main-idea-composer{padding:9px 14px 13px}#writing-map-demo .wm-main-idea-review{padding:15px 14px}}
     #writing-map-demo .wm-confirm{margin-top:12px;padding:12px;background:var(--wm-soft);border-radius:8px;font-size:12px}
     #writing-map-demo .wm-toast{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);z-index:30;background:var(--wm-ink);color:var(--wm-paper);padding:10px 16px;border-radius:10px;font-size:12px;box-shadow:0 5px 20px var(--wm-shadow);max-width:90%;text-align:center;pointer-events:none}
     #writing-map-demo .wm-error{font-size:12px;color:var(--wm-gold);padding-top:7px}
@@ -227,6 +256,8 @@
     #writing-map-demo .wm-drag-slot{position:absolute;height:24px;border-top:3px solid var(--wm-green);border-radius:3px;background:transparent;color:var(--wm-green);font-size:11px;line-height:1;white-space:nowrap;text-align:center;padding-top:8px;transition:top .13s ease,left .13s ease}
     #writing-map-demo .wm-drag-slot::before,#writing-map-demo .wm-drag-slot::after{content:"";position:absolute;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--wm-green)}
     #writing-map-demo .wm-drag-slot::before{left:-3px}#writing-map-demo .wm-drag-slot::after{right:-3px}
+    #writing-map-demo .wm-drag-slot.wm-main-detach-slot{height:auto;min-height:32px;border:1px dashed var(--wm-gold);border-radius:9px;background:var(--wm-paper);color:var(--wm-gold);padding:8px;transform:translateY(-50%);box-shadow:0 4px 16px var(--wm-shadow)}
+    #writing-map-demo .wm-drag-slot.wm-main-detach-slot::before,#writing-map-demo .wm-drag-slot.wm-main-detach-slot::after{display:none}
     @media(pointer:coarse){#writing-map-demo .wm-pin-title .wm-unpin{min-width:44px;min-height:44px}}
     @media(prefers-reduced-motion:reduce){#writing-map-demo .wm-drag-layer *{transition:none!important}}
     /* Clearer, denser node cards and a rectangular contextual action menu. */
@@ -493,16 +524,13 @@
     #writing-map-demo .wm-hover-menu[data-side="left"] .wm-expand-submenu{left:auto;right:100%}
     #writing-map-demo .wm-expand-wrap.wm-expand-open .wm-expand-submenu{display:block}
     #writing-map-demo .wm-drag-target{outline:3px solid var(--wm-green);outline-offset:5px}
-    /* A red star marks feature behavior and question wording to revisit. */
-    #writing-map-demo{--wm-provisional:light-dark(#b42336,#ff8b93)}
-    #writing-map-demo .wm-provisional{color:var(--wm-provisional);font-weight:700}
-    #writing-map-demo .wm-hover-menu .wm-provisional{color:#ff9aa2}
-    #writing-map-demo .wm-hover-action.wm-provisional-action:hover,#writing-map-demo .wm-hover-action.wm-provisional-action:focus-visible{background:#472b37;border-color:#aa5669}
-    #writing-map-demo .wm-provisional-key{color:var(--wm-provisional);font-weight:700}
+    #writing-map-demo{--wm-danger:light-dark(#b42336,#ff8b93)}
     @media(max-width:760px){#writing-map-demo .wm-layout{display:flex;flex-direction:column;min-height:0}#writing-map-demo .wm-map{height:470px}#writing-map-demo .wm-sidebar-chat,#writing-map-demo .wm-pins-panel{position:relative;top:auto;left:auto;right:auto;max-height:0;height:0;min-height:0;overflow:hidden;border:0;padding:0;order:2}#writing-map-demo.wm-panels-visible .wm-sidebar-chat{width:100%;height:560px;max-height:560px;min-height:560px;border-top:1px solid var(--wm-line)}#writing-map-demo.wm-panels-visible .wm-pins-panel{width:100%;height:360px;max-height:360px;min-height:360px;order:3;border-top:1px solid var(--wm-line);padding:18px 20px 37px}#writing-map-demo .wm-expand-submenu{left:auto;right:0;top:100%}#writing-map-demo .wm-resize-handle{display:none}}
 
     /* Questions invite a reply; conversation cards hold the writer's developed ideas. */
     #writing-map-demo .wm-node[data-node-kind="main"]{border-radius:17px;background:var(--wm-paper)}
+    #writing-map-demo .wm-node[data-node-kind="main"] .wm-node-title{-webkit-line-clamp:2}
+    #writing-map-demo .wm-node-textbox .wm-node-idea{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;width:100%;flex:0 0 auto;margin-top:6px;color:var(--wm-dim);font-size:12px;line-height:1.55;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
     #writing-map-demo .wm-node[data-node-kind="question"]{border-radius:23px;border-style:dashed;border-color:light-dark(#6195cb,#8cb5e3);background:light-dark(#eef5ff,#26364b)}
     #writing-map-demo .wm-node[data-node-kind="question"]::before{background:light-dark(#3780cc,#84b9ef);opacity:.9}
     #writing-map-demo .wm-node[data-node-kind="question"] .wm-node-meta{color:light-dark(#155caa,#a6d2ff)}
@@ -524,12 +552,12 @@
     #writing-map-demo .wm-compose-actions .wm-compose-save{font-size:12px;white-space:normal}
     #writing-map-demo .wm-node.wm-sub-lifted{opacity:.35;transform:scale(1.04)}
     #writing-map-demo .wm-node.wm-sub-drop-target{outline:3px solid var(--wm-green);outline-offset:5px}
-    #writing-map-demo .wm-node.wm-sub-drop-invalid{outline-color:var(--wm-provisional)}
+    #writing-map-demo .wm-node.wm-sub-drop-invalid{outline-color:var(--wm-danger)}
     #writing-map-demo.wm-sub-dragging,#writing-map-demo.wm-sub-dragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
     #writing-map-demo .wm-sub-drag-ghost{border-color:light-dark(#4e91cd,#84b9ef);opacity:.95}
     #writing-map-demo .wm-sub-drag-ghost[data-kind="conversation"]{border-color:light-dark(#3b927b,#8ad4bd)}
     #writing-map-demo .wm-sub-drop-slot{position:absolute;z-index:1;max-width:min(250px,calc(100% - 16px));min-width:110px;padding:7px 10px;border:2px solid var(--wm-green);border-radius:8px;background:var(--wm-paper);color:var(--wm-green);font-size:12px;font-weight:600;line-height:1.4;text-align:center;box-shadow:0 5px 20px var(--wm-shadow);transform:translate(-50%,-50%);pointer-events:none;overflow-wrap:anywhere}
-    #writing-map-demo .wm-sub-drop-slot.wm-sub-drop-invalid{border-color:var(--wm-provisional);color:var(--wm-provisional)}
+    #writing-map-demo .wm-sub-drop-slot.wm-sub-drop-invalid{border-color:var(--wm-danger);color:var(--wm-danger)}
     #writing-map-demo .wm-conversation-list{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 0}
     #writing-map-demo .wm-conversation-list button{font-size:11px;padding:3px 7px;border:1px solid var(--wm-line);border-radius:6px;background:var(--wm-paper)}
     #writing-map-demo .wm-conversation-list button:hover{border-color:var(--wm-green);background:var(--wm-tint)}
@@ -539,8 +567,8 @@
   <section class="wm-home" data-ui="home">
     <div class="wm-home-space"><h1>26-2 HCI 이론 및 실습 4조 프로토타입</h1></div>
     <form class="wm-input-box" data-ui="start-form">
-      <label class="wm-small" for="wm-topic">주제, 아이디어 혹은 평가 기준 등을 입력해 주세요</label>
-      <textarea id="wm-topic" data-ui="topic-input" maxlength="2000" placeholder="주제, 아이디어, 평가 기준이나 탐색할 질문을 적어주세요." required></textarea>
+      <label class="wm-small" for="wm-topic">쓰고 싶은 주제나 처음 떠오른 생각, 또는 정해 둔 주장을 한 문장으로 적어 주세요</label>
+      <textarea id="wm-topic" data-ui="topic-input" maxlength="2000" placeholder="한 문장으로 적어 주세요." required></textarea>
       <div class="wm-input-bottom"><button type="submit" class="wm-btn wm-primary" data-ui="start-submit">생각 펼치기 <span aria-hidden="true">↗</span></button></div><div class="wm-error" data-ui="start-error" role="alert" hidden></div>
     </form>
     <div class="wm-example" role="group" aria-label="시연 과제 선택"><button type="button" class="wm-btn" data-action="scenario" data-scenario="essay" aria-pressed="false">초기 생각 발전 과제 예시 보기</button><button type="button" class="wm-btn" data-action="scenario" data-scenario="claim" aria-pressed="false">잠정적 주장 검토 과제 예시 보기</button></div>
@@ -549,17 +577,17 @@
   <section data-ui="workspace" hidden>
     <div class="wm-work-head"><div><h2></h2><p data-ui="workspace-sub"></p></div><div class="wm-work-actions"><button type="button" class="wm-btn" data-action="original">처음 입력</button><button type="button" class="wm-btn" data-action="home">다른 주제로 시작</button><button type="button" class="wm-btn" data-action="patch-notes">패치노트</button></div></div>
     <div class="wm-layout">
-      <div class="wm-map-wrap"><div class="wm-map" data-ui="map" role="region" tabindex="0" aria-label="생각 지도. 빈 곳을 우클릭하거나 Shift+F10을 눌러 메인 노드를 만드세요."><div class="wm-world" data-ui="world"><svg class="wm-links" data-ui="links" aria-hidden="true"></svg><div data-ui="nodes"></div></div><div class="wm-map-empty" data-ui="map-empty" hidden><span>우클릭을 하여 <span class="wm-provisional" title="용어 추후 수정 예정">메인 노드 *</span>를 생성하세요</span><span class="wm-touch-hint">터치 기기에서는 아래 버튼을 누르세요.</span><button type="button" class="wm-btn wm-touch-create" data-action="new-main">새 <span class="wm-provisional" title="용어 추후 수정 예정">메인 노드 *</span> 만들기</button></div></div><button type="button" class="wm-menu-backdrop" data-ui="menu-backdrop" data-action="close-menu" aria-label="노드 메뉴 닫기" hidden></button><div class="wm-orbit-layer" data-ui="menu-layer" hidden></div><div class="wm-drag-layer" data-ui="drag-layer" hidden></div><div class="wm-context-menu" data-ui="context-menu" role="menu" hidden><button type="button" role="menuitem" data-action="new-main">＋ 새 <span class="wm-provisional" title="용어 추후 수정 예정">메인 노드 *</span> 만들기</button></div><div class="wm-map-tools"><button type="button" class="wm-btn" data-action="zoom-out" aria-label="지도 축소">−</button><span class="wm-zoom" data-ui="zoom">100%</span><button type="button" class="wm-btn" data-action="zoom-in" aria-label="지도 확대">＋</button><button type="button" class="wm-btn" data-action="fit">전체 보기</button><button type="button" class="wm-btn" data-action="center">선택 <span class="wm-provisional" title="용어 추후 수정 예정">노드 *</span></button></div></div>
+      <div class="wm-map-wrap"><div class="wm-map" data-ui="map" role="region" tabindex="0" aria-label="생각 지도. 빈 곳을 우클릭하거나 Shift+F10을 눌러 메인 노드를 만드세요."><div class="wm-world" data-ui="world"><svg class="wm-links" data-ui="links" aria-hidden="true"></svg><div data-ui="nodes"></div></div><div class="wm-map-empty" data-ui="map-empty" hidden><span>우클릭을 하여 메인 노드를 생성하세요</span><span class="wm-touch-hint">터치 기기에서는 아래 버튼을 누르세요.</span><button type="button" class="wm-btn wm-touch-create" data-action="new-main">새 메인 노드 만들기</button></div></div><button type="button" class="wm-menu-backdrop" data-ui="menu-backdrop" data-action="close-menu" aria-label="노드 메뉴 닫기" hidden></button><div class="wm-orbit-layer" data-ui="menu-layer" hidden></div><div class="wm-drag-layer" data-ui="drag-layer" hidden></div><div class="wm-context-menu" data-ui="context-menu" role="menu" hidden><button type="button" role="menuitem" data-action="new-main">＋ 새 메인 노드 만들기</button></div><div class="wm-map-tools"><button type="button" class="wm-btn" data-action="zoom-out" aria-label="지도 축소">−</button><span class="wm-zoom" data-ui="zoom">100%</span><button type="button" class="wm-btn" data-action="zoom-in" aria-label="지도 확대">＋</button><button type="button" class="wm-btn" data-action="fit">전체 보기</button><button type="button" class="wm-btn" data-action="center">선택 노드</button></div></div>
       <aside class="wm-side" data-ui="side" aria-label="노드 대화와 모은 생각">
         <div class="wm-side-switch" role="tablist" aria-label="대화와 모은 생각">
           <button type="button" class="wm-side-tab" id="wm-side-pins-tab" data-ui="side-pins-tab" role="tab" aria-selected="true" aria-controls="wm-side-pins-panel" data-action="side-tab" data-tab="pins">📌 모은 생각 <span data-ui="pin-count">0개</span></button>
           <button type="button" class="wm-side-tab" id="wm-side-chat-tab" data-ui="side-chat-tab" role="tab" aria-selected="false" aria-controls="wm-side-chat-panel" data-action="side-tab" data-tab="chat" disabled>대화</button>
         </div>
-        <section class="wm-pins-panel" id="wm-side-pins-panel" data-ui="pins-panel" role="tabpanel" aria-labelledby="wm-side-pins-tab"><h3 class="wm-side-heading">📌 모은 생각 <span data-ui="pin-count">0개</span></h3><p class="wm-side-desc">이 글에 활용할 생각을 골라 순서를 정해요.</p><div class="wm-pin-list" data-ui="pin-list"></div><div class="wm-side-footer"><span class="wm-small" data-ui="pin-footnote">지도의 <span class="wm-provisional" title="용어 추후 수정 예정">노드 *</span>를 더블클릭해 모아 보세요.</span><button type="button" class="wm-btn wm-primary" data-action="outline" data-ui="outline-open">개요 정리 →</button></div><button type="button" class="wm-resize-handle" data-panel="pins" data-edge="width" aria-label="모은 생각 패널의 왼쪽 변을 끌어 가로 크기 조절" title="왼쪽 변을 좌우로 끌기 · 좌우 방향키로 조절"></button><button type="button" class="wm-resize-handle" data-panel="pins" data-edge="height" aria-label="모은 생각 패널의 아래 변을 끌어 세로 크기 조절" title="아래 변을 위아래로 끌기 · 상하 방향키로 조절"></button></section>
-        <section class="wm-sidebar-chat" id="wm-side-chat-panel" data-ui="chat-panel" role="tabpanel" aria-labelledby="wm-side-chat-tab"><div class="wm-pin-empty">대화할 <span class="wm-provisional" title="용어 추후 수정 예정">노드 *</span>를 선택하면<br>여기에 대화가 표시됩니다.</div><button type="button" class="wm-resize-handle" data-panel="chat" data-edge="width" aria-label="대화 패널의 오른쪽 변을 끌어 가로 크기 조절" title="오른쪽 변을 좌우로 끌기 · 좌우 방향키로 조절"></button><button type="button" class="wm-resize-handle" data-panel="chat" data-edge="height" aria-label="대화 패널의 아래 변을 끌어 세로 크기 조절" title="아래 변을 위아래로 끌기 · 상하 방향키로 조절"></button></section>
+        <section class="wm-pins-panel" id="wm-side-pins-panel" data-ui="pins-panel" role="tabpanel" aria-labelledby="wm-side-pins-tab"><h3 class="wm-side-heading">📌 모은 생각 <span data-ui="pin-count">0개</span></h3><p class="wm-side-desc">이 글에 활용할 생각을 골라 순서를 정해요.</p><div class="wm-pin-list" data-ui="pin-list"></div><div class="wm-side-footer"><span class="wm-small" data-ui="pin-footnote">지도의 노드를 더블클릭해 모아 보세요.</span><button type="button" class="wm-btn wm-primary" data-action="outline" data-ui="outline-open">개요 정리 →</button></div><button type="button" class="wm-resize-handle" data-panel="pins" data-edge="width" aria-label="모은 생각 패널의 왼쪽 변을 끌어 가로 크기 조절" title="왼쪽 변을 좌우로 끌기 · 좌우 방향키로 조절"></button><button type="button" class="wm-resize-handle" data-panel="pins" data-edge="height" aria-label="모은 생각 패널의 아래 변을 끌어 세로 크기 조절" title="아래 변을 위아래로 끌기 · 상하 방향키로 조절"></button></section>
+        <section class="wm-sidebar-chat" id="wm-side-chat-panel" data-ui="chat-panel" role="tabpanel" aria-labelledby="wm-side-chat-tab"><div class="wm-pin-empty">대화할 노드를 선택하면<br>여기에 대화가 표시됩니다.</div><button type="button" class="wm-resize-handle" data-panel="chat" data-edge="width" aria-label="대화 패널의 오른쪽 변을 끌어 가로 크기 조절" title="오른쪽 변을 좌우로 끌기 · 좌우 방향키로 조절"></button><button type="button" class="wm-resize-handle" data-panel="chat" data-edge="height" aria-label="대화 패널의 아래 변을 끌어 세로 크기 조절" title="아래 변을 위아래로 끌기 · 상하 방향키로 조절"></button></section>
       </aside>
     </div>
-    <footer class="wm-status"><div class="wm-legend"><span>▭ <span class="wm-provisional" title="용어 추후 수정 예정">메인 노드 *</span> · 아이디어</span><span>◇ <span class="wm-provisional" title="용어 추후 수정 예정">질문 노드 *</span> · 생각을 여는 질문</span><span>▣ <span class="wm-provisional" title="용어 추후 수정 예정">대화 노드 *</span> · 대화에서 정리한 생각</span><span>↕ <span class="wm-provisional" title="추후 수정 예정">전개 *</span></span><span>📌 더블클릭해 채택</span><span class="wm-provisional-key">* 빨간 표시: 추후 수정 예정</span></div><span data-ui="save-status">이 화면에서 작업 중</span></footer>
+    <footer class="wm-status"><div class="wm-legend"><span>▭ 메인 노드 · 아이디어</span><span>◇ 질문 노드 · 생각을 여는 질문</span><span>▣ 대화 노드 · 대화에서 정리한 생각</span><span>↕ 생각 잇기</span><span>📌 더블클릭해 글감으로 담기</span></div><span data-ui="save-status">이 화면에서 작업 중</span></footer>
   </section>
   <div class="wm-overlay" data-ui="overlay" hidden>
     <section class="wm-dialog" data-ui="dialog" role="dialog" aria-modal="true" aria-labelledby="wm-dialog-title"></section>
@@ -890,8 +918,8 @@
   if(!root||root.__initialized)return;root.__initialized=true;
   const $=s=>root.querySelector(s), ui=n=>$('[data-ui="'+n+'"]'), engine=window.WritingDemoEngine;
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const term=label=>'<span class="wm-provisional" title="용어 추후 수정 예정">'+esc(label)+' *</span>';
-  const fixed=label=>esc(label).replace(/(메인 노드|질문 노드|대화 노드|서브 노드|노드)/g,(_,word)=>term(word));
+  const term=label=>esc(label);
+  const fixed=label=>esc(label);
   const rstBasis={
     background:['배경 관계','핵심 생각을 이해하려면 먼저 알아야 할 배경을 짚어요'],
     circumstance:['상황 관계','생각을 해석할 시간과 상황을 밝혀요'],
@@ -997,7 +1025,7 @@
     },true);
     window.addEventListener('resize',()=>applyPanelSizes());
   }
-  let selectedScenario=null,typing=null,developChoices=null,conversationDraft=null,clickTimer=null;
+  let selectedScenario=null,typing=null,developChoices=null,conversationDraft=null,newMainDraft=null,clickTimer=null;
   let contextPosition=null,manualDrag=null,subDragSession=null,subDragInitialized=false,subDragClickSuppression=null;
   let positions={},newIds=new Set(),view={x:0,y:0,scale:1},drafts={},menuId=null,menuView=null;
   try{stored=migrate(JSON.parse(localStorage.getItem(storageKey)||localStorage.getItem('writing-map-gpt-demo-v6')||localStorage.getItem('writing-map-gpt-demo-v5')||localStorage.getItem('writing-map-gpt-demo-v4')||localStorage.getItem('writing-map-gpt-demo-v3')||localStorage.getItem('writing-map-gpt-demo-v2')||localStorage.getItem('writing-map-gpt-demo-v1')||'null'));if(!valid(stored))stored=null;}catch(e){stored=null;}
@@ -1061,13 +1089,19 @@
         if(n.fromChat&&n.origin==='ai')n.legacyAssistant=true;
       });
     }
+    if(!Array.isArray(s.mainChains)){
+      const mains=s.mainOrder.map(id=>s.nodes.find(n=>n.id===id)).filter(n=>n?.role==='main');
+      mains.forEach((n,index)=>{if(n.mainCreationDialogue&&!n.manualPosition)n.manualPosition={x:500,y:180+index*190};});
+      const linked=mains.filter(n=>!n.manualPosition).map(n=>n.id);
+      s.mainChains=[...(linked.length?[linked]:[]),...mains.filter(n=>n.manualPosition).map(n=>[n.id])];
+    }
     return s;
   }
   function addNode(data,parentId){const parent=getNode(parentId),id='n'+state.nextId++;const node={id,parentId,type:'idea',role:'sub',nodeKind:data.role==='main'?'main':data.type==='question'?'question':'conversation',mainId:ownerMain(parent)?.id||'n1',relation:'expand',origin:'user',title:'',content:'',method:null,facet:'',pinned:false,messages:[],evaluation:null,branchCount:0,developCount:{before:0,after:0},...data};if(node.role==='main')node.mainId=id;state.nodes.push(node);newIds.add(node.id);if(state.outline)state.outline.stale=true;return node;}
   function start(text,kind='topic',scenario=null){
-    text=text.trim();if(!text){ui('start-error').hidden=false;ui('start-error').textContent='주제, 아이디어 혹은 평가 기준을 입력해 주세요.';return;}
+    text=text.trim();if(!text){ui('start-error').hidden=false;ui('start-error').textContent='쓰고 싶은 주제나 처음 떠오른 생각, 또는 정해 둔 주장을 한 문장으로 적어 주세요.';return;}
     cancelMainDrag({restoreView:false,suppressClick:false});cancelSubDrag(false);closeNodeMenu(false);closeModal(false);closeChat(false);
-    state={version:7,documentTitle:'',openingSentence:'',purpose:text,originalInput:text,scenario,inputKind:kind,nextId:1,selectedId:null,mainOrder:[],manualLinks:[],pins:[],outline:null,activity:{branched:false,chatted:false,evaluated:false,idea:false,rebranched:false,developed:false},nodes:[]};
+    state={version:7,documentTitle:'',openingSentence:'',purpose:text,originalInput:text,scenario,inputKind:kind,nextId:1,selectedId:null,mainOrder:[],mainChains:[],manualLinks:[],pins:[],outline:null,activity:{branched:false,chatted:false,evaluated:false,idea:false,rebranched:false,developed:false},nodes:[]};
     root.classList.remove('wm-panels-visible');
     drafts={};ui('home').classList.add('wm-fold');
     setTimeout(()=>{ui('home').hidden=true;ui('home').classList.remove('wm-fold');ui('workspace').hidden=false;homeVisible=false;render();requestAnimationFrame(()=>fit());save();},matchMedia('(prefers-reduced-motion:reduce)').matches?0:260);
@@ -1078,7 +1112,7 @@
   function siblingNodes(node){return state.nodes.filter(n=>n.role==='sub'&&n.parentId===node.parentId);}
   function isShrunk(node){return node.role==='sub'&&!state.pins.includes(node.id)&&siblingNodes(node).some(n=>state.pins.includes(n.id));}
   function nodeDimensions(node){
-    if(node.role==='main')return {w:280,h:164};
+    if(node.role==='main')return {w:280,h:186};
     if(state.pins.includes(node.id))return node.nodeKind==='conversation'?{w:278,h:158}:{w:260,h:146};
     if(isShrunk(node))return {w:190,h:100};
     return node.nodeKind==='conversation'?{w:278,h:158}:{w:254,h:140};
@@ -1086,6 +1120,16 @@
   // Compatibility for code that only needs a horizontal size. Layout uses both axes.
   function nodeSize(node){return nodeDimensions(node).w;}
   function orderedNodes(){const out=[],seen=new Set();function visit(id){if(seen.has(id))return;const n=getNode(id);if(!n)return;seen.add(id);out.push(n);state.nodes.filter(c=>c.role==='sub'&&c.parentId===id).forEach(c=>visit(c.id));}state.mainOrder.forEach(visit);return out;}
+  function normalizeMainChains(){
+    const mainIds=state.mainOrder.filter(id=>getNode(id)?.role==='main'),valid=new Set(mainIds),seen=new Set(),chains=[];
+    (Array.isArray(state.mainChains)?state.mainChains:[]).forEach(chain=>{
+      if(!Array.isArray(chain))return;
+      const clean=chain.filter(id=>valid.has(id)&&!seen.has(id));
+      clean.forEach(id=>seen.add(id));if(clean.length)chains.push(clean);
+    });
+    mainIds.forEach(id=>{if(!seen.has(id)){seen.add(id);chains.push([id]);}});
+    state.mainChains=chains;
+  }
   function sortPins(){const order=new Map(orderedNodes().map((n,i)=>[n.id,i]));state.pins=state.pins.filter(id=>order.has(id)).sort((a,b)=>order.get(a)-order.get(b));}
   function syncOutlineOrder(){
     const out=state.outline;if(!out)return;const index=new Map(state.mainOrder.map((id,i)=>[id,i]));
@@ -1093,10 +1137,26 @@
     out.sections.forEach(s=>{const n=getNode(s.mainId);if(!n)return;const next='아이디어 '+(index.get(n.id)+1)+' · '+n.title;if(s.autoTitle&&s.title===s.autoTitle){s.title=next;s.autoTitle=next;}});
     out.mainOrderSnapshot=[...state.mainOrder];
   }
+  function moveMainWithinChains(id,beforeId){
+    normalizeMainChains();
+    let sourceIndex=state.mainChains.findIndex(chain=>chain.includes(id));
+    if(sourceIndex<0){state.mainChains.push([id]);sourceIndex=state.mainChains.length-1;}
+    const source=state.mainChains[sourceIndex];
+    if(!beforeId){source.splice(source.indexOf(id),1);source.push(id);return;}
+    let targetIndex=state.mainChains.findIndex(chain=>chain.includes(beforeId));
+    if(targetIndex===sourceIndex){
+      source.splice(source.indexOf(id),1);source.splice(source.indexOf(beforeId),0,id);return;
+    }
+    const oldIndex=source.indexOf(id),left=source.slice(0,oldIndex),right=source.slice(oldIndex+1);
+    state.mainChains.splice(sourceIndex,1,...[left,right].filter(chain=>chain.length));
+    targetIndex=state.mainChains.findIndex(chain=>chain.includes(beforeId));
+    if(targetIndex<0)state.mainChains.push([id]);
+    else{const target=state.mainChains[targetIndex];target.splice(target.indexOf(beforeId),0,id);}
+  }
   function reorderMain(id,beforeId=null){
     if(!state.mainOrder.includes(id)||beforeId===id||(beforeId!==null&&!state.mainOrder.includes(beforeId)))return false;
     const old=state.mainOrder.join('|'),next=state.mainOrder.filter(x=>x!==id);const at=beforeId===null?next.length:next.indexOf(beforeId);next.splice(at,0,id);if(next.join('|')===old)return false;
-    closeNodeMenu(false);state.mainOrder=next;state.selectedId=id;sortPins();syncOutlineOrder();render();fit();
+    moveMainWithinChains(id,beforeId);closeNodeMenu(false);state.mainOrder=next;state.selectedId=id;sortPins();syncOutlineOrder();render();fit();
     root.querySelector('[data-node="'+id+'"]')?.classList.add('wm-snap-in');save();return true;
   }
   function subTreeIds(id){
@@ -1151,22 +1211,25 @@
     return {ok:true,changed:true};
   }
   function placedMainIds(exceptId=null){return state.mainOrder.filter(id=>id!==exceptId&&!getNode(id)?.manualPosition);}
-  function mainInsertionBefore(targetId,direction,movingId){
-    if(direction==='before')return targetId;
-    return state.mainOrder.slice(state.mainOrder.indexOf(targetId)+1).find(id=>id!==movingId&&!getNode(id)?.manualPosition)||null;
-  }
   function dockMain(id,targetId,direction){
     const moving=getNode(id),target=getNode(targetId);
     if(!moving||!target||moving.role!=='main'||target.role!=='main'||id===targetId)return false;
-    const beforeId=mainInsertionBefore(targetId,direction,id);
-    delete moving.manualPosition;
-    delete target.manualPosition;
-    state.manualLinks=[];
-    if(!reorderMain(id,beforeId)){state.selectedId=id;render();fit();}
+    normalizeMainChains();
+    const sourceIndex=state.mainChains.findIndex(chain=>chain.includes(id));
+    if(sourceIndex>=0){
+      const source=state.mainChains[sourceIndex],at=source.indexOf(id),left=source.slice(0,at),right=source.slice(at+1);
+      state.mainChains.splice(sourceIndex,1,...[left,right].filter(chain=>chain.length));
+    }
+    let targetChain=state.mainChains.find(chain=>chain.includes(targetId));
+    if(!targetChain){targetChain=[targetId];state.mainChains.push(targetChain);}
+    targetChain.splice(targetChain.indexOf(targetId)+(direction==='after'?1:0),0,id);
+    delete moving.manualPosition;delete target.manualPosition;
+    const order=state.mainOrder.filter(mainId=>mainId!==id),targetAt=order.indexOf(targetId)+(direction==='after'?1:0);
+    order.splice(targetAt,0,id);closeNodeMenu(false);state.mainOrder=order;state.selectedId=id;sortPins();syncOutlineOrder();render();fit();
     root.querySelector('[data-node="'+id+'"]')?.classList.add('wm-snap-in');
     return true;
   }
-  function render(){if(!state)return;sortPins();syncOutlineOrder();renderMap();renderPins();if(chatNodeId)updateChatContext();ui('workspace-sub').innerHTML=state.mainOrder.length?state.mainOrder.length+'개 아이디어 · 빈 지도를 우클릭하여 추가할 수 있어요.':fixed('우클릭해서 첫 메인 노드를 만들어 보세요.');ui('outline-open').disabled=false;save();}
+  function render(){if(!state)return;normalizeMainChains();sortPins();syncOutlineOrder();renderMap();renderPins();if(chatNodeId)updateChatContext();ui('workspace-sub').innerHTML=state.mainOrder.length?state.mainOrder.length+'개 아이디어 · 빈 지도를 우클릭하여 추가할 수 있어요.':fixed('우클릭해서 첫 메인 노드를 만들어 보세요.');ui('outline-open').disabled=false;save();}
   function layout(){
     positions={};let cursor=65;
     const children=new Map(),childGap=45,columnGap=350;
@@ -1209,17 +1272,17 @@
     const ix=state.mainOrder.indexOf(n.role==='main'?n.id:n.mainId),compact=allowCompact&&isShrunk(n),siblings=n.role==='sub'?siblingNodes(n):[],index=siblings.findIndex(s=>s.id===n.id)+1;
     const kind=n.nodeKind==='question'?'질문 노드':n.nodeKind==='conversation'?'대화 노드':'메인 노드';
     const origin=n.legacyDevelopmentPrompt?'이전 문단 질문 · 아이디어 작성 필요':n.legacyAssistant?'이전 시연 문장 · 내용 확인 필요':n.nodeKind==='question'?'생각을 발전시키는 질문':n.nodeKind==='conversation'?'대화에서 정리한 생각':'내 생각';
-    return '<span class="wm-node-textbox">'+(compact?'<span class="wm-node-mini-index">'+index+' · '+esc(kind.replace(' 노드',''))+'</span>':'<span class="wm-node-meta">'+term(kind)+(n.role==='main'?' · 아이디어 '+(ix+1):'')+'</span>')+'<span class="wm-node-title">'+esc(short(n.title,compact?29:80))+'</span>'+(!compact?'<span class="wm-node-origin">'+origin+(n.edited?' · 수정됨':'')+'</span>'+nodeSourceHTML(n):'')+'</span>'+(state.pins.includes(n.id)?'<span class="wm-node-pin" aria-label="'+(n.nodeKind==='question'?'글에 활용할 질문':'글에 활용할 생각')+'" title="핀을 빼면 채택을 해제할 수 있어요.">📌</span>':'');
+    const description=n.role==='main'?'<span class="wm-node-idea" title="'+esc(n.content||'')+'">'+esc(n.content||'')+'</span>':'<span class="wm-node-origin">'+origin+(n.edited?' · 수정됨':'')+'</span>';
+    return '<span class="wm-node-textbox">'+(compact?'<span class="wm-node-mini-index">'+index+' · '+esc(kind.replace(' 노드',''))+'</span>':'<span class="wm-node-meta">'+term(kind)+(n.role==='main'?' · 아이디어 '+(ix+1):'')+'</span>')+'<span class="wm-node-title">'+esc(short(n.title,compact?29:80))+'</span>'+(!compact?description+nodeSourceHTML(n):'')+'</span>'+(state.pins.includes(n.id)?'<span class="wm-node-pin" aria-label="'+(n.nodeKind==='question'?'글에 활용할 질문':'글에 활용할 생각')+'" title="핀을 빼면 채택을 해제할 수 있어요.">📌</span>':'');
   }
   function renderMap(){
     ui('map-empty').hidden=state.mainOrder.length>0;
     const bounds=layout();ui('world').style.width=bounds.width+'px';ui('world').style.height=bounds.height+'px';ui('links').setAttribute('width',bounds.width);ui('links').setAttribute('height',bounds.height);
     const selected=getNode(state.selectedId),pathIds=new Set(selected?[selected.id,...ancestors(selected).map(n=>n.id)]:[]);
     const subLinks=state.nodes.filter(n=>n.role==='sub'&&n.parentId).map(n=>{const p=positions[n.parentId],q=positions[n.id];if(!p||!q)return '';const side=q.cx>=p.cx?1:-1,a=p.cx+side*p.w/2,b=p.cy,c=q.cx-side*q.w/2,d=q.cy;return '<path class="wm-link '+(pathIds.has(n.id)?'wm-link-active ':'')+(isShrunk(n)?'wm-link-muted':'')+'" d="M '+a+' '+b+' C '+(a+side*42)+' '+b+','+(c-side*42)+' '+d+','+c+' '+d+'"/>';}).join('');
-    const mainChain=placedMainIds();
-    const mainLinks=mainChain.slice(1).map((id,index)=>{const p=positions[mainChain[index]],q=positions[id];if(!p||!q)return '';return '<path class="wm-develop-link" d="M '+p.cx+' '+(p.cy+p.h/2)+' L '+q.cx+' '+(q.cy-q.h/2)+'"/>';}).join('');
+    const mainLinks=state.mainChains.map(chain=>chain.slice(1).map((id,index)=>{const p=positions[chain[index]],q=positions[id];if(!p||!q)return '';return '<path class="wm-develop-link" d="M '+p.cx+' '+(p.cy+p.h/2)+' L '+q.cx+' '+(q.cy-q.h/2)+'"/>';}).join('')).join('');
     ui('links').innerHTML=subLinks+mainLinks;
-    ui('nodes').innerHTML=state.nodes.map(n=>{const p=positions[n.id];if(!p)return '';return '<article class="wm-node '+(n.role==='sub'?'wm-sub ':'')+(isShrunk(n)?'wm-shrunk ':'')+(state.selectedId===n.id?'wm-selected ':'')+(sideTab==='chat'&&chatNodeId===n.id?'wm-chatting ':'')+(state.pins.includes(n.id)?'wm-pinned ':'')+(nodeSourceHTML(n)?'wm-has-source ':'')+(newIds.has(n.id)?'wm-new':'')+'" data-node="'+n.id+'" data-node-kind="'+n.nodeKind+'" style="left:'+p.x+'px;top:'+p.y+'px;width:'+p.w+'px;height:'+p.h+'px"><button type="button" class="wm-node-main" data-action="node" data-id="'+n.id+'" aria-controls="wm-side-chat-panel" aria-expanded="'+(sideTab==='chat'&&chatNodeId===n.id)+'" aria-label="'+esc(n.title)+' · '+(n.nodeKind==='question'?'질문 노드':n.nodeKind==='conversation'?'대화 노드':'메인 노드')+' · 클릭해서 대화 열기, 더블클릭해서 핀 '+(state.pins.includes(n.id)?'해제':'채택')+(n.role==='main'?' · 길게 눌러 순서 변경':' · 끌어서 다른 서브 노드 앞뒤에 배치하거나 연결')+'" title="'+(n.role==='sub'?'끌기: 다른 서브 노드 양옆에서 끼우기·이어 붙이기 · ':'')+'클릭: 대화 · 더블클릭: 📌 채택/해제">'+nodeInner(n)+'</button></article>';}).join('');
+    ui('nodes').innerHTML=state.nodes.map(n=>{const p=positions[n.id];if(!p)return '';const mainDragHint=n.role==='main'?(n.manualPosition?'드래그: 자유 이동 · 다른 메인 노드 위아래에 놓아 연결 · ':'길게 누르기: 순서 변경 · 옆으로 끌어 연결 분리 · '):'끌기: 다른 서브 노드 양옆에서 끼우기·이어 붙이기 · ';return '<article class="wm-node '+(n.role==='sub'?'wm-sub ':'')+(isShrunk(n)?'wm-shrunk ':'')+(state.selectedId===n.id?'wm-selected ':'')+(sideTab==='chat'&&chatNodeId===n.id?'wm-chatting ':'')+(state.pins.includes(n.id)?'wm-pinned ':'')+(nodeSourceHTML(n)?'wm-has-source ':'')+(newIds.has(n.id)?'wm-new':'')+'" data-node="'+n.id+'" data-node-kind="'+n.nodeKind+'" style="left:'+p.x+'px;top:'+p.y+'px;width:'+p.w+'px;height:'+p.h+'px"><button type="button" class="wm-node-main" data-action="node" data-id="'+n.id+'" aria-controls="wm-side-chat-panel" aria-expanded="'+(sideTab==='chat'&&chatNodeId===n.id)+'" aria-label="'+esc(n.title)+' · '+(n.nodeKind==='question'?'질문 노드':n.nodeKind==='conversation'?'대화 노드':'메인 노드')+' · 클릭해서 대화 열기, 더블클릭해서 핀 '+(state.pins.includes(n.id)?'해제':'채택')+(n.role==='main'?(n.manualPosition?' · 드래그해 이동하거나 다른 메인 노드에 연결':' · 길게 눌러 순서 변경하거나 연결 분리'):' · 끌어서 다른 서브 노드 앞뒤에 배치하거나 연결')+'" title="'+mainDragHint+'클릭: 대화 · 더블클릭: 📌 채택/해제">'+nodeInner(n)+'</button></article>';}).join('');
     newIds.clear();transform();
   }
   function transform(){ui('world').style.transform='translate('+view.x+'px,'+view.y+'px) scale('+view.scale+')';ui('zoom').textContent=Math.round(view.scale*100)+'%';}
@@ -1277,16 +1340,16 @@
     if(source!=='mouse'){
       state.selectedId=id;root.querySelectorAll('.wm-node').forEach(el=>el.classList.toggle('wm-selected',el.dataset.node===id));save();
     }
-    const actions=[{a:'review',label:'검토',aria:'아이디어 검토',provisional:true}];
-    if(n.nodeKind!=='question')actions.push({a:'expand-toggle',label:'확장',trailing:' ▸',aria:'질문 개수 선택',provisional:true});
-    if(n.role==='main')actions.push({a:'develop',direction:'before',label:'↑ 앞문단',aria:'앞 문단에 아이디어 추가',provisional:true},{a:'develop',direction:'after',label:'↓ 뒷문단',aria:'뒷 문단에 아이디어 추가',provisional:true});
+    const actions=[{a:'review',label:'검토',aria:'아이디어 검토'}];
+    if(n.nodeKind!=='question')actions.push({a:'expand-toggle',label:'질문 받기',trailing:' ▸',aria:'질문 개수 선택'});
+    if(n.role==='main')actions.push({a:'develop',direction:'before',label:'↑ 앞으로 생각 잇기',aria:'앞으로 생각 잇기'},{a:'develop',direction:'after',label:'↓ 뒤로 생각 잇기',aria:'뒤로 생각 잇기'});
     const buttons=actions.map(a=>{
-      const label=a.provisional?'<span class="wm-provisional">'+esc(a.label)+' *</span>'+(a.trailing||''):esc(a.label);
-      const button='<button type="button" class="wm-hover-action'+(a.provisional?' wm-provisional-action':'')+'" data-action="'+a.a+'" data-id="'+id+'" '+(a.direction?'data-direction="'+a.direction+'" ':'')+'aria-label="'+esc(a.aria)+(a.provisional?' · 추후 수정 예정':'')+'" '+(a.provisional?'title="추후 수정 예정" ':'')+'>'+label+'</button>';
+      const label=esc(a.label)+(a.trailing||'');
+      const button='<button type="button" class="wm-hover-action" data-action="'+a.a+'" data-id="'+id+'" '+(a.direction?'data-direction="'+a.direction+'" ':'')+'aria-label="'+esc(a.aria)+'">'+label+'</button>';
       return a.a==='expand-toggle'?'<div class="wm-expand-wrap">'+button+'<div class="wm-expand-submenu" role="group" aria-label="추가할 세부 생각 개수">'+[1,2,3].map(count=>'<button type="button" data-action="expand" data-id="'+id+'" data-count="'+count+'">＋'+count+'</button>').join('')+'<div class="wm-expand-custom"><label for="wm-expand-count">개수</label><input id="wm-expand-count" type="number" min="1" max="12" value="4" aria-label="추가할 개수"><button type="button" data-action="expand" data-id="'+id+'" data-count="custom">추가</button></div></div></div>':button;
     }).join('');
     const layer=ui('menu-layer');ui('menu-backdrop').hidden=true;layer.hidden=false;
-    layer.innerHTML='<div id="wm-node-actions" class="wm-hover-menu" role="group" aria-label="'+esc(n.title)+' 노드 메뉴" data-menu-node="'+id+'" style="visibility:hidden"><div class="wm-hover-heading"><span>'+esc(n.title)+'</span><button type="button" class="wm-hover-edit" data-action="edit" data-id="'+id+'" aria-label="노드 내용 수정 · 용어 추후 수정 예정">'+term('노드')+' 수정</button><button type="button" class="wm-hover-close" data-action="close-menu" aria-label="노드 메뉴 닫기">×</button></div><div class="wm-hover-actions">'+buttons+'</div></div>';
+    layer.innerHTML='<div id="wm-node-actions" class="wm-hover-menu" role="group" aria-label="'+esc(n.title)+' 노드 메뉴" data-menu-node="'+id+'" style="visibility:hidden"><div class="wm-hover-heading"><span>'+esc(n.title)+'</span><button type="button" class="wm-hover-edit" data-action="edit" data-id="'+id+'" aria-label="노드 내용 수정">노드 수정</button><button type="button" class="wm-hover-close" data-action="close-menu" aria-label="노드 메뉴 닫기">×</button></div><div class="wm-hover-actions">'+buttons+'</div></div>';
     markNodeMenu(id,true);positionNodeMenu();
     if(options.focus)requestAnimationFrame(()=>{if(menuId===id)layer.querySelector('[data-action="review"]')?.focus({preventScroll:true});});
   }
@@ -1359,18 +1422,109 @@
     menu.style.left=Math.max(8,Math.min(px,map.clientWidth-205))+'px';menu.style.top=Math.max(8,Math.min(py,map.clientHeight-58))+'px';
     menu.querySelector('button')?.focus({preventScroll:true});
   }
+  function independentMainIdeaOptions(topic){
+    // Suggestions use only the original topic text and scenario; never inspect an existing main node.
+    const text=String(topic||'').trim(),key=text.toLowerCase();
+    if(state.scenario==='essay'||/기술과 나/.test(text))return [
+      {title:'기술은 내가 정보를 찾고 판단하는 순서를 바꾼다',content:'검색·추천이 먼저 보여주는 정보와 내가 직접 찾아 고른 정보를 비교해, 기술이 선택의 범위와 판단에 미치는 영향을 살펴보기.',method:'ge',methodUse:'대상·조건을 구체화'},
+      {title:'기술은 연락의 빈도와 관계의 깊이를 함께 바꾼다',content:'메신저·영상통화로 더 쉽게 연결되는 장면과 대화가 짧아지는 장면을 비교해, 연결의 편리함과 관계 경험을 함께 다루기.',method:'cardoso',methodUse:'경험을 다른 관점에서 다시 묻기'},
+      {title:'개인화 기술은 편리함과 선택 통제권을 함께 바꾼다',content:'추천·자동완성·개인화 기능이 어떤 정보를 사용하고 내가 결과를 얼마나 조절할 수 있는지 살펴, 편리함과 자율성의 경계를 구체화하기.',method:'ge',methodUse:'조건과 가능한 대안을 나누기'}
+    ];
+    if(state.scenario==='claim'||/(알고리즘|추천|취향)/.test(key))return [
+      {title:'추천은 새 취향을 발견하게도, 익숙한 선택을 반복하게도 한다',content:'처음 접한 장르를 알려준 경우와 비슷한 콘텐츠가 연달아 나온 경우를 비교해, 추천이 탐색을 넓히거나 반복시키는 조건을 살펴보기.',method:'cardoso',methodUse:'대조 경험으로 관점 재구성'},
+      {title:'반복 노출은 ‘익숙함’을 ‘내 취향’으로 느끼게 할 수 있다',content:'직접 찾아 고른 콘텐츠와 추천 목록에서 자주 본 콘텐츠를 구분해, 익숙함·관심·선호를 어떤 경험으로 판단할지 구체화하기.',method:'ge',methodUse:'핵심 개념과 관찰 범위 구체화'},
+      {title:'추천을 조절할 수 있는 정도가 탐색 범위에 영향을 준다',content:'관심 없음 표시, 추천 초기화, 직접 검색 같은 선택이 얼마나 쉽고 잘 보이는지 비교해, 플랫폼 설계와 이용자의 선택권을 살펴보기.',method:'ge',methodUse:'조건과 대안을 비교'}
+    ];
+    const subject='「'+short(text||'처음 입력한 주제',58)+'」';
+    return [
+      {title:short(text||'처음 입력한 주제',34)+'의 경험은 상황에 따라 달라진다',content:subject+'을 겪는 대상과 장면을 구체적으로 골라, 어떤 조건에서 경험이 달라지는지 비교해 보기.',method:'cardoso',methodUse:'경험을 다른 관점에서 다시 묻기'},
+      {title:short(text||'처음 입력한 주제',34)+'을 만드는 조건을 나누어 본다',content:subject+'의 원인·과정·결과를 나누어 어느 지점이 핵심인지 정하고, 확인할 정보와 대안을 구체화하기.',method:'ge',methodUse:'문제의 범위와 조건 구체화'},
+      {title:short(text||'처음 입력한 주제',34)+'에 관한 관점은 사람마다 다를 수 있다',content:subject+'의 당사자와 관계자를 각각 정해 무엇을 중요하게 보는지 비교하고, 관점마다 달라지는 판단을 살펴보기.',method:'cardoso',methodUse:'관점을 바꾸어 문제 재구성'}
+    ];
+  }
   function openNewMain(){
-    hideContextMenu();openModal('new-main');
-    const first=!state.mainOrder.length;
-    ui('dialog').innerHTML=header(first?'첫 아이디어의 내용을 확인하세요':'빈 곳에 새로운 아이디어 추가','새 메인 노드')+'<form class="wm-tab-content wm-form-stack" data-ui="new-main-form"><label>아이디어 내용<textarea class="wm-field" name="content" rows="8" maxlength="3000" required placeholder="새 아이디어를 적어주세요."></textarea></label><p class="wm-small">'+(first?'내용을 고친 뒤에도 '+term('노드')+' 만들기를 눌러 시작할 수 있어요.':'새 '+term('노드')+'를 다른 '+term('메인 노드')+'의 위쪽이나 아래쪽에 끌어다 놓으면 세로 순서에 들어갑니다.')+'</p><button type="submit" class="wm-btn wm-primary">'+term('노드')+' 만들기</button></form>';
+    hideContextMenu();openModal('new-main',true);
+    const first=!state.mainOrder.length,topic=String(state.originalInput||state.purpose||'').trim();
+    newMainDraft={flow:first?'first':'add',stage:'choose',topic,position:contextPosition?{...contextPosition}:null,options:independentMainIdeaOptions(topic),idea:null,messages:[],reviewTitle:'',reviewContent:''};
+    renderMainIdeaChoices();
+    if(first&&scenarioFirstNodes[state.scenario])requestAnimationFrame(()=>{
+      const form=ui('new-main-form');
+      if(modal==='new-main'&&newMainDraft?.flow==='first'&&form)typeInto(form.elements.content,scenarioFirstNodes[state.scenario],form.querySelector('[type="submit"]'));
+    });
+  }
+  function renderMainIdeaChoices(){
+    const draft=newMainDraft;if(!draft||!['first','add'].includes(draft.flow))return;
+    const first=draft.flow==='first';
+    const recommendations=draft.options.map((idea,index)=>'<button type="button" class="wm-main-idea-option" data-action="choose-main-idea" data-index="'+index+'"'+(first?' disabled':'')+'><strong>'+esc(idea.title)+'</strong><span>'+esc(idea.content)+'</span><small title="'+esc(engine.methods[idea.method]?.name+' — '+engine.methods[idea.method]?.basis)+'">방법 참고 · '+esc(engine.methods[idea.method]?.citation||'')+' · '+esc(idea.methodUse||'')+'</small></button>').join('');
+    const direct='<form class="wm-main-idea-option wm-main-idea-custom-option" data-ui="'+(first?'new-main-form':'main-idea-inline-form')+'"><label><strong>새 아이디어 직접 입력</strong><textarea name="'+(first?'content':'seed')+'" maxlength="'+(first?'3000':'2000')+'" required aria-label="새 메인 아이디어 직접 입력" placeholder="주제와 관련해 다루고 싶은 생각을 적어 주세요."></textarea></label><button type="submit" class="wm-btn wm-primary">'+(first?'노드 만들기':'이 아이디어로 시작')+'</button></form>';
+    ui('dialog').innerHTML=header('추천 아이디어',first?'첫 메인 노드 만들기':'메인 노드 추가')+
+      '<div class="wm-main-idea-options">'+(first?direct+recommendations:recommendations+direct)+'</div>';
     focusModal();
-    if(first&&scenarioFirstNodes[state.scenario])requestAnimationFrame(()=>{if(modal==='new-main')typeInto(ui('dialog').querySelector('[name="content"]'),scenarioFirstNodes[state.scenario],ui('dialog').querySelector('[type="submit"]'));});
+  }
+  function beginMainIdeaChat(idea){
+    const draft=newMainDraft;if(!draft)return;
+    draft.idea={title:String(idea.title||'').trim()||nodeTitle(idea.content),content:String(idea.content||'').trim()};
+    draft.stage='chat';draft.messages=[{role:'assistant',text:'어떤 상황이나 이유에서 중요하다고 느꼈나요? 구체적인 경험이나 근거를 떠올려 적어 주세요.',creationDialogue:true}];
+    draft.reviewTitle=draft.idea.title;draft.reviewContent='';draft.reviewContentEdited=false;draft.reviewContentMessageCount=0;
+    renderMainIdeaChat();
+  }
+  function renderMainIdeaChat(){
+    const draft=newMainDraft;if(!draft?.idea)return;
+    const transcript=draft.messages.map(message=>'<div class="wm-message '+(message.role==='user'?'wm-user':'')+'">'+(message.role==='user'?'<div class="wm-message-label">나</div>':'')+'<div class="wm-message-text">'+esc(message.role==='user'?message.text:displayReply(message.text))+'</div></div>').join('');
+    ui('dialog').innerHTML=header('아이디어를 구체화한 뒤 내용 확인','새 메인 아이디어 대화')+
+      '<div class="wm-main-idea-seed"><strong>팝업에서 다룰 별도 아이디어</strong>'+esc(draft.idea.content)+'</div>'+
+      '<div class="wm-main-idea-messages" data-ui="main-idea-messages" role="log" aria-live="polite" aria-label="새 메인 아이디어를 구체화하는 대화">'+transcript+'</div>'+
+      '<form class="wm-main-idea-composer" data-ui="main-idea-chat-form"><div class="wm-main-idea-compose-row"><textarea data-ui="main-idea-input" maxlength="2000" aria-label="아이디어를 구체화할 답변" placeholder="이 생각이 중요한 상황, 이유나 경험을 적어 주세요."></textarea><button type="submit" class="wm-btn wm-primary wm-main-idea-send">대화에 보내기</button></div><div class="wm-dialog-footer"><button type="button" class="wm-btn" data-action="main-idea-back">추천 아이디어로 돌아가기</button><button type="button" class="wm-btn" data-action="main-idea-review" '+(draft.messages.some(m=>m.role==='user')?'':'disabled')+'>'+term('노드로 만들기')+'</button></div></form>';
+    focusModal();
+    const host=ui('main-idea-messages');host.scrollTop=host.scrollHeight;
+  }
+  function sendMainIdeaMessage(text){
+    const draft=newMainDraft;text=String(text||'').trim();if(!draft?.idea||!text){if(!text)toast('아이디어를 구체화할 답변을 적어 주세요.');return;}
+    draft.messages.push({role:'user',text,creationDialogue:true});
+    const temporaryNode={nodeKind:'main',type:'idea',title:draft.idea.title,content:draft.idea.content,messages:draft.messages};
+    const response=engine.reply(temporaryNode,[],engineContext(),text);
+    draft.messages.push({role:'assistant',text:response.text,creationDialogue:true});
+    renderMainIdeaChat();ui('main-idea-input').focus();
+  }
+  function reviewMainIdea(){
+    const draft=newMainDraft;if(!draft?.idea)return;
+    const answers=draft.messages.filter(message=>message.role==='user').map(message=>message.text.trim()).filter(Boolean);
+    if(!answers.length){toast('먼저 대화에서 생각을 한 번 구체화해 주세요.');return;}
+    draft.stage='review';
+    if(!draft.reviewContentEdited)draft.reviewContent=[draft.idea.content,...answers].join('\n\n');
+    else if(answers.length>(draft.reviewContentMessageCount||0))draft.reviewContent+="\n\n"+answers.slice(draft.reviewContentMessageCount||0).join('\n\n');
+    draft.reviewContentMessageCount=answers.length;
+    draft.reviewTitle=draft.reviewTitle??draft.idea.title;
+    renderMainIdeaReview();
+  }
+  function renderMainIdeaReview(){
+    const draft=newMainDraft;if(!draft?.idea)return;
+    const content=draft.reviewContent??draft.idea.content,title=draft.reviewTitle??draft.idea.title;
+    ui('dialog').innerHTML=header('대화에서 정리한 생각을 확인하고 수정하세요','메인 노드로 만들기')+
+      '<form class="wm-main-idea-review" data-ui="main-idea-review-form"><label>지도에 표시할 제목<input class="wm-field" name="title" maxlength="100" required value="'+esc(title)+'"></label><label>메인 아이디어<textarea class="wm-field" name="content" rows="8" maxlength="3000" required>'+esc(content)+'</textarea></label><p class="wm-small">이 내용과 팝업 대화가 노드에 저장됩니다.</p><div class="wm-dialog-footer"><button type="button" class="wm-btn" data-action="main-idea-back">대화로 돌아가기</button><button type="submit" class="wm-btn wm-primary">메인 '+term('노드')+' 만들기</button></div></form>';
+    focusModal();
+  }
+  function returnToMainIdeaChat(form){
+    if(!newMainDraft)return;
+    if(newMainDraft.stage==='review'){
+      if(form){newMainDraft.reviewTitle=form.elements.title.value;newMainDraft.reviewContent=form.elements.content.value;}
+      newMainDraft.stage='chat';renderMainIdeaChat();return;
+    }
+    renderMainIdeaChoices();
+  }
+  function createMainIdeaFromDraft(form){
+    const draft=newMainDraft;if(!draft?.idea||!draft.messages.some(message=>message.role==='user')){toast('대화에서 생각을 구체화한 뒤 노드를 만들어 주세요.');return;}
+    const title=form.elements.title.value.trim(),content=form.elements.content.value.trim();if(!title||!content){toast('제목과 아이디어 내용을 확인해 주세요.');return;}
+    const mapPosition=draft.position||contextPosition||{x:220,y:(positions[state.mainOrder.at(-1)]?.cy||150)+180};
+    const node=addNode({role:'main',type:'idea',relation:null,parentId:null,origin:'user',title,content,manualPosition:{x:Math.max(140,mapPosition.x),y:Math.max(95,mapPosition.y)},mainCreationDialogue:true,messages:draft.messages.map(message=>({...message,creationDialogue:true}))},null);
+    state.mainOrder.push(node.id);state.mainChains.push([node.id]);state.selectedId=node.id;state.activity.chatted=true;state.activity.idea=true;contextPosition=null;
+    newMainDraft=null;closeModal(false);openChat(node.id);toast('메인 아이디어와 대화 내용을 새 노드에 저장했어요.');
   }
   function saveNewMain(form){
     const content=form.elements.content.value.trim();if(!content){toast('아이디어를 입력해 주세요.');return;}
     const first=!state.mainOrder.length,fallback=positions[state.mainOrder[0]]||{cx:200,cy:150},position=contextPosition||{x:fallback.cx+350,y:fallback.cy};
     const node=addNode({role:'main',type:first&&state.scenario==='claim'?'claim':'idea',relation:null,parentId:null,origin:'user',title:nodeTitle(content),content,...(first?{}:{manualPosition:{...position}})},null);
-    state.mainOrder.push(node.id);state.selectedId=node.id;contextPosition=null;closeModal(false);render();if(first)fit();toast(first?'첫 메인 노드를 만들었어요.':'새 메인 노드를 만들었어요. 다른 메인 노드의 위쪽이나 아래쪽에 놓아 보세요.');
+    state.mainOrder.push(node.id);state.mainChains.push([node.id]);state.selectedId=node.id;contextPosition=null;newMainDraft=null;closeModal(false);render();if(first)fit();toast(first?'첫 메인 노드를 만들었어요.':'새 메인 노드를 따로 만들었어요. 연결하려면 다른 메인 노드 위나 아래에 놓으세요.');
   }
   function clearManualDropSlot(){const layer=ui('drag-layer');layer.hidden=true;layer.innerHTML='';}
   function showManualDropSlot(targetId,direction){
@@ -1416,35 +1570,40 @@
     root.addEventListener('pointerup',finish,true);
     root.addEventListener('pointercancel',event=>{if(manualDrag?.pointerId===event.pointerId){getNode(manualDrag.id).manualPosition=manualDrag.origin;manualDrag=null;clearManualDropSlot();renderMap();}},true);
   }
-  function openDevelopChoices(id,direction='after'){
+  function openDevelopChoices(id,direction='after',customContent=''){
     closeNodeMenu(false);const source=getNode(id);if(!source)return;
     const side=direction==='before'?'before':'after',options=engine.developOptions(source,ancestors(source),engineContext(),side);
     if(!options?.length){toast('문단 선택지를 불러오지 못했어요.');return;}
-    developChoices={sourceId:id,direction:side,options};openModal('develop',true);
-    ui('dialog').innerHTML=header('문단 관계별로 하나를 골라 다음 생각을 만들어 보세요',side==='before'?'앞문단 선택':'뒷문단 선택',true)+
+    developChoices={sourceId:id,direction:side,options,customContent};openModal('develop',true);
+    ui('dialog').innerHTML=header('문단 관계별로 하나를 골라 다음 생각을 만들어 보세요',side==='before'?'앞으로 생각 잇기':'뒤로 생각 잇기')+
       '<div class="wm-tab-content"><p class="wm-small" style="margin-bottom:15px">Mann & Thompson(1988)이 설명한 배경·근거·대조 등 글 사이의 관계를 질문 선택지에 응용했습니다. 하나를 고른 다음 직접 아이디어를 적어 '+term('메인 노드')+'로 만드세요. <a href="https://www.sfu.ca/rst/05bibliographies/bibs/Mann_Thompson_1988.pdf" target="_blank" rel="noopener noreferrer">원문 보기</a></p><div class="wm-develop-choices">'+
       options.map((option,index)=>'<button type="button" class="wm-develop-choice" data-action="choose-develop" data-index="'+index+'"><small>문단 관계 · '+esc(option.title.split(' · ')[0])+'</small><strong>'+esc(option.title)+'</strong><span>'+esc(option.content.split('\n\n')[0])+'</span><em class="wm-choice-source">참고 · Mann & Thompson(1988), '+esc(methodDetail('rst',option.relation))+'</em></button>').join('')+
+      '<form class="wm-develop-choice wm-develop-direct" data-ui="direct-develop-form"><label><strong>직접 입력하기</strong><textarea class="wm-field" name="content" maxlength="3000" required aria-label="'+(side==='before'?'앞으로':'뒤로')+' 이을 생각 직접 입력" placeholder="'+(side==='before'?'앞으로':'뒤로')+' 이어 가고 싶은 생각을 직접 적어 주세요.">'+esc(customContent)+'</textarea></label><button type="submit" class="wm-btn wm-primary">이 생각 잇기</button></form>'+
       '</div></div><div class="wm-dialog-footer"><span class="wm-small">관계를 고르는 방식은 시연용이며 문단 순서를 고정하는 규칙은 아닙니다.</span><button type="button" class="wm-btn" data-action="close">취소</button></div>';
     focusModal();
   }
   function chooseDevelop(index){
     if(modal!=='develop'||!developChoices)return;
     const candidate=developChoices.options[index];if(!candidate)return;
+    developChoices.customContent=ui('direct-develop-form')?.elements.content.value||'';
     developChoices.selectedIndex=index;
     ui('dialog').innerHTML=header('문단 관계 · '+candidate.title,'이 문단에서 다룰 아이디어 작성',true)+
       '<form class="wm-tab-content wm-form-stack" data-ui="develop-form"><p class="wm-callout">'+esc(candidate.content.split('\n\n')[0])+'</p><p class="wm-small">위 질문을 참고해 실제로 다루고 싶은 생각을 적어 주세요. 질문 문장이 메인 노드의 내용이 되지는 않습니다.</p><label>아이디어 내용<textarea class="wm-field" name="content" rows="7" maxlength="3000" required placeholder="이 문단에서 주장하거나 설명할 생각을 적어 주세요."></textarea></label><label>지도에 보일 요약 · 비워두면 내용에서 만듭니다<input class="wm-field" name="summary" maxlength="100" placeholder="직접 요약을 쓰거나 비워두세요."></label><div class="wm-dialog-footer"><button type="button" class="wm-btn" data-action="back-develop">다른 관계 고르기</button><button type="submit" class="wm-btn wm-primary">메인 '+term('노드')+' 만들기</button></div></form>';
     focusModal();
   }
-  function saveDevelop(form){
+  function saveDevelop(form,direct=false){
     if(modal!=='develop'||!developChoices)return;
-    const {sourceId,direction,options,selectedIndex}=developChoices,source=getNode(sourceId),candidate=options[selectedIndex];
+    const {sourceId,direction,options,selectedIndex}=developChoices,source=getNode(sourceId),candidate=direct?{relation:null}:options[selectedIndex];
     const content=form.elements.content.value.trim();if(!source||!candidate||!content)return;
-    const title=form.elements.summary.value.trim()||summaryDraft(content);
+    const title=form.elements.summary?.value.trim()||summaryDraft(content);
     const main=ownerMain(source),node=addNode({title,content,type:'idea',nodeKind:'main',role:'main',relation:'develop',rhetoricalRelation:candidate.relation,origin:'user',parentId:null,developedFromId:source.id,direction},source.id);
     const position=state.mainOrder.indexOf(main.id);state.mainOrder.splice(position+(direction==='after'?1:0),0,node.id);
+    // Normalize the new singleton first, then move it into its source's chain once.
+    normalizeMainChains();state.mainChains=state.mainChains.map(group=>group.filter(id=>id!==node.id)).filter(group=>group.length);let chain=state.mainChains.find(group=>group.includes(main.id));if(!chain){chain=[main.id];state.mainChains.push(chain);}chain.splice(chain.indexOf(main.id)+(direction==='after'?1:0),0,node.id);
+    delete main.manualPosition;
     source.developCount=source.developCount||{before:0,after:0};source.developCount[direction]++;
     state.activity.developed=true;state.selectedId=node.id;closeModal(false);render();fit();requestAnimationFrame(()=>focusNode(node.id));
-    toast('작성한 아이디어를 '+(direction==='before'?'앞':'뒤')+' 문단의 메인 노드로 추가했어요.');
+    toast((direction==='before'?'앞으로':'뒤로')+' 이어질 생각을 지도에 추가했어요.');
   }
   function develop(id,direction='after'){openDevelopChoices(id,direction);}
   function togglePin(id){closeNodeMenu(false);const n=getNode(id);if(!n)return;const ix=state.pins.indexOf(id);if(ix<0)state.pins.push(id);else state.pins.splice(ix,1);n.pinned=ix<0;if(state.outline)state.outline.stale=true;render();if(chatNodeId)updateChatContext();if(modal==='outline')renderOutline();toast(ix<0?'📌 글에 활용할 생각으로 채택했어요.':'📌 채택을 해제했어요.');}
@@ -1475,8 +1634,8 @@
   }
   function openModal(name,wide=false){clearTimeout(clickTimer);clickTimer=null;cancelMainDrag();cancelSubDrag(false);closeNodeMenu(false);rememberDraft();focusBack=document.activeElement;modal=name;ui('overlay').hidden=false;ui('overlay').classList.add('wm-centered');ui('dialog').classList.toggle('wm-wide',wide);root.querySelectorAll('.wm-home,[data-ui="workspace"]').forEach(el=>el.inert=true);}
   function focusModal(){requestAnimationFrame(()=>{const el=ui('dialog').querySelector('button:not(:disabled),input,textarea,select');if(el)el.focus({preventScroll:true});});}
-  function closeModal(restore=true){rememberDraft();if(typing&&ui('dialog').contains(typing.target))stopTyping();if(modal==='develop')developChoices=null;if(modal==='conversation')conversationDraft=null;modal=null;ui('overlay').hidden=true;ui('dialog').innerHTML='';root.querySelectorAll('[inert]').forEach(el=>el.inert=false);if(restore){const target=focusBack?.isConnected?focusBack:root.querySelector('[data-node="'+state?.selectedId+'"] .wm-node-main')||ui('topic-input');target?.focus({preventScroll:true});}}
-  function header(eyebrow,title,provisional=false){return '<div class="wm-dialog-header"><div><p class="wm-small">'+fixed(eyebrow)+'</p><h2 id="wm-dialog-title">'+fixed(title)+(provisional?'<span class="wm-provisional"> *</span>':'')+'</h2></div><button type="button" class="wm-close" data-action="close" aria-label="닫고 지도로 돌아가기">×</button></div>';}
+  function closeModal(restore=true){rememberDraft();if(typing&&ui('dialog').contains(typing.target))stopTyping();if(modal==='develop')developChoices=null;if(modal==='conversation')conversationDraft=null;if(modal==='new-main')newMainDraft=null;modal=null;ui('overlay').hidden=true;ui('dialog').innerHTML='';root.querySelectorAll('[inert]').forEach(el=>el.inert=false);if(restore){const target=focusBack?.isConnected?focusBack:root.querySelector('[data-node="'+state?.selectedId+'"] .wm-node-main')||ui('topic-input');target?.focus({preventScroll:true});}}
+  function header(eyebrow,title){return '<div class="wm-dialog-header"><div><p class="wm-small">'+fixed(eyebrow)+'</p><h2 id="wm-dialog-title">'+fixed(title)+'</h2></div><button type="button" class="wm-close" data-action="close" aria-label="닫고 지도로 돌아가기">×</button></div>';}
   function openChat(id,tab='chat',options={}){
     const n=getNode(id);if(!n)return;
     clearTimeout(clickTimer);clickTimer=null;
@@ -1521,7 +1680,7 @@
   function renderChatFocus(){
     const n=getNode(chatNodeId),host=ui('chat-focus');if(!n||!host)return;
     const parent=ancestors(n)[0],wasOpen=Boolean(host.querySelector('details')?.open);
-    host.innerHTML='<details class="wm-chat-context" '+(wasOpen?'open':'')+'><summary>'+fixed('노드 내용')+' · 이어진 생각</summary><div class="wm-chat-focus-content" data-focus-node="'+n.id+'">'+esc(nodeDisplayContent(n))+(parent?'\n\n이어진 '+(parent.nodeKind==='question'?'질문':'생각')+': '+esc(parent.title):'')+'\n\n처음 생각: '+esc(state.purpose)+'</div></details>'+(n.nodeKind==='question'&&n.method?sourceHTML(n.method,n.facet):'');
+    host.innerHTML='<details class="wm-chat-context" '+(wasOpen||n.mainCreationDialogue?'open':'')+'><summary>'+fixed('노드 내용')+' · 이어진 생각</summary><div class="wm-chat-focus-content" data-focus-node="'+n.id+'">'+esc(nodeDisplayContent(n))+(parent?'\n\n이어진 '+(parent.nodeKind==='question'?'질문':'생각')+': '+esc(parent.title):'')+'\n\n처음 생각: '+esc(state.purpose)+'</div></details>'+(n.nodeKind==='question'&&n.method?sourceHTML(n.method,n.facet):'');
   }
   function updateChatContext(){
     const n=getNode(chatNodeId);if(!n||!ui('chat-node-select'))return;
@@ -1537,10 +1696,10 @@
       '<div class="wm-chat-focus" data-ui="chat-focus" aria-label="현재 대화 중인 노드의 내용과 맥락"></div>'+
       '<div class="wm-tabs" role="tablist" aria-label="현재 노드의 대화와 검토">'+
       '<button type="button" class="wm-tab" id="wm-chat-tab" role="tab" aria-selected="'+(chatTab==='chat')+'" aria-controls="wm-chat-pane" data-action="tab" data-tab="chat">대화 <span class="wm-small" data-ui="chat-count">'+n.messages.filter(m=>m.role==='user').length+'</span></button>'+
-      '<button type="button" class="wm-tab" id="wm-eval-tab" data-ui="chat-review-tab" role="tab" aria-selected="'+(chatTab==='evaluation')+'" aria-controls="wm-eval-pane" data-action="tab" data-tab="evaluation" aria-label="검토 · 추후 수정 예정" title="추후 수정 예정"><span class="wm-provisional">검토 *</span></button></div>'+
+      '<button type="button" class="wm-tab" id="wm-eval-tab" data-ui="chat-review-tab" role="tab" aria-selected="'+(chatTab==='evaluation')+'" aria-controls="wm-eval-pane" data-action="tab" data-tab="evaluation" aria-label="검토">검토</button></div>'+
       '<div class="wm-chat-view" id="wm-chat-pane" role="tabpanel" aria-labelledby="wm-chat-tab" '+(chatTab!=='chat'?'hidden':'')+'>'+
       '<div class="wm-messages" data-ui="messages" role="log" aria-label="현재 노드의 대화 기록" aria-live="polite" aria-relevant="additions text"></div>'+
-      '<form class="wm-compose" data-ui="chat-form"><div class="wm-compose-box"><textarea data-ui="chat-input" aria-label="현재 노드에 대한 메시지" maxlength="2000" placeholder="'+(n.nodeKind==='question'?'이 질문에 대해 떠오른 생각을 적어 주세요.':'이 생각을 구체화해 보세요.')+'"></textarea><div class="wm-compose-actions"><button type="button" class="wm-btn wm-compose-save" data-action="new-conversation" data-ui="new-conversation" '+(hasAnswers?'':'disabled')+'>대화 '+term('노드')+' 만들기</button><button type="submit" class="wm-btn wm-primary">전송</button></div></div></form></div>'+
+      '<form class="wm-compose" data-ui="chat-form"><div class="wm-compose-box"><textarea data-ui="chat-input" aria-label="현재 노드에 대한 메시지" maxlength="2000" placeholder="'+(n.nodeKind==='question'?'이 질문에 대해 떠오른 생각을 적어 주세요.':'이 생각을 구체화해 보세요.')+'"></textarea><div class="wm-compose-actions"><button type="button" class="wm-btn wm-compose-save" data-action="new-conversation" data-ui="new-conversation" '+(hasAnswers?'':'disabled')+'>'+term('답변 노드로 남기기')+'</button><button type="submit" class="wm-btn wm-primary">전송</button></div></div></form></div>'+
       '<div class="wm-tab-content" id="wm-eval-pane" role="tabpanel" aria-labelledby="wm-eval-tab" '+(chatTab!=='evaluation'?'hidden':'')+'></div></div>';
     ui('chat-input').value=drafts[n.id]||'';updateChatContext();renderMessages();renderChatPane();ui('chat-panel').insertAdjacentHTML('beforeend',resizeHandleHTML('chat'));
   }
@@ -1556,11 +1715,11 @@
   function renderMessages(){
     const n=getNode(chatNodeId),host=ui('messages');if(!n||!host)return;
     const method=engine.methods.questionFirst;
-    const first='<div class="wm-message"><div class="wm-message-text">'+esc(greeting(n))+'</div><p class="wm-interaction-source">진행 방식 · <a href="'+esc(method.url)+'" target="_blank" rel="noopener noreferrer">'+esc(method.citation)+'</a> — 질문에 답하며 직접 아이디어를 발전시키는 시연입니다. 실제 AI 답변을 생성하지는 않습니다.</p></div>';
+    const first=n.mainCreationDialogue?'':'<div class="wm-message"><div class="wm-message-text">'+esc(greeting(n))+'</div><p class="wm-interaction-source">진행 방식 · <a href="'+esc(method.url)+'" target="_blank" rel="noopener noreferrer">'+esc(method.citation)+'</a> — 질문에 답하며 직접 아이디어를 발전시키는 시연입니다. 실제 AI 답변을 생성하지는 않습니다.</p></div>';
     const cards=n.messages.map((m,i)=>{
       const saved=savedThoughtIds(m);
       const links=saved.length?'<div class="wm-conversation-list">'+saved.map(id=>{const node=getNode(id);return '<button type="button" data-action="chat" data-id="'+id+'" class="wm-drag-message" draggable="true" data-drag-kind="saved" data-saved-id="'+id+'" title="클릭해서 열기 · 지도로 끌어 위치 변경">'+esc(node.nodeKind==='main'?'메인 · '+node.title:'대화 · '+node.title)+'</button>';}).join('')+'</div>':'';
-      const actions=m.role==='user'?'<div class="wm-message-actions"><button type="button" data-action="new-conversation" data-index="'+i+'">이 답으로 대화 '+term('노드')+' 만들기</button><button type="button" data-action="new-conversation-main" data-index="'+i+'">메인 '+term('노드')+' 만들기</button><button type="button" class="wm-drag-message" draggable="true" data-drag-kind="message" data-index="'+i+'" title="지도에 놓은 다음 내용을 확인하고 수정하기">↗ 지도로 끌기</button></div>':'';
+      const actions='';
       const legacy=m.idea?'<div class="wm-add-idea"><span class="wm-tag">이전 시연의 탐색 질문</span><p style="margin-top:7px">'+esc(m.idea.title)+'</p>'+(getNode(m.savedIdeaNodeId||m.savedIdeaNodes?.sub)?'<button type="button" class="wm-btn" data-action="chat" data-id="'+(m.savedIdeaNodeId||m.savedIdeaNodes?.sub)+'">저장된 질문 열기</button>':'')+'</div>':'';
       return '<div class="wm-message '+(m.role==='user'?'wm-user':'')+'">'+(m.role==='user'?'<div class="wm-message-label">나</div>':'')+'<div class="wm-message-text">'+esc(m.role==='user'?m.text:displayReply(m.text))+'</div>'+actions+links+legacy+'</div>';
     });
@@ -1598,14 +1757,14 @@
     conversationDraft={sourceId,role:role==='main'?'main':'sub',dropTargetId,dropY,entries};
     openModal('conversation');
     const optionIndex=selected<0?0:selected,entry=entries[optionIndex];
-    ui('dialog').innerHTML=header('대화에서 나온 내 생각을 나누어 지도에 남겨요',(role==='main'?'메인':'대화')+' 노드 만들기')+
+    ui('dialog').innerHTML=header('대화에서 나온 내 생각을 나누어 지도에 남겨요',role==='main'?'메인 노드 만들기':'답변 노드 만들기')+
       '<form class="wm-tab-content wm-form-stack" data-ui="conversation-form">'+
       '<p class="wm-conversation-hint">사용자가 실제로 적은 답변에서 시작합니다. 쉼표로 나눈 생각을 하나씩 선택하거나 내용을 직접 수정해 여러 노드를 만들 수 있어요.</p>'+
       '<label>바탕이 되는 내 답변<select class="wm-source-select" name="source" data-ui="conversation-source">'+entries.map((choice,i)=>'<option value="'+i+'" '+(i===optionIndex?'selected':'')+'>'+esc(choice.label)+'</option>').join('')+'</select></label>'+
       '<label>이 노드에 담을 생각<textarea class="wm-field" name="content" rows="7" maxlength="3000" required>'+esc(entry.text)+'</textarea></label>'+
       '<label>지도에 표시할 제목 · 직접 수정 가능<input class="wm-field" name="summary" maxlength="100" required value="'+esc(summaryDraft(entry.text))+'"></label>'+
-      '<p class="wm-conversation-hint">현재 대화를 보관한 채 별도의 대화 노드를 계속 만들 수 있습니다. 내용은 저장하기 전에 직접 확인해 주세요.</p>'+
-      '<div class="wm-dialog-footer"><button type="button" class="wm-btn" data-action="close">취소</button><button type="submit" class="wm-btn wm-primary" data-action="save-conversation">'+term('노드')+' 만들기</button></div></form>';
+      '<p class="wm-conversation-hint">내용을 확인하고 수정한 뒤 저장할 수 있어요.</p>'+
+      '<div class="wm-dialog-footer"><button type="button" class="wm-btn" data-action="close">취소</button><button type="submit" class="wm-btn wm-primary" data-action="save-conversation">'+term('답변 노드로 남기기')+'</button></div></form>';
     focusModal();
   }
   function changeConversationSource(index){
@@ -1619,21 +1778,21 @@
     const parent=draft.role==='sub'?getNode(draft.dropTargetId)||source:null;
     const node=addNode({title,content,origin:'user',fromChat:true,type:'idea',nodeKind:draft.role==='main'?'main':'conversation',role:draft.role,relation:draft.role==='main'?'chat':'conversation',parentId:parent?.id||null,sourceMessageIndex:entry.messageIndex,sourceExcerpt:entry.text,method:null,facet:''},parent?.id||null);
     if(draft.role==='main'){
-      let insertion=draft.dropY===null?state.mainOrder.indexOf(ownerMain(source)?.id)+1:state.mainOrder.findIndex(id=>positions[id]?.cy>draft.dropY);
-      if(insertion<0)insertion=state.mainOrder.length;
-      state.mainOrder.splice(insertion,0,node.id);
+      const sourcePosition=positions[ownerMain(source)?.id]||{cx:220,cy:150};
+      node.manualPosition={x:Math.max(140,sourcePosition.cx+350),y:Math.max(95,draft.dropY??sourcePosition.cy+180)};
+      state.mainOrder.push(node.id);state.mainChains.push([node.id]);
     }
     const message=source.messages[entry.messageIndex];
     if(message){message.savedThoughts=Array.isArray(message.savedThoughts)?message.savedThoughts:[];message.savedThoughts.push(node.id);}
     state.activity.idea=true;
     closeModal(false);state.selectedId=source.id;render();if(chatNodeId===source.id)renderMessages();
     if(draft.role==='main')fit();else requestAnimationFrame(()=>centerNode(node.id));
-    toast((draft.role==='main'?'메인':'대화')+' 노드를 만들었어요. 다른 생각도 같은 대화에서 남길 수 있어요.');
+    toast(draft.role==='main'?'메인 노드를 만들었어요.':'답변 노드를 만들었어요.');
   }
   function saveMessage(index,ideaMode=false,role='sub',sourceId=chatNodeId,dropTargetId=null,dropY=null){
     if(ideaMode){
       const message=getNode(sourceId)?.messages[index],saved=message?.savedIdeaNodeId||message?.savedIdeaNodes?.sub;
-      if(saved&&getNode(saved))openChat(saved);else toast('새 질문은 아이디어 확장 메뉴에서 만들어 주세요.');
+      if(saved&&getNode(saved))openChat(saved);else toast('새 질문은 질문 받기 메뉴에서 만들어 주세요.');
       return;
     }
     openConversationEditor(index,role,sourceId,dropTargetId,dropY);
@@ -1686,7 +1845,7 @@
     root.addEventListener('dragend',()=>{draggedMessage=null;clear();},true);
   }
   function ensureEvaluation(n){if(!n.evaluation)n.evaluation={items:engine.evaluate(n,ancestors(n),engineContext()),messageCount:n.messages.length};return n.evaluation;}
-  function renderChatPane(){const n=getNode(chatNodeId);if(!n)return;root.querySelectorAll('.wm-tab[data-action="tab"]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===chatTab)));$('#wm-chat-pane').hidden=chatTab!=='chat';$('#wm-eval-pane').hidden=chatTab!=='evaluation';if(chatTab==='evaluation'){const ev=ensureEvaluation(n);state.activity.evaluated=true;$('#wm-eval-pane').innerHTML='<div class="wm-eval-heading"><span class="wm-tag">'+(n.type==='topic'?'주제의 탐색 가능성':n.type==='question'?'질문의 탐색 가능성':'아이디어의 논증 검토')+'</span><span class="wm-small wm-provisional">잠정 검토 *</span></div><p class="wm-small">질문 유형으로 생각을 점검합니다. 사실 확인이나 자동 평가 결과는 아닙니다.</p>'+ev.items.map(it=>'<div class="wm-eval-item"><h3>'+esc(it.label)+'</h3><p>'+esc(it.text)+'</p><small class="wm-eval-method">참고 · <a href="'+esc(engine.methods[it.method]?.url||'#')+'" target="_blank" rel="noopener noreferrer">'+esc(engine.methods[it.method]?.citation||'질문 방법론')+'</a> — '+esc(reviewDetail(it))+'</small></div>').join('')+'<details class="wm-method-reference"><summary>질문 설계에 참고한 논문 및 질문 방법론</summary><a href="https://arxiv.org/abs/2611.07792" target="_blank" rel="noopener noreferrer">Favero 외(2026) · 주장과 근거의 연결, 글 전체의 논증 흐름을 따로 살펴보는 질문</a><a href="https://www.criticalthinking.org/store/products/the-thinkers-guide-to-socratic-questioning/231" target="_blank" rel="noopener noreferrer">Paul & Elder · 표현의 뜻과 숨은 전제, 다른 관점을 점검하는 질문</a><a href="https://www.d.dccam.org/Projects/Genocide/pdf/Papers-EN/Chris%20Dearing-Socratic%20Questioning%20Part%202-EN.pdf" target="_blank" rel="noopener noreferrer">Elder & Paul(2007) · 근거가 충분한지, 추론이 타당한지 되묻는 방식</a><a href="https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2019.00126/full" target="_blank" rel="noopener noreferrer">Le(2019) · 질문 유형의 학습 도구 적용을 다룬 보조 문헌</a></details>';save();}}
+  function renderChatPane(){const n=getNode(chatNodeId);if(!n)return;root.querySelectorAll('.wm-tab[data-action="tab"]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===chatTab)));$('#wm-chat-pane').hidden=chatTab!=='chat';$('#wm-eval-pane').hidden=chatTab!=='evaluation';if(chatTab==='evaluation'){const ev=ensureEvaluation(n);state.activity.evaluated=true;$('#wm-eval-pane').innerHTML='<div class="wm-eval-heading"><span class="wm-tag">'+(n.type==='topic'?'주제의 탐색 가능성':n.type==='question'?'질문의 탐색 가능성':'아이디어의 논증 검토')+'</span><span class="wm-small">잠정 검토</span></div><p class="wm-small">질문 유형으로 생각을 점검합니다. 사실 확인이나 자동 평가 결과는 아닙니다.</p>'+ev.items.map(it=>'<div class="wm-eval-item"><h3>'+esc(it.label)+'</h3><p>'+esc(it.text)+'</p><small class="wm-eval-method">참고 · <a href="'+esc(engine.methods[it.method]?.url||'#')+'" target="_blank" rel="noopener noreferrer">'+esc(engine.methods[it.method]?.citation||'질문 방법론')+'</a> — '+esc(reviewDetail(it))+'</small></div>').join('')+'<details class="wm-method-reference"><summary>질문 설계에 참고한 논문 및 질문 방법론</summary><a href="https://arxiv.org/abs/2611.07792" target="_blank" rel="noopener noreferrer">Favero 외(2026) · 주장과 근거의 연결, 글 전체의 논증 흐름을 따로 살펴보는 질문</a><a href="https://www.criticalthinking.org/store/products/the-thinkers-guide-to-socratic-questioning/231" target="_blank" rel="noopener noreferrer">Paul & Elder · 표현의 뜻과 숨은 전제, 다른 관점을 점검하는 질문</a><a href="https://www.d.dccam.org/Projects/Genocide/pdf/Papers-EN/Chris%20Dearing-Socratic%20Questioning%20Part%202-EN.pdf" target="_blank" rel="noopener noreferrer">Elder & Paul(2007) · 근거가 충분한지, 추론이 타당한지 되묻는 방식</a><a href="https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2019.00126/full" target="_blank" rel="noopener noreferrer">Le(2019) · 질문 유형의 학습 도구 적용을 다룬 보조 문헌</a></details>';save();}}
 
   function openOriginal(){openModal('original');ui('dialog').innerHTML=header('입력한 과제와 글의 출발점','처음 입력한 생각')+'<div class="wm-tab-content"><div class="wm-callout" style="white-space:pre-wrap">'+esc(state.originalInput)+'</div><p class="wm-small">처음 입력한 과제입니다. '+term('메인 노드')+'는 이와 별도로 만들고 수정할 수 있어요.</p></div><div class="wm-dialog-footer">'+(getNode('n1')?'<button type="button" class="wm-btn" data-action="edit" data-id="n1">첫 '+term('메인 노드')+' 직접 수정</button>':'<span class="wm-small">아직 '+term('메인 노드')+'가 없습니다.</span>')+'<button type="button" class="wm-btn wm-primary" data-action="close">지도로 돌아가기</button></div>';focusModal();}
   function summaryDraft(content){const one=String(content||'').replace(/\s+/g,' ').trim();return short(one.split(/(?<=[.!?。])\s+/)[0]||one,66);}
@@ -1714,19 +1873,41 @@
   function openPatchNotes(){
     openModal('patch-notes');
     ui('dialog').innerHTML=header('버전별 변경 기록','패치노트')+'<div class="wm-tab-content">'+
-      '<section class="wm-patch-version"><h3>1.5 · 최종 버전</h3><ul><li>메인·질문·대화 노드를 색·크기·형태·이름으로 구분</li><li>노드 클릭으로 해당 대화 열기; 메뉴의 핀·대화 열기 제거, 더블클릭 핀 유지</li><li>메인 또는 대화 노드를 확장해 질문 노드 생성, 질문의 대화를 거쳐 대화 노드 작성</li><li>사용자의 실제 답변을 나누어 확인·수정한 뒤 한 대화에서 여러 대화 노드 생성</li><li>질문·대화 노드를 다른 서브 노드 위로 끌어 앞에 끼우거나 뒤에 잇고, 같은 가지 안의 순서를 변경; 하위 연결·핀·대화 내용 유지</li><li>대화에서 검토·다른 아이디어 단축 버튼 제거, 질문에 대한 생각을 구체화하는 후속 질문 제공</li><li>대화창의 중복된 노드 제목·안내 문구·닫기 버튼을 없애고 대화 노드 만들기를 전송 옆으로 옮겨 대화 기록 공간을 넓힘</li><li>이전 작업 기록과 핀·대화를 새 노드 유형에 맞게 불러오기</li></ul></section>'+
+      '<section class="wm-patch-version"><h3>1.6 · 최종본</h3><ul><li>주제에 맞는 독립적인 메인 아이디어 세 가지 추천과 직접 입력 제공</li><li>문제 재구성·조건 구체화 방법을 참고해 추천 내용을 구체화</li><li>추천 카드와 직접 입력 칸을 한 화면에 배치</li><li>첫 메인 노드도 같은 카드 팝업을 사용하되 직접 입력을 맨 위에 두고, 추천 선택을 막은 채 시연 아이디어가 타이핑된 뒤 대화 없이 바로 생성</li><li>팝업에서 대화로 메인 아이디어를 구체화하고 수정한 내용과 대화 기록을 새 노드에 저장</li><li>생성 후 해당 노드의 내용과 대화를 대화창에서 바로 표시</li><li>메인 아이디어 대화의 전송 버튼을 입력 칸 옆으로 이동하고 추천 아이디어로 돌아가기 제공</li><li>대화 기록별 저장·끌기 버튼을 답변 노드로 남기기로 통합</li><li>새 메인 노드는 따로 만들고, 드래그해 기존 메인 노드 연결에서 분리하거나 다시 연결</li><li>생각 잇기의 여섯 번째 칸에 직접 입력을 추가</li><li>메인 노드 제목 아래에 작성한 메인 아이디어를 작게 표시</li><li>메인 아이디어와 지도 제목을 각각 수정하도록 입력 연동 제거</li><li>용어의 빨간색과 별표 표시 제거</li></ul></section>'+
+      '<section class="wm-patch-version"><h3>1.5 · 이전 버전</h3><ul><li>메인·질문·대화 노드를 색·크기·형태·이름으로 구분</li><li>노드 클릭으로 해당 대화 열기; 메뉴의 핀·대화 열기 제거, 더블클릭 핀 유지</li><li>메인 또는 대화 노드를 확장해 질문 노드 생성, 질문의 대화를 거쳐 대화 노드 작성</li><li>사용자의 실제 답변을 나누어 확인·수정한 뒤 한 대화에서 여러 대화 노드 생성</li><li>질문·대화 노드를 다른 서브 노드 위로 끌어 앞에 끼우거나 뒤에 잇고, 같은 가지 안의 순서를 변경; 하위 연결·핀·대화 내용 유지</li><li>대화에서 검토·다른 아이디어 단축 버튼 제거, 질문에 대한 생각을 구체화하는 후속 질문 제공</li><li>대화창의 중복된 노드 제목·안내 문구·닫기 버튼을 없애고 대화 노드 만들기를 전송 옆으로 옮겨 대화 기록 공간을 넓힘</li><li>이전 작업 기록과 핀·대화를 새 노드 유형에 맞게 불러오기</li></ul></section>'+
       '<section class="wm-patch-version"><h3>1.4 · 이전 버전</h3><ul><li>두 시연 과제 중 하나를 선택하면 주제가 타이핑되고, 생각 펼치기를 눌러 시작</li><li>빈 지도를 우클릭해 메인 노드를 만들면 과제에 맞는 첫 생각이 타이핑됨</li><li>RST 관계를 활용한 앞·뒷문단 선택지, MAIKE·소크라테스식 검토 질문, 문제 재구성·대안 탐색·SCAMPER 방식의 확장 질문 제공</li><li>전개·검토·확장 질문마다 참고 문헌에서 응용한 질문 방식을 설명하고 원문 링크 제공; 지도 노드에는 짧은 출처를 연하게 표시하고 칸을 넓혀 읽기 쉽게 개선</li><li>사용자가 질문에 답하며 직접 생각을 발전시키는 대화 방식 적용</li><li>대화 메시지를 메인·서브 노드로 저장하거나 지도에 끌어 놓아 연결; 다시 끌면 기존 노드의 위치를 변경</li><li>대화·모은 생각 패널의 안쪽 세로 변으로 폭을, 아래 변으로 높이를 조절하고 크기를 저장</li><li>추후 수정할 노드 용어에 빨간 별표 표시</li></ul></section>'+
       '<section class="wm-patch-version"><h3>1.3 · 이전 버전</h3><ul><li>시작 입력을 주제·아이디어·평가 기준 중심으로 수정하고 메인 노드를 아이디어로 표시</li><li>지도의 빈 곳 우클릭으로 메인 노드 생성, 드래그로 이동·연결</li><li>확장 개수 선택, 앞·뒷문단 이름 변경, 핀 안내, 메인 노드 클릭 안내</li><li>노드 내용의 요약 초안 생성과 직접 수정 지원</li><li>노드에 마우스를 올리면 양쪽 패널 표시, 지도 안내문과 불필요한 문구 제거</li><li>추후 수정할 검토·확장·앞문단·뒷문단과 시연용 질문에 빨간 별표 표시</li><li>새 메인 노드를 다른 아이디어 위·아래에 끼워 넣고 모든 메인 노드를 세로로 연결</li></ul></section>'+
       '<section class="wm-patch-version"><h3>1.2 · 이전 버전</h3><ul><li>선택 노드 메뉴와 안내 문구가 있던 줄 전체 제거</li><li>대화 창 표시 오류 수정 및 핀이 없어도 개요 창 열기 가능</li></ul></section>'+
       '<section class="wm-patch-version"><h3>1.1 · 이전 버전</h3><ul><li>대화 패널을 왼쪽, 모은 생각을 오른쪽에 배치하고 지도를 가운데에 유지</li><li>개요 정리를 수정 가능한 초안 대신 📌 노드의 문단별 텍스트 목록으로 변경</li><li>노드를 더블클릭하면 📌 채택과 해제가 전환되도록 추가</li><li>처음 입력·다른 주제로 시작 옆에 버전별 패치노트 창 추가</li></ul></section>'+
       '<section class="wm-patch-version"><h3>1.0 · 이전 버전</h3><ul><li>주제를 입력해 메인 노드와 생각 지도를 시작</li><li>확장으로 세부 생각을 만들고 전개로 앞뒤 문단 노드를 추가</li><li>노드별 대화와 생각 검토, 노드 직접 수정 기능 제공</li><li>📌로 활용할 생각을 모으고 순서를 관리</li><li>핀 목록을 바탕으로 수정 가능한 개요 초안을 생성</li><li>지도 이동·확대, 노드 메뉴와 메인 노드 순서 변경 지원</li></ul></section>'+
-      '</div><div class="wm-dialog-footer"><span class="wm-small">1.5 최종 변경 기록입니다.</span><button type="button" class="wm-btn wm-primary" data-action="close">닫기</button></div>';
+      '</div><div class="wm-dialog-footer"><span class="wm-small">1.6 최종본 변경 기록입니다.</span><button type="button" class="wm-btn wm-primary" data-action="close">닫기</button></div>';
     focusModal();
   }
   // Hold a main paragraph for 420 ms, then move it between paragraph slots.
   // This changes mainOrder only; node IDs, owners, conversations and branches stay intact.
   let mainDragSession=null,mainDragInitialized=false,mainDragClickUntil=0,mainDragVisualToken=0;
   function mainDragActive(){return Boolean(mainDragSession?.active);}
+  function shouldDetachMain(id,gx,gy){
+    const p=positions[id],worldX=(gx-view.x)/view.scale,linked=placedMainIds(id),anchor=linked.length?positions[linked[0]]?.cx:p?.cx;
+    if(!p||anchor===undefined||Math.abs(worldX-anchor)<180)return false;
+    const overAnother=state.mainOrder.some(otherId=>{
+      if(otherId===id)return false;const other=positions[otherId];if(!other)return false;
+      return Math.abs(gx-(other.cx*view.scale+view.x))<other.w*view.scale/2+24&&Math.abs(gy-(other.cy*view.scale+view.y))<other.h*view.scale/2+24;
+    });
+    return !overAnother;
+  }
+  function detachMain(id,position){
+    const node=getNode(id);if(!node||node.role!=='main')return false;
+    normalizeMainChains();
+    const groupIndex=state.mainChains.findIndex(chain=>chain.includes(id));
+    if(groupIndex>=0){
+      const group=state.mainChains[groupIndex],at=group.indexOf(id),before=group.slice(0,at),after=group.slice(at+1);
+      state.mainChains.splice(groupIndex,1,...[before,after].filter(chain=>chain.length));
+    }
+    state.mainChains.push([id]);node.manualPosition={x:Math.max(140,position.x),y:Math.max(95,position.y)};
+    state.selectedId=id;render();fit();root.querySelector('[data-node="'+id+'"]')?.classList.add('wm-snap-in');
+    return true;
+  }
   function mainDropBefore(id,worldY){
     return placedMainIds(id).find(other=>positions[other]&&worldY<positions[other].cy)||null;
   }
@@ -1761,6 +1942,15 @@
     const gx=px+session.offsetX,gy=py+session.offsetY;
     session.ghost.style.left=gx+'px';session.ghost.style.top=gy+'px';
     const worldY=(gy-view.y)/view.scale;
+    session.detach=shouldDetachMain(session.id,gx,gy);
+    if(session.detach){
+      session.slot.classList.add('wm-main-detach-slot');
+      const width=180;session.slot.style.width=width+'px';
+      session.slot.style.left=Math.max(16,Math.min(map.clientWidth-width-16,gx-width/2))+'px';
+      session.slot.style.top=Math.max(24,Math.min(map.clientHeight-24,gy+70))+'px';
+      session.slot.textContent='연결에서 분리해 놓기';layer.style.height=map.clientHeight+'px';return;
+    }
+    session.slot.classList.remove('wm-main-detach-slot');
     session.beforeId=mainDropBefore(session.id,worldY);
     const remaining=placedMainIds(session.id),index=session.beforeId?remaining.indexOf(session.beforeId):remaining.length;
     let slotY,slotX;
@@ -1806,6 +1996,12 @@
     root.classList.remove('wm-main-dragging');
     root.querySelector('[data-node="'+session.id+'"]')?.classList.remove('wm-main-lifted');
     session.slot.hidden=true;
+    if(session.detach){
+      const rect=ui('map').getBoundingClientRect(),gx=event.clientX-rect.left+session.offsetX,gy=event.clientY-rect.top+session.offsetY;
+      if(detachMain(session.id,{x:(gx-view.x)/view.scale,y:(gy-view.y)/view.scale})){
+        clearMainDragVisual();focusNode(session.id);toast('메인 노드를 연결에서 분리했어요. 다시 연결하려면 다른 메인 노드 위나 아래에 놓으세요.');return;
+      }
+    }
     reorderMain(session.id,session.beforeId);
     const destination=positions[session.id];
     if(!destination){clearMainDragVisual();return;}
@@ -1965,7 +2161,7 @@
       if(e.detail>1)return;
       if(!getNode(id)||homeVisible)return;
       openChat(id,'chat',{center:e.detail===0});
-      if(getNode(id)?.role==='main')toast(getNode(id).manualPosition?'이 노드를 다른 메인 노드 위쪽이나 아래쪽에 놓으면 세로 순서에 들어갑니다.':'메인 노드를 길게 누르면 위치를 옮길 수 있어요.');
+      if(getNode(id)?.role==='main')toast(getNode(id).manualPosition?'이 메인 노드는 따로 분리되어 있어요. 다른 메인 노드 위나 아래에 놓으면 연결됩니다.':'메인 노드를 길게 누르면 순서를 바꾸거나 옆으로 끌어 연결을 분리할 수 있어요.');
     }
     else if(a==='close-menu')dismissNodeMenu();
     else if(a==='side-tab')showSideTab(b.dataset.tab);
@@ -1974,7 +2170,7 @@
     else if(a==='expand-toggle')b.closest('.wm-expand-wrap')?.classList.toggle('wm-expand-open');
     else if(a==='expand')branch(id,b.dataset.count==='custom'?b.closest('.wm-expand-wrap').querySelector('input').value:b.dataset.count);
     else if(a==='develop')develop(id,b.dataset.direction);
-    else if(a==='choose-develop')chooseDevelop(+b.dataset.index);else if(a==='back-develop'&&developChoices){const previous=developChoices;closeModal(false);openDevelopChoices(previous.sourceId,previous.direction);}
+    else if(a==='choose-develop')chooseDevelop(+b.dataset.index);else if(a==='back-develop'&&developChoices){const previous=developChoices;closeModal(false);openDevelopChoices(previous.sourceId,previous.direction,previous.customContent);}
     else if(a==='pin')togglePin(id);
     else if(a==='pin-up')movePin(id,-1);else if(a==='pin-down')movePin(id,1);
     else if(a==='zoom-in')zoom(1.18);else if(a==='zoom-out')zoom(1/1.18);else if(a==='fit')fit();else if(a==='center')centerNode();
@@ -1982,15 +2178,28 @@
     else if(a==='new-conversation')openConversationEditor(b.dataset.index===undefined?null:Number(b.dataset.index));
     else if(a==='new-conversation-main')openConversationEditor(Number(b.dataset.index),'main');
     else if(a==='save-idea')saveMessage(Number(b.dataset.index),true);
-    else if(a==='new-main')openNewMain();else if(a==='summarize'){const form=ui('edit-form'),content=form.elements.content.value.trim();if(!content){toast('요약할 내용을 입력해 주세요.');return;}form.elements.summary.value=summaryDraft(content);form.elements.summary.focus();}
+    else if(a==='new-main')openNewMain();
+    else if(a==='choose-main-idea'&&newMainDraft?.flow==='add'){const idea=newMainDraft.options?.[Number(b.dataset.index)];if(idea)beginMainIdeaChat(idea);}
+    else if(a==='main-idea-back')returnToMainIdeaChat(ui('main-idea-review-form'));
+    else if(a==='main-idea-review')reviewMainIdea();
+    else if(a==='summarize'){const form=ui('edit-form'),content=form.elements.content.value.trim();if(!content){toast('요약할 내용을 입력해 주세요.');return;}form.elements.summary.value=summaryDraft(content);form.elements.summary.focus();}
     else if(a==='edit')openEdit(id);else if(a==='outline')openOutline();else if(a==='generate-outline')generateOutline();else if(a==='confirm-outline')generateOutline(true);else if(a==='cancel-regenerate')ui('regenerate-confirm').hidden=true;else if(a==='copy-outline')copyOutline();
   });
-  root.addEventListener('submit',e=>{if(e.target===ui('start-form')){e.preventDefault();submitStart();}else if(e.target===ui('chat-form')){e.preventDefault();send(ui('chat-input').value);}else if(e.target===ui('edit-form')){e.preventDefault();saveEdit(e.target);}else if(e.target===ui('new-main-form')){e.preventDefault();saveNewMain(e.target);}else if(e.target===ui('conversation-form')){e.preventDefault();saveConversation(e.target);}else if(e.target===ui('develop-form')){e.preventDefault();saveDevelop(e.target);}});
+  root.addEventListener('submit',e=>{if(e.target===ui('start-form')){e.preventDefault();submitStart();}else if(e.target===ui('chat-form')){e.preventDefault();send(ui('chat-input').value);}else if(e.target===ui('edit-form')){e.preventDefault();saveEdit(e.target);}else if(e.target===ui('new-main-form')){e.preventDefault();saveNewMain(e.target);}else if(e.target===ui('main-idea-inline-form')){e.preventDefault();const seed=e.target.elements.seed.value.trim();if(!seed){toast('아이디어를 적어 주세요.');return;}beginMainIdeaChat({title:nodeTitle(seed),content:seed});}else if(e.target===ui('main-idea-chat-form')){e.preventDefault();sendMainIdeaMessage(ui('main-idea-input').value);}else if(e.target===ui('main-idea-review-form')){e.preventDefault();createMainIdeaFromDraft(e.target);}else if(e.target===ui('conversation-form')){e.preventDefault();saveConversation(e.target);}else if(e.target===ui('develop-form')){e.preventDefault();saveDevelop(e.target);}else if(e.target===ui('direct-develop-form')){e.preventDefault();saveDevelop(e.target,true);}});
   root.addEventListener('pointerdown',e=>{if(!e.target.closest('.wm-context-menu'))hideContextMenu();},true);
   root.addEventListener('change',e=>{if(e.target===ui('chat-node-select'))switchChatNode(e.target.value);else if(e.target===ui('conversation-source'))changeConversationSource(Number(e.target.value));});
   root.addEventListener('input',e=>{if(e.isTrusted&&typing?.target===e.target)stopTyping();if(e.target===ui('topic-input')&&e.isTrusted){selectedScenario=null;root.querySelectorAll('[data-action="scenario"]').forEach(b=>b.setAttribute('aria-pressed','false'));ui('start-error').hidden=true;}if(e.target===ui('chat-input'))drafts[chatNodeId]=e.target.value;if(e.target.dataset.outlineField){const f=e.target.dataset.outlineField,index=e.target.dataset.outlineIndex;if(f==='name'){state.outline.name=e.target.value;state.documentTitle=e.target.value;}else state.outline.sections[+index][f]=e.target.value;state.outline.dirty=true;ui('outline-edit-status').textContent='직접 수정한 초안 · 자동 저장';save();}});
+  root.addEventListener('input',e=>{
+    const form=ui('main-idea-review-form');if(!form||!newMainDraft)return;
+    if(e.target===form.elements.title)newMainDraft.reviewTitle=e.target.value;
+    else if(e.target===form.elements.content){
+      newMainDraft.reviewContentEdited=true;
+      newMainDraft.reviewContent=e.target.value;
+    }
+  });
   root.addEventListener('keydown',e=>{
     if((e.target===ui('topic-input')||e.target===ui('chat-input'))&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(e.target===ui('topic-input'))submitStart();else send(e.target.value);}
+    if(e.target===ui('main-idea-input')&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendMainIdeaMessage(e.target.value);}
     if(e.key==='Escape'){if(modal){e.preventDefault();closeModal();}else if(!ui('context-menu').hidden){e.preventDefault();hideContextMenu();}else if(menuId){e.preventDefault();dismissNodeMenu();}else if(chatNodeId&&sideTab==='chat'){e.preventDefault();closeChat();}}
     const host=modal?ui('dialog'):null;
     if(host&&e.key==='Tab'){const fs=[...host.querySelectorAll('button:not(:disabled),input,textarea,select,a[href]')].filter(el=>!el.closest('[hidden]'));if(fs.length){const first=fs[0],last=fs[fs.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}
