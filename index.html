@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>글쓰기 생각 지도 · 1.4 미리보기</title><meta name="description" content="문단을 확장하고 연결하는 HCI 4조 프로토타입"><style>body{margin:0;padding:12px;background:light-dark(#ebeef3,#14151a);color-scheme:light dark}#writing-map-demo{width:100%;max-width:1600px;margin:auto}@media(max-width:500px){body{padding:0}#writing-map-demo{border-radius:0}}</style></head><body>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>글쓰기 생각 지도 · 1.5 최종본</title><meta name="description" content="질문에서 대화로 생각을 발전시키는 HCI 4조 프로토타입"><style>body{margin:0;padding:12px;background:light-dark(#ebeef3,#14151a);color-scheme:light dark}#writing-map-demo{width:100%;max-width:1600px;margin:auto}@media(max-width:500px){body{padding:0}#writing-map-demo{border-radius:0}}</style></head><body>
 <div id="writing-map-demo" lang="ko">
   <style>
     #writing-map-demo{color-scheme:light dark;--wm-bg:light-dark(#f8f7f3,#191c1a);--wm-paper:light-dark(#fffefa,#242824);--wm-ink:light-dark(#28392f,#e6ece3);--wm-dim:light-dark(#667167,#acb7aa);--wm-line:light-dark(#dedfd6,#444d43);--wm-soft:light-dark(#ecefe7,#30382f);--wm-green:light-dark(#345e46,#a4c7a8);--wm-on:light-dark(#fffefa,#1c2b20);--wm-tint:light-dark(#edf3e9,#2c3c2e);--wm-gold:light-dark(#806025,#dec58a);--wm-shadow:light-dark(#24382c17,#00000040);font-family:Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14px;line-height:1.55;color:var(--wm-ink);position:relative;background:var(--wm-bg);min-height:740px;isolation:isolate;overflow:hidden;border-radius:14px}
@@ -166,7 +166,6 @@
     #writing-map-demo .wm-compose-box{display:flex;align-items:flex-end;gap:7px;border:1px solid var(--wm-line);border-radius:11px;padding:8px;background:var(--wm-bg)}
     #writing-map-demo .wm-compose textarea{min-height:46px;max-height:110px;resize:vertical;width:100%;background:transparent;border:0;padding:4px;font-size:13px;line-height:1.6}
     #writing-map-demo .wm-compose .wm-btn{padding:8px 11px}
-    #writing-map-demo .wm-compose-note{font-size:10px;color:var(--wm-dim);margin-top:6px}
     #writing-map-demo .wm-tab-content{padding:20px;overflow:auto;flex:1;min-height:0}
     #writing-map-demo .wm-eval-heading{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-bottom:12px}
     #writing-map-demo .wm-eval-item{margin-top:17px;border-top:1px solid var(--wm-line);padding-top:12px}
@@ -394,11 +393,9 @@
     #writing-map-demo .wm-map{height:680px}
     #writing-map-demo .wm-sidebar-chat{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
     #writing-map-demo .wm-sidebar-chat .wm-chat-panel{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;height:100%;border:0;border-radius:0;background:var(--wm-paper);box-shadow:none;overflow:hidden}
-    #writing-map-demo .wm-chat-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:17px 18px 14px;flex-shrink:0}
+    #writing-map-demo .wm-chat-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 7px;flex-shrink:0}
+    #writing-map-demo .wm-chat-heading[hidden]{display:none}
     #writing-map-demo .wm-chat-heading>div{min-width:0}
-    #writing-map-demo .wm-chat-heading .wm-small{font-size:11px;color:var(--wm-green);margin-bottom:6px}
-    #writing-map-demo .wm-chat-heading h3{font-size:16px;font-weight:500;line-height:1.55;overflow-wrap:anywhere;max-height:100px;overflow:auto}
-    #writing-map-demo .wm-chat-heading .wm-close{flex-shrink:0}
     #writing-map-demo .wm-sidebar-chat .wm-chat-focus{display:block;min-height:0;padding:0;border-top:1px solid var(--wm-line);border-bottom:1px solid var(--wm-line);background:var(--wm-bg);flex-shrink:0}
     #writing-map-demo .wm-chat-context summary{padding:9px 18px;font-size:12px;color:var(--wm-dim)}
     #writing-map-demo .wm-chat-context summary:hover{color:var(--wm-ink)}
@@ -415,14 +412,13 @@
     #writing-map-demo .wm-sidebar-chat .wm-quick button{font-size:12px;padding:5px 8px}
     #writing-map-demo .wm-sidebar-chat .wm-compose{padding:9px 14px 11px;flex-shrink:0}
     #writing-map-demo .wm-sidebar-chat .wm-compose textarea{min-height:60px;max-height:110px;font-size:14px;line-height:1.6}
-    #writing-map-demo .wm-sidebar-chat .wm-compose-note{font-size:11px;margin-top:6px}
     #writing-map-demo .wm-sidebar-chat .wm-tab-content{padding:17px 18px;flex:1;min-height:0;overflow:auto}
     #writing-map-demo .wm-node.wm-chatting{border-color:var(--wm-green);box-shadow:0 0 0 3px var(--wm-tint),0 5px 16px var(--wm-shadow)}
     #writing-map-demo .wm-node.wm-chatting::after{content:'대화 중';position:absolute;top:-12px;right:10px;padding:2px 7px;border-radius:5px;background:var(--wm-green);color:var(--wm-on);font-size:11px;line-height:1.5;pointer-events:none}
     @media(min-width:761px) and (max-width:980px){#writing-map-demo .wm-pins-panel{padding:19px 16px}}
     @media(max-width:760px){#writing-map-demo .wm-side{width:100%;height:660px;min-height:660px;max-height:660px;padding:0}#writing-map-demo .wm-pins-panel{padding:18px 20px}#writing-map-demo .wm-map{height:470px}}
-    @media(max-width:430px){#writing-map-demo .wm-pins-panel{padding:17px 16px}#writing-map-demo .wm-chat-heading{padding:15px 14px 12px}#writing-map-demo .wm-chat-heading h3{font-size:15px}#writing-map-demo .wm-sidebar-chat .wm-messages{padding:15px}#writing-map-demo .wm-sidebar-chat .wm-compose{padding-left:12px;padding-right:12px}}
-    @media(pointer:coarse){#writing-map-demo .wm-side-tab,#writing-map-demo .wm-sidebar-chat .wm-quick button{min-height:44px}#writing-map-demo .wm-chat-heading .wm-close{min-width:44px;min-height:44px}}
+    @media(max-width:430px){#writing-map-demo .wm-pins-panel{padding:17px 16px}#writing-map-demo .wm-chat-heading{padding:15px 14px 12px}#writing-map-demo .wm-sidebar-chat .wm-messages{padding:15px}#writing-map-demo .wm-sidebar-chat .wm-compose{padding-left:12px;padding-right:12px}}
+    @media(pointer:coarse){#writing-map-demo .wm-side-tab,#writing-map-demo .wm-sidebar-chat .wm-quick button{min-height:44px}}
 
     #writing-map-demo .wm-menu-backdrop{display:none!important}
     #writing-map-demo .wm-orbit-layer{pointer-events:none}
@@ -438,8 +434,7 @@
     @media(pointer:coarse){#writing-map-demo .wm-hover-action{min-height:44px}#writing-map-demo .wm-hover-close{width:44px;height:44px}}
 
     #writing-map-demo .wm-chat-heading>div{flex:1}
-    #writing-map-demo .wm-chat-node-switcher{margin-bottom:12px}
-    #writing-map-demo .wm-chat-node-switcher label{display:block;font-size:11px;line-height:1.5;color:var(--wm-dim);margin-bottom:5px}
+    #writing-map-demo .wm-chat-node-switcher{margin-bottom:0}
     #writing-map-demo .wm-chat-node-select{display:block;width:100%;min-width:0;max-width:100%;min-height:36px;padding:7px 9px;border:1px solid var(--wm-border-strong);border-radius:7px;background:var(--wm-paper);color:var(--wm-ink);font-family:inherit;font-size:13px;line-height:1.5;text-overflow:ellipsis}
     #writing-map-demo .wm-hover-edit{display:flex;align-items:center;justify-content:center;flex-shrink:0;min-height:28px;padding:4px 7px;border:1px solid light-dark(#ffffff26,#ffffff24);border-radius:6px;background:transparent;color:var(--wm-menu-text);font-size:11px;line-height:1.5;white-space:nowrap}
     #writing-map-demo .wm-hover-edit:hover,#writing-map-demo .wm-hover-edit:focus-visible{background:var(--wm-menu-hover);border-color:var(--wm-menu-hover)}
@@ -506,6 +501,40 @@
     #writing-map-demo .wm-provisional-key{color:var(--wm-provisional);font-weight:700}
     @media(max-width:760px){#writing-map-demo .wm-layout{display:flex;flex-direction:column;min-height:0}#writing-map-demo .wm-map{height:470px}#writing-map-demo .wm-sidebar-chat,#writing-map-demo .wm-pins-panel{position:relative;top:auto;left:auto;right:auto;max-height:0;height:0;min-height:0;overflow:hidden;border:0;padding:0;order:2}#writing-map-demo.wm-panels-visible .wm-sidebar-chat{width:100%;height:560px;max-height:560px;min-height:560px;border-top:1px solid var(--wm-line)}#writing-map-demo.wm-panels-visible .wm-pins-panel{width:100%;height:360px;max-height:360px;min-height:360px;order:3;border-top:1px solid var(--wm-line);padding:18px 20px 37px}#writing-map-demo .wm-expand-submenu{left:auto;right:0;top:100%}#writing-map-demo .wm-resize-handle{display:none}}
 
+    /* Questions invite a reply; conversation cards hold the writer's developed ideas. */
+    #writing-map-demo .wm-node[data-node-kind="main"]{border-radius:17px;background:var(--wm-paper)}
+    #writing-map-demo .wm-node[data-node-kind="question"]{border-radius:23px;border-style:dashed;border-color:light-dark(#6195cb,#8cb5e3);background:light-dark(#eef5ff,#26364b)}
+    #writing-map-demo .wm-node[data-node-kind="question"]::before{background:light-dark(#3780cc,#84b9ef);opacity:.9}
+    #writing-map-demo .wm-node[data-node-kind="question"] .wm-node-meta{color:light-dark(#155caa,#a6d2ff)}
+    #writing-map-demo .wm-node[data-node-kind="conversation"]{border-radius:13px;border-color:light-dark(#72a69b,#8ec8b7);background:light-dark(#edfaf5,#273b36)}
+    #writing-map-demo .wm-node[data-node-kind="conversation"]::before{background:light-dark(#3b927b,#8ad4bd);opacity:.9}
+    #writing-map-demo .wm-node[data-node-kind="conversation"] .wm-node-meta{color:light-dark(#187360,#a3e1c8)}
+    #writing-map-demo .wm-node[data-node-kind="question"].wm-pinned{background:light-dark(#eef5ff,#26364b)}
+    #writing-map-demo .wm-node[data-node-kind="conversation"].wm-pinned{background:light-dark(#edfaf5,#273b36)}
+    #writing-map-demo .wm-node.wm-chatting{outline:3px solid var(--wm-green);outline-offset:4px}
+    #writing-map-demo .wm-node.wm-chatting::after{content:'대화 중'}
+    #writing-map-demo .wm-node[data-node-kind="question"].wm-shrunk,#writing-map-demo .wm-node[data-node-kind="conversation"].wm-shrunk{border-radius:10px}
+    #writing-map-demo .wm-node.wm-shrunk .wm-node-textbox{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
+    #writing-map-demo .wm-node.wm-shrunk .wm-node-mini-index{white-space:nowrap;line-height:1.4}
+    #writing-map-demo .wm-sidebar-chat .wm-compose{border-top:1px solid var(--wm-line);padding:7px 12px 8px}
+    #writing-map-demo .wm-sidebar-chat .wm-compose-box{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+    #writing-map-demo .wm-sidebar-chat .wm-compose textarea{min-height:43px;max-height:110px;min-width:0}
+    #writing-map-demo .wm-compose-actions{display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap}
+    #writing-map-demo .wm-compose-actions .wm-btn{min-height:32px;line-height:1.35}
+    #writing-map-demo .wm-compose-actions .wm-compose-save{font-size:12px;white-space:normal}
+    #writing-map-demo .wm-node.wm-sub-lifted{opacity:.35;transform:scale(1.04)}
+    #writing-map-demo .wm-node.wm-sub-drop-target{outline:3px solid var(--wm-green);outline-offset:5px}
+    #writing-map-demo .wm-node.wm-sub-drop-invalid{outline-color:var(--wm-provisional)}
+    #writing-map-demo.wm-sub-dragging,#writing-map-demo.wm-sub-dragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+    #writing-map-demo .wm-sub-drag-ghost{border-color:light-dark(#4e91cd,#84b9ef);opacity:.95}
+    #writing-map-demo .wm-sub-drag-ghost[data-kind="conversation"]{border-color:light-dark(#3b927b,#8ad4bd)}
+    #writing-map-demo .wm-sub-drop-slot{position:absolute;z-index:1;max-width:min(250px,calc(100% - 16px));min-width:110px;padding:7px 10px;border:2px solid var(--wm-green);border-radius:8px;background:var(--wm-paper);color:var(--wm-green);font-size:12px;font-weight:600;line-height:1.4;text-align:center;box-shadow:0 5px 20px var(--wm-shadow);transform:translate(-50%,-50%);pointer-events:none;overflow-wrap:anywhere}
+    #writing-map-demo .wm-sub-drop-slot.wm-sub-drop-invalid{border-color:var(--wm-provisional);color:var(--wm-provisional)}
+    #writing-map-demo .wm-conversation-list{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 0}
+    #writing-map-demo .wm-conversation-list button{font-size:11px;padding:3px 7px;border:1px solid var(--wm-line);border-radius:6px;background:var(--wm-paper)}
+    #writing-map-demo .wm-conversation-list button:hover{border-color:var(--wm-green);background:var(--wm-tint)}
+    #writing-map-demo .wm-dialog .wm-source-select{width:100%;padding:9px;border:1px solid var(--wm-line);border-radius:7px;background:var(--wm-paper)}
+    #writing-map-demo .wm-dialog .wm-conversation-hint{font-size:12px;line-height:1.65;color:var(--wm-dim)}
   </style>
   <section class="wm-home" data-ui="home">
     <div class="wm-home-space"><h1>26-2 HCI 이론 및 실습 4조 프로토타입</h1></div>
@@ -526,11 +555,11 @@
           <button type="button" class="wm-side-tab" id="wm-side-pins-tab" data-ui="side-pins-tab" role="tab" aria-selected="true" aria-controls="wm-side-pins-panel" data-action="side-tab" data-tab="pins">📌 모은 생각 <span data-ui="pin-count">0개</span></button>
           <button type="button" class="wm-side-tab" id="wm-side-chat-tab" data-ui="side-chat-tab" role="tab" aria-selected="false" aria-controls="wm-side-chat-panel" data-action="side-tab" data-tab="chat" disabled>대화</button>
         </div>
-        <section class="wm-pins-panel" id="wm-side-pins-panel" data-ui="pins-panel" role="tabpanel" aria-labelledby="wm-side-pins-tab"><h3 class="wm-side-heading">📌 모은 생각 <span data-ui="pin-count">0개</span></h3><p class="wm-side-desc">이 글에 활용할 생각을 골라 순서를 정해요.</p><div class="wm-pin-list" data-ui="pin-list"></div><div class="wm-side-footer"><span class="wm-small" data-ui="pin-footnote"><span class="wm-provisional" title="용어 추후 수정 예정">노드 *</span> 메뉴의 📌로 모아 보세요.</span><button type="button" class="wm-btn wm-primary" data-action="outline" data-ui="outline-open">개요 정리 →</button></div><button type="button" class="wm-resize-handle" data-panel="pins" data-edge="width" aria-label="모은 생각 패널의 왼쪽 변을 끌어 가로 크기 조절" title="왼쪽 변을 좌우로 끌기 · 좌우 방향키로 조절"></button><button type="button" class="wm-resize-handle" data-panel="pins" data-edge="height" aria-label="모은 생각 패널의 아래 변을 끌어 세로 크기 조절" title="아래 변을 위아래로 끌기 · 상하 방향키로 조절"></button></section>
+        <section class="wm-pins-panel" id="wm-side-pins-panel" data-ui="pins-panel" role="tabpanel" aria-labelledby="wm-side-pins-tab"><h3 class="wm-side-heading">📌 모은 생각 <span data-ui="pin-count">0개</span></h3><p class="wm-side-desc">이 글에 활용할 생각을 골라 순서를 정해요.</p><div class="wm-pin-list" data-ui="pin-list"></div><div class="wm-side-footer"><span class="wm-small" data-ui="pin-footnote">지도의 <span class="wm-provisional" title="용어 추후 수정 예정">노드 *</span>를 더블클릭해 모아 보세요.</span><button type="button" class="wm-btn wm-primary" data-action="outline" data-ui="outline-open">개요 정리 →</button></div><button type="button" class="wm-resize-handle" data-panel="pins" data-edge="width" aria-label="모은 생각 패널의 왼쪽 변을 끌어 가로 크기 조절" title="왼쪽 변을 좌우로 끌기 · 좌우 방향키로 조절"></button><button type="button" class="wm-resize-handle" data-panel="pins" data-edge="height" aria-label="모은 생각 패널의 아래 변을 끌어 세로 크기 조절" title="아래 변을 위아래로 끌기 · 상하 방향키로 조절"></button></section>
         <section class="wm-sidebar-chat" id="wm-side-chat-panel" data-ui="chat-panel" role="tabpanel" aria-labelledby="wm-side-chat-tab"><div class="wm-pin-empty">대화할 <span class="wm-provisional" title="용어 추후 수정 예정">노드 *</span>를 선택하면<br>여기에 대화가 표시됩니다.</div><button type="button" class="wm-resize-handle" data-panel="chat" data-edge="width" aria-label="대화 패널의 오른쪽 변을 끌어 가로 크기 조절" title="오른쪽 변을 좌우로 끌기 · 좌우 방향키로 조절"></button><button type="button" class="wm-resize-handle" data-panel="chat" data-edge="height" aria-label="대화 패널의 아래 변을 끌어 세로 크기 조절" title="아래 변을 위아래로 끌기 · 상하 방향키로 조절"></button></section>
       </aside>
     </div>
-    <footer class="wm-status"><div class="wm-legend"><span>▭ <span class="wm-provisional" title="용어 추후 수정 예정">메인 노드 *</span> · 아이디어</span><span>▭ <span class="wm-provisional" title="용어 추후 수정 예정">서브 노드 *</span> · 세부 생각</span><span>↕ <span class="wm-provisional" title="추후 수정 예정">전개 *</span></span><span>📌 글에 활용</span><span class="wm-provisional-key">* 빨간 표시: 추후 수정 예정</span></div><span data-ui="save-status">이 화면에서 작업 중</span></footer>
+    <footer class="wm-status"><div class="wm-legend"><span>▭ <span class="wm-provisional" title="용어 추후 수정 예정">메인 노드 *</span> · 아이디어</span><span>◇ <span class="wm-provisional" title="용어 추후 수정 예정">질문 노드 *</span> · 생각을 여는 질문</span><span>▣ <span class="wm-provisional" title="용어 추후 수정 예정">대화 노드 *</span> · 대화에서 정리한 생각</span><span>↕ <span class="wm-provisional" title="추후 수정 예정">전개 *</span></span><span>📌 더블클릭해 채택</span><span class="wm-provisional-key">* 빨간 표시: 추후 수정 예정</span></div><span data-ui="save-status">이 화면에서 작업 중</span></footer>
   </section>
   <div class="wm-overlay" data-ui="overlay" hidden>
     <section class="wm-dialog" data-ui="dialog" role="dialog" aria-modal="true" aria-labelledby="wm-dialog-title"></section>
@@ -817,34 +846,38 @@
   }
 
   function reply(node, ancestors, purpose, userText) {
-    const input = clean(userText, 320), target = quote(nodeText(node));
-    const scenario = scenarioOf(node, ancestors, purpose);
-    const review = /검토|평가|근거|반론|비판|전제|타당|어때|약점/.test(input);
-    const newIdea = /다른\s*아이디어|새로운\s*아이디어|제안|확장|다른\s*방법/.test(input);
-    if (review) {
-      const items = evaluate(node, ancestors, purpose);
-      const picked = /근거|증거/.test(input) && /반론|다른\s*관점/.test(input) ? [items[2], items[4]]
-        : /근거|증거/.test(input) ? [items[2]] : /반론|다른\s*관점/.test(input) ? [items[4]] : [items[0]];
-      return { text: '요청한 부분을 질문으로 살펴볼게요.\n\n' + picked.map(item => item.label + '\n' + item.text).join('\n\n') + '\n\n검토 탭에서 전제·추론 등 다른 질문도 확인할 수 있어요. 실제 자료는 검색하거나 검증하지 않았습니다.' };
+    const input = clean(userText, 320);
+    const focus = clean(node?.title || nodeText(node), 80);
+    const count = (node?.messages || []).filter(m => m?.role === 'user').length;
+    const first = count <= 1;
+    const separate = input.split(/[,，;；\n]+/).map(piece => piece.trim()).filter(piece => piece.length > 1);
+    const recall = '말해 준 ' + quote(input) + '에서';
+    let follow;
+    if (node?.nodeKind === 'question' && separate.length >= 2 && first) {
+      follow = separate.map(piece => '‘' + clean(piece, 32) + '’').join('·') + ' 가운데 하나를 먼저 골라, 그 입장에서는 어떤 일이 실제로 문제가 되는지 설명해 줄 수 있나요?';
+    } else if (node?.nodeKind === 'question' && /(누구|어느 사람|누가|입장)/.test(focus)) {
+      follow = first ? '그 사람이 어떤 상황에서 영향을 받는지 구체적인 장면을 떠올려 볼 수 있나요?'
+        : count % 3 === 2 ? '그 입장에서 어떤 문제를 해결해야 하며, 본인이 할 수 있는 일은 무엇인가요?'
+          : count % 3 === 0 ? '앞서 말한 다른 입장에서는 같은 문제를 어떻게 다르게 볼까요?'
+            : '지금까지 구분한 입장별 생각을 지도에 남길 수 있도록 각각 한 문장으로 정리하면 무엇인가요?';
+    } else if (node?.nodeKind === 'question' && /(언제|어떤 상황|경험|장면)/.test(focus)) {
+      follow = first ? '그 일이 일어난 때와 장소에서 실제로 본 것은 무엇인가요?'
+        : count % 2 === 0 ? '그 장면을 읽는 사람이 이해하도록 어떤 행동이나 변화를 더 적어야 할까요?'
+          : '그 경험에서 이전과 달라진 내 생각을 한 문장으로 표현하면 무엇인가요?';
+    } else if (node?.nodeKind === 'question' && /(바꾸|대체|결합|빼|없애|반대로|방법)/.test(focus)) {
+      follow = first ? '그 방식을 적용한다면 가장 먼저 달라지는 한 가지는 무엇인가요?'
+        : count % 2 === 0 ? '지금 떠올린 방식이 잘 맞는 조건과 맞지 않는 조건을 나누면 무엇인가요?'
+          : '이 방식을 작은 규모로 시도한다면 어떤 행동부터 시작하겠나요?';
+    } else if (first) {
+      follow = '그 생각을 설명할 수 있는 구체적인 상황이나 경험 하나를 더 적어 줄 수 있나요?';
+    } else if (count % 3 === 2) {
+      follow = '그 상황에서 실제로 관찰한 점과 아직 예상하는 점을 나누면 각각 무엇인가요?';
+    } else if (count % 3 === 0) {
+      follow = '지금까지 적은 내용 가운데 다음 생각으로 남기고 싶은 핵심을 한 문장으로 정리하면 무엇인가요?';
+    } else {
+      follow = '방금 말한 생각이 성립하는 경우를 하나 더 좁힌다면 어떤 사람이나 상황을 고르겠나요?';
     }
-    if (newIdea) {
-      const bank = scenario === 'essay' ? essayExpansion : scenario === 'claim' ? claimExpansion : genericExpansion;
-      const index = (node?.messages || []).filter(m => m?.role === 'user').length % bank.length;
-      const idea = bank[index];
-      return {
-        text: '다른 방향을 하나 질문으로 열어 볼게요.\n\n' + idea.content + '\n\n가능성: 이 질문을 따라가면 원래 생각에서 못 보던 점이 보일까요?\n한계 점검: 이 방향이 놓치는 경험이나 반례는 무엇인가요?\n\n해당 방향이 글에 맞는지는 직접 선택하고 고쳐 주세요.',
-        idea: { title: idea.title, content: idea.content, method: idea.method, facet: idea.facet }
-      };
-    }
-    const facet = clean(node?.facet, 40);
-    const follow = /^(scope|concept|evidence|observation|background)$/.test(facet)
-      ? '그 답에서 직접 확인한 점과 아직 자료로 확인해야 할 점은 각각 무엇인가요?'
-      : /^(contrast|comparison|counterview|concession)$/.test(facet)
-        ? '두 경우를 같은 기준으로 비교하면 가장 중요한 차이는 무엇인가요?'
-        : scenario === 'essay' ? '그 장면에서 내가 실제로 겪은 변화와 앞으로 일어날 거라고 예상한 변화를 나눌 수 있나요?'
-          : scenario === 'claim' ? '그 경험에서 내가 직접 고른 것과 추천 목록에서 먼저 보인 것을 나누면 무엇이 달라지나요?'
-            : '그 설명이 가장 잘 들어맞는 상황 하나와 맞지 않을 상황 하나는 무엇인가요?';
-    return { text: '적어 주신 ' + quote(input) + '에서 한 가지를 더 살펴볼게요.\n\n' + follow + '\n\n현재 생각 ' + target + '에 대한 답을 고쳐 쓰거나 다음 생각으로 남겨도 좋아요.' };
+    return { text: recall + ' 한 가지를 더 구체화해 볼게요.\n\n' + follow + '\n\n생각이 정리되면 대화 노드로 옮겨 지도에 남길 수 있어요.' };
   }
 
   window.WritingDemoEngine = Object.freeze({ methods, branches, expand, develop, developOptions, preparePrompt, evaluate, reply });
@@ -858,7 +891,7 @@
   const $=s=>root.querySelector(s), ui=n=>$('[data-ui="'+n+'"]'), engine=window.WritingDemoEngine;
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const term=label=>'<span class="wm-provisional" title="용어 추후 수정 예정">'+esc(label)+' *</span>';
-  const fixed=label=>esc(label).replace(/(메인 노드|서브 노드|노드)/g,(_,word)=>term(word));
+  const fixed=label=>esc(label).replace(/(메인 노드|질문 노드|대화 노드|서브 노드|노드)/g,(_,word)=>term(word));
   const rstBasis={
     background:['배경 관계','핵심 생각을 이해하려면 먼저 알아야 할 배경을 짚어요'],
     circumstance:['상황 관계','생각을 해석할 시간과 상황을 밝혀요'],
@@ -881,15 +914,15 @@
   }
   function sourceMethod(key,facet){return key==='scamper'&&facet==='reverse'?engine.methods.scamperReverse:engine.methods[key];}
   function nodeSourceHTML(n){
-    if(n.origin!=='ai'||n.edited)return '';
+    if(n.nodeKind!=='question'||n.origin!=='ai'||!n.method)return '';
     const method=sourceMethod(n.method,n.facet);
-    if(!method?.citation)return '<span class="wm-node-source" title="이 문장에 연결된 참고 문헌 정보가 없습니다.">문헌 정보 없음 · '+(n.fromChat?'대화에서 저장':'시연용 제안')+'</span>';
+    if(!method?.citation)return '';
     const rstCardFocus={background:'배경 짚기',circumstance:'상황 밝히기',evidence:'근거 묻기',elaboration:'사례 더하기',contrast:'공통점·차이',concession:'다른 가능성 인정',result:'이어질 결과',structure:'문단 역할 선택'};
     const scamperCardFocus={substitute:'요소 바꾸기',combine:'요소 합치기',eliminate:'요소 빼기',reverse:'순서·역할 뒤집기'};
     const cardCitations={rst:'RST(1988) · '+(rstCardFocus[n.facet]||'문단 관계 살피기'),cardoso:'Cardoso(2016) · 문제 다시 묻기',ge:'Ge·Land(2004) · 다른 방법 탐색',scamper:'Eberle('+(n.facet==='reverse'?'1971':'1972')+') · '+(scamperCardFocus[n.facet]||'발상 전환'),maike:'MAIKE(2026) · 근거와 전체 흐름',socratic:'Paul·Elder · 전제·관점 점검'};
     const citation=cardCitations[n.method]||method.citation;
     const description=methodDetail(n.method,n.facet);
-    return '<span class="wm-node-source" title="'+esc(method.citation+' — '+description)+'">참고 · '+esc(citation)+'</span>';
+    return '<span class="wm-node-source" title="'+esc(method.citation+' — '+description)+'">'+(n.edited?'원형 참고':'참고')+' · '+esc(citation)+'</span>';
   }
   function reviewDetail(item){
     const type=item.label.split(' · ')[0];
@@ -900,7 +933,7 @@
   const scenarioPrompts={essay:"'기술과 나'를 주제로 하는 에세이를 작성하시오",claim:'알고리즘 추천은 내 취향을 좁힌다'};
   const scenarioFirstNodes={essay:'AI가 일자리를 빼앗는 문제',claim:'알고리즘 추천은 내 취향을 좁힌다'};
   const kindLabel={topic:'주제·질문',claim:'아이디어·평가 기준',question:'탐색 질문',idea:'아이디어'};
-  const storageKey='writing-map-gpt-demo-v6';
+  const storageKey='writing-map-gpt-demo-v7';
   let state=null,stored=null,modal=null,chatNodeId=null,sideTab='pins',chatTab='chat',focusBack=null,toastTimer=null,drag=null,homeVisible=true;
   let draggedMessage=null,resizingPanel=null;
   const panelSizes={chat:{w:300,h:680},pins:{w:290,h:680}};
@@ -964,12 +997,12 @@
     },true);
     window.addEventListener('resize',()=>applyPanelSizes());
   }
-  let selectedScenario=null,typing=null,developChoices=null;
-  let contextPosition=null,manualDrag=null;
+  let selectedScenario=null,typing=null,developChoices=null,conversationDraft=null,clickTimer=null;
+  let contextPosition=null,manualDrag=null,subDragSession=null,subDragInitialized=false,subDragClickSuppression=null;
   let positions={},newIds=new Set(),view={x:0,y:0,scale:1},drafts={},menuId=null,menuView=null;
-  try{stored=migrate(JSON.parse(localStorage.getItem(storageKey)||localStorage.getItem('writing-map-gpt-demo-v5')||localStorage.getItem('writing-map-gpt-demo-v4')||localStorage.getItem('writing-map-gpt-demo-v3')||localStorage.getItem('writing-map-gpt-demo-v2')||localStorage.getItem('writing-map-gpt-demo-v1')||'null'));if(!valid(stored))stored=null;}catch(e){stored=null;}
+  try{stored=migrate(JSON.parse(localStorage.getItem(storageKey)||localStorage.getItem('writing-map-gpt-demo-v6')||localStorage.getItem('writing-map-gpt-demo-v5')||localStorage.getItem('writing-map-gpt-demo-v4')||localStorage.getItem('writing-map-gpt-demo-v3')||localStorage.getItem('writing-map-gpt-demo-v2')||localStorage.getItem('writing-map-gpt-demo-v1')||'null'));if(!valid(stored))stored=null;}catch(e){stored=null;}
   ui('resume').hidden=!stored;
-  function valid(s){return s&&s.version===6&&Array.isArray(s.mainOrder)&&Array.isArray(s.nodes)&&Array.isArray(s.pins)&&(!s.nodes.length||s.nodes[0].id==='n1');}
+  function valid(s){return s&&s.version===7&&Array.isArray(s.mainOrder)&&Array.isArray(s.nodes)&&Array.isArray(s.pins)&&s.nodes.every(n=>['main','question','conversation'].includes(n.nodeKind))&&(!s.nodes.length||s.nodes[0].id==='n1');}
   function toast(text){ui('toast').innerHTML=fixed(text);ui('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>ui('toast').hidden=true,3000);}
   function save(){if(!state)return;try{localStorage.setItem(storageKey,JSON.stringify(state));ui('save-status').textContent='이 브라우저에 작업 자동 저장';stored=state;}catch(e){ui('save-status').textContent='현재 화면에서 유지 · 브라우저 저장 불가';}}
   function stopTyping(complete=false){
@@ -1006,7 +1039,7 @@
   function nodeTitle(text){return short(text.replace(/\s+/g,' ').trim(),66);}
   function ownerMain(node){return node?.role==='main'?node:getNode(node?.mainId)||getNode('n1');}
   function migrate(s){
-    if(!s||!Array.isArray(s.nodes)||(s.version!==6&&!s.nodes.length))return null;
+    if(!s||!Array.isArray(s.nodes)||(![6,7].includes(s.version)&&!s.nodes.length))return null;
     if(s.version===1){s.version=2;s.mainOrder=['n1'];s.documentTitle='';s.openingSentence='';s.nodes.forEach(n=>{n.role=n.id==='n1'?'main':'sub';n.mainId='n1';n.relation=n.id==='n1'?null:'expand';n.developCount={before:0,after:0};});if(s.outline)s.outline.stale=true;}
     if(s.version===2){s.version=3;if(s.outline&&!s.outline.dirty)s.outline.sections.forEach(section=>{if(section.mainId)section.autoTitle=section.title;});}
     if(s.version===3){s.version=4;s.nodes.forEach(n=>{const count=n.role==='sub'?2:4,existing=s.nodes.filter(c=>c.parentId===n.id&&c.role==='sub'&&c.type==='question').length;n.branchCount=Math.max(n.branchCount||0,Math.ceil(existing/count));});}
@@ -1019,27 +1052,36 @@
       s.manualLinks=[];s.version=5;
     }
     if(s.version===5){s.version=6;if(!('scenario' in s))s.scenario=null;}
+    if(s.version===6){
+      s.version=7;
+      s.nodes.forEach(n=>{
+        n.nodeKind=n.role==='main'?'main':n.type==='question'?'question':n.fromChat?'conversation':n.origin==='ai'?'question':'conversation';
+        if(n.role==='main'&&n.type==='question')n.legacyDevelopmentPrompt=true;
+        n.messages=Array.isArray(n.messages)?n.messages:[];
+        if(n.fromChat&&n.origin==='ai')n.legacyAssistant=true;
+      });
+    }
     return s;
   }
-  function addNode(data,parentId){const parent=getNode(parentId),id='n'+state.nextId++;const node={id,parentId,type:'idea',role:'sub',mainId:ownerMain(parent)?.id||'n1',relation:'expand',origin:'ai',title:'',content:'',method:null,facet:'',pinned:false,messages:[],evaluation:null,branchCount:0,developCount:{before:0,after:0},...data};if(node.role==='main')node.mainId=id;state.nodes.push(node);newIds.add(node.id);if(state.outline)state.outline.stale=true;return node;}
+  function addNode(data,parentId){const parent=getNode(parentId),id='n'+state.nextId++;const node={id,parentId,type:'idea',role:'sub',nodeKind:data.role==='main'?'main':data.type==='question'?'question':'conversation',mainId:ownerMain(parent)?.id||'n1',relation:'expand',origin:'user',title:'',content:'',method:null,facet:'',pinned:false,messages:[],evaluation:null,branchCount:0,developCount:{before:0,after:0},...data};if(node.role==='main')node.mainId=id;state.nodes.push(node);newIds.add(node.id);if(state.outline)state.outline.stale=true;return node;}
   function start(text,kind='topic',scenario=null){
     text=text.trim();if(!text){ui('start-error').hidden=false;ui('start-error').textContent='주제, 아이디어 혹은 평가 기준을 입력해 주세요.';return;}
-    cancelMainDrag({restoreView:false,suppressClick:false});closeNodeMenu(false);closeModal(false);closeChat(false);
-    state={version:6,documentTitle:'',openingSentence:'',purpose:text,originalInput:text,scenario,inputKind:kind,nextId:1,selectedId:null,mainOrder:[],manualLinks:[],pins:[],outline:null,activity:{branched:false,chatted:false,evaluated:false,idea:false,rebranched:false,developed:false},nodes:[]};
+    cancelMainDrag({restoreView:false,suppressClick:false});cancelSubDrag(false);closeNodeMenu(false);closeModal(false);closeChat(false);
+    state={version:7,documentTitle:'',openingSentence:'',purpose:text,originalInput:text,scenario,inputKind:kind,nextId:1,selectedId:null,mainOrder:[],manualLinks:[],pins:[],outline:null,activity:{branched:false,chatted:false,evaluated:false,idea:false,rebranched:false,developed:false},nodes:[]};
     root.classList.remove('wm-panels-visible');
     drafts={};ui('home').classList.add('wm-fold');
     setTimeout(()=>{ui('home').hidden=true;ui('home').classList.remove('wm-fold');ui('workspace').hidden=false;homeVisible=false;render();requestAnimationFrame(()=>fit());save();},matchMedia('(prefers-reduced-motion:reduce)').matches?0:260);
   }
-  function beginHome(){manualDrag=null;stopTyping();hideContextMenu();root.classList.remove('wm-panels-visible');cancelMainDrag({restoreView:false});closeNodeMenu(false);closeModal(false);closeChat(false);homeVisible=true;ui('workspace').hidden=true;ui('home').hidden=false;ui('topic-input').value='';selectedScenario=null;root.querySelectorAll('[data-action="scenario"]').forEach(b=>b.setAttribute('aria-pressed','false'));ui('resume').hidden=!state&&!stored;ui('topic-input').focus();}
+  function beginHome(){manualDrag=null;stopTyping();hideContextMenu();root.classList.remove('wm-panels-visible');cancelMainDrag({restoreView:false});cancelSubDrag(false);closeNodeMenu(false);closeModal(false);closeChat(false);homeVisible=true;ui('workspace').hidden=true;ui('home').hidden=false;ui('topic-input').value='';selectedScenario=null;root.querySelectorAll('[data-action="scenario"]').forEach(b=>b.setAttribute('aria-pressed','false'));ui('resume').hidden=!state&&!stored;ui('topic-input').focus();}
   function resume(){state=migrate(state||stored);if(!state)return;root.classList.remove('wm-panels-visible');homeVisible=false;ui('home').hidden=true;ui('workspace').hidden=false;render();requestAnimationFrame(()=>fit());}
   function focusNode(id){root.querySelector('[data-node="'+id+'"] .wm-node-main')?.focus({preventScroll:true});}
   function siblingNodes(node){return state.nodes.filter(n=>n.role==='sub'&&n.parentId===node.parentId);}
   function isShrunk(node){return node.role==='sub'&&!state.pins.includes(node.id)&&siblingNodes(node).some(n=>state.pins.includes(n.id));}
   function nodeDimensions(node){
     if(node.role==='main')return {w:280,h:164};
-    if(state.pins.includes(node.id))return {w:260,h:146};
-    if(isShrunk(node))return {w:112,h:64};
-    return {w:248,h:136};
+    if(state.pins.includes(node.id))return node.nodeKind==='conversation'?{w:278,h:158}:{w:260,h:146};
+    if(isShrunk(node))return {w:190,h:100};
+    return node.nodeKind==='conversation'?{w:278,h:158}:{w:254,h:140};
   }
   // Compatibility for code that only needs a horizontal size. Layout uses both axes.
   function nodeSize(node){return nodeDimensions(node).w;}
@@ -1056,6 +1098,57 @@
     const old=state.mainOrder.join('|'),next=state.mainOrder.filter(x=>x!==id);const at=beforeId===null?next.length:next.indexOf(beforeId);next.splice(at,0,id);if(next.join('|')===old)return false;
     closeNodeMenu(false);state.mainOrder=next;state.selectedId=id;sortPins();syncOutlineOrder();render();fit();
     root.querySelector('[data-node="'+id+'"]')?.classList.add('wm-snap-in');save();return true;
+  }
+  function subTreeIds(id){
+    const ids=new Set(),queue=[id];
+    while(queue.length){const current=queue.shift();if(ids.has(current))continue;ids.add(current);state.nodes.filter(n=>n.role==='sub'&&n.parentId===current).forEach(n=>queue.push(n.id));}
+    return ids;
+  }
+  function subPlacementIssue(id,targetId,placement){
+    const moving=getNode(id),target=getNode(targetId);
+    if(!moving||moving.role!=='sub'||!target||target.role!=='sub')return '서브 노드 위에 놓아 주세요.';
+    if(id===targetId||subTreeIds(id).has(targetId))return '자기 자신이나 자신의 하위 노드에는 놓을 수 없어요.';
+    if(!['insert','continue','sibling-before','sibling-after'].includes(placement))return '놓을 위치를 다시 선택해 주세요.';
+    const parent=getNode(target.parentId);
+    if(placement==='insert'){
+      if(subTreeIds(targetId).has(id))return '현재 생각의 상위 노드 앞에는 끼울 수 없어요.';
+      if(moving.nodeKind==='question'&&(parent?.nodeKind==='question'||target.nodeKind==='question'))return '질문 다음에는 대화를 거쳐야 해요. 같은 가지에 나란히 두거나 대화 노드 뒤에 연결해 주세요.';
+    }else if(placement==='continue'&&target.nodeKind==='question'&&moving.nodeKind==='question')return '질문 다음에는 대화를 거쳐야 해요. 질문끼리는 나란히 배치해 주세요.';
+    else if(placement.startsWith('sibling')&&parent?.nodeKind==='question'&&moving.nodeKind==='question')return '질문 노드를 질문 바로 아래에 둘 수 없어요.';
+    return null;
+  }
+  function freezeRootSubSides(){
+    state.nodes.filter(n=>n.role==='sub'&&getNode(n.parentId)?.role==='main').forEach(n=>{
+      if(n.branchSide!=='left'&&n.branchSide!=='right')n.branchSide=positions[n.id]?.side<0?'left':'right';
+    });
+  }
+  function moveSubNode(id,targetId,placement){
+    const issue=subPlacementIssue(id,targetId,placement);if(issue)return {ok:false,reason:issue};
+    const moving=getNode(id),target=getNode(targetId),parent=getNode(target.parentId);
+    freezeRootSubSides();
+    const originalParent=moving.parentId,originalSide=moving.branchSide,originalOrder=state.nodes.map(n=>n.id).join('|');
+    const affected=subTreeIds(id);
+    if(placement==='insert'){
+      moving.parentId=target.parentId;target.parentId=id;
+      subTreeIds(targetId).forEach(childId=>affected.add(childId));
+    }else moving.parentId=placement==='continue'?target.id:target.parentId;
+    if(getNode(moving.parentId)?.role==='main')moving.branchSide=target.branchSide||((positions[targetId]?.side||1)<0?'left':'right');
+    const index=state.nodes.findIndex(n=>n.id===id);state.nodes.splice(index,1);
+    let anchor;
+    if(placement==='continue'){
+      const children=state.nodes.filter(n=>n.role==='sub'&&n.parentId===targetId);
+      anchor=children.at(-1)||target;
+    }else anchor=target;
+    const at=state.nodes.indexOf(anchor)+(placement==='sibling-after'||placement==='continue'?1:0);
+    state.nodes.splice(at,0,moving);
+    if(originalParent===moving.parentId&&originalSide===moving.branchSide&&originalOrder===state.nodes.map(n=>n.id).join('|')&&placement!=='insert')return {ok:true,changed:false};
+    const mainId=target.mainId;
+    affected.forEach(childId=>{const node=getNode(childId);if(node){node.mainId=mainId;node.evaluation=null;}});
+    if(state.outline)state.outline.stale=true;
+    state.selectedId=id;render();fit();
+    root.querySelector('[data-node="'+id+'"]')?.classList.add('wm-snap-in');
+    requestAnimationFrame(()=>focusNode(id));
+    return {ok:true,changed:true};
   }
   function placedMainIds(exceptId=null){return state.mainOrder.filter(id=>id!==exceptId&&!getNode(id)?.manualPosition);}
   function mainInsertionBefore(targetId,direction,movingId){
@@ -1094,7 +1187,7 @@
         let top=cy-total/2;
         cs.forEach(c=>{const height=measure(c);place(c,depth+1,side,top+height/2);top+=height+childGap;});
       }
-      const left=rootChildren.filter((n,i)=>i%4<2),right=rootChildren.filter((n,i)=>i%4>=2);
+      const left=rootChildren.filter((n,i)=>(n.branchSide||((i%4<2)?'left':'right'))==='left'),right=rootChildren.filter((n,i)=>(n.branchSide||((i%4<2)?'left':'right'))==='right');
       [[left,-1],[right,1]].forEach(([list,side])=>{
         const total=list.reduce((sum,n)=>sum+measure(n),0)+Math.max(0,list.length-1)*childGap;
         let top=-total/2;
@@ -1114,7 +1207,9 @@
   }
   function nodeInner(n,allowCompact=true){
     const ix=state.mainOrder.indexOf(n.role==='main'?n.id:n.mainId),compact=allowCompact&&isShrunk(n),siblings=n.role==='sub'?siblingNodes(n):[],index=siblings.findIndex(s=>s.id===n.id)+1;
-    return '<span class="wm-node-textbox">'+(compact?'<span class="wm-node-mini-index">'+index+'</span>':'<span class="wm-node-meta">'+(n.role==='main'?term('메인 노드')+' · 아이디어 '+(ix+1):term('서브 노드'))+'</span>')+'<span class="wm-node-title">'+esc(short(n.title,compact?15:68))+'</span>'+(!compact?'<span class="wm-node-origin">'+(n.fromChat?'대화에서 저장':n.origin==='ai'?'제안'+(engine.methods[n.method]?' · '+engine.methods[n.method].label:''):'내 생각')+(n.edited?' · 수정됨':'')+'</span>'+nodeSourceHTML(n):'')+'</span>'+(state.pins.includes(n.id)?'<span class="wm-node-pin" aria-label="글에 활용할 생각">📌</span>':'');
+    const kind=n.nodeKind==='question'?'질문 노드':n.nodeKind==='conversation'?'대화 노드':'메인 노드';
+    const origin=n.legacyDevelopmentPrompt?'이전 문단 질문 · 아이디어 작성 필요':n.legacyAssistant?'이전 시연 문장 · 내용 확인 필요':n.nodeKind==='question'?'생각을 발전시키는 질문':n.nodeKind==='conversation'?'대화에서 정리한 생각':'내 생각';
+    return '<span class="wm-node-textbox">'+(compact?'<span class="wm-node-mini-index">'+index+' · '+esc(kind.replace(' 노드',''))+'</span>':'<span class="wm-node-meta">'+term(kind)+(n.role==='main'?' · 아이디어 '+(ix+1):'')+'</span>')+'<span class="wm-node-title">'+esc(short(n.title,compact?29:80))+'</span>'+(!compact?'<span class="wm-node-origin">'+origin+(n.edited?' · 수정됨':'')+'</span>'+nodeSourceHTML(n):'')+'</span>'+(state.pins.includes(n.id)?'<span class="wm-node-pin" aria-label="'+(n.nodeKind==='question'?'글에 활용할 질문':'글에 활용할 생각')+'" title="핀을 빼면 채택을 해제할 수 있어요.">📌</span>':'');
   }
   function renderMap(){
     ui('map-empty').hidden=state.mainOrder.length>0;
@@ -1124,7 +1219,7 @@
     const mainChain=placedMainIds();
     const mainLinks=mainChain.slice(1).map((id,index)=>{const p=positions[mainChain[index]],q=positions[id];if(!p||!q)return '';return '<path class="wm-develop-link" d="M '+p.cx+' '+(p.cy+p.h/2)+' L '+q.cx+' '+(q.cy-q.h/2)+'"/>';}).join('');
     ui('links').innerHTML=subLinks+mainLinks;
-    ui('nodes').innerHTML=state.nodes.map(n=>{const p=positions[n.id];if(!p)return '';return '<article class="wm-node '+(n.role==='sub'?'wm-sub ':'')+(isShrunk(n)?'wm-shrunk ':'')+(state.selectedId===n.id?'wm-selected ':'')+(sideTab==='chat'&&chatNodeId===n.id?'wm-chatting ':'')+(state.pins.includes(n.id)?'wm-pinned ':'')+(nodeSourceHTML(n)?'wm-has-source ':'')+(newIds.has(n.id)?'wm-new':'')+'" data-node="'+n.id+'" style="left:'+p.x+'px;top:'+p.y+'px;width:'+p.w+'px;height:'+p.h+'px"><button type="button" class="wm-node-main" data-action="node" data-id="'+n.id+'" aria-controls="wm-node-actions" aria-expanded="'+(menuId===n.id)+'" aria-label="'+esc(n.title)+' · '+(n.role==='main'?(n.manualPosition?'메인 노드. 다른 메인 노드의 위쪽이나 아래쪽에 놓아 세로 순서에 넣기':'메인 노드. 길게 눌러 순서 변경'):'서브 노드')+' · 마우스를 올리거나 눌러 메뉴 열기. 아래 화살표로 조작">'+nodeInner(n)+'</button></article>';}).join('');
+    ui('nodes').innerHTML=state.nodes.map(n=>{const p=positions[n.id];if(!p)return '';return '<article class="wm-node '+(n.role==='sub'?'wm-sub ':'')+(isShrunk(n)?'wm-shrunk ':'')+(state.selectedId===n.id?'wm-selected ':'')+(sideTab==='chat'&&chatNodeId===n.id?'wm-chatting ':'')+(state.pins.includes(n.id)?'wm-pinned ':'')+(nodeSourceHTML(n)?'wm-has-source ':'')+(newIds.has(n.id)?'wm-new':'')+'" data-node="'+n.id+'" data-node-kind="'+n.nodeKind+'" style="left:'+p.x+'px;top:'+p.y+'px;width:'+p.w+'px;height:'+p.h+'px"><button type="button" class="wm-node-main" data-action="node" data-id="'+n.id+'" aria-controls="wm-side-chat-panel" aria-expanded="'+(sideTab==='chat'&&chatNodeId===n.id)+'" aria-label="'+esc(n.title)+' · '+(n.nodeKind==='question'?'질문 노드':n.nodeKind==='conversation'?'대화 노드':'메인 노드')+' · 클릭해서 대화 열기, 더블클릭해서 핀 '+(state.pins.includes(n.id)?'해제':'채택')+(n.role==='main'?' · 길게 눌러 순서 변경':' · 끌어서 다른 서브 노드 앞뒤에 배치하거나 연결')+'" title="'+(n.role==='sub'?'끌기: 다른 서브 노드 양옆에서 끼우기·이어 붙이기 · ':'')+'클릭: 대화 · 더블클릭: 📌 채택/해제">'+nodeInner(n)+'</button></article>';}).join('');
     newIds.clear();transform();
   }
   function transform(){ui('world').style.transform='translate('+view.x+'px,'+view.y+'px) scale('+view.scale+')';ui('zoom').textContent=Math.round(view.scale*100)+'%';}
@@ -1136,7 +1231,7 @@
   let menuOpenTimer=null,menuCloseTimer=null,menuSource='explicit',hoverNodeId=null,menuSuppressedId=null,menuPointerDown=false,nodeHoverInitialized=false;
   function cancelNodeMenuTimers(){clearTimeout(menuOpenTimer);clearTimeout(menuCloseTimer);menuOpenTimer=null;menuCloseTimer=null;}
   function menuTrigger(id){return root.querySelector('[data-node="'+id+'"] .wm-node-main');}
-  function markNodeMenu(id,on){const trigger=menuTrigger(id);trigger?.setAttribute('aria-expanded',String(on));root.querySelector('[data-node="'+id+'"]')?.classList.toggle('wm-menu-active',on);}
+  function markNodeMenu(id,on){root.querySelector('[data-node="'+id+'"]')?.classList.toggle('wm-menu-active',on);}
   function closeNodeMenu(restore=false,options={}){
     cancelNodeMenuTimers();const id=menuId;if(options.suppress&&id)menuSuppressedId=id;
     menuId=null;menuView=null;
@@ -1162,7 +1257,7 @@
   function positionNodeMenu(){
     if(!menuId)return;const p=positions[menuId],map=ui('map'),panel=ui('menu-layer').querySelector('.wm-hover-menu');if(!p||!panel)return;
     const width=Math.min(264,Math.max(0,map.clientWidth-24));panel.style.width=width+'px';
-    const measured=panel.getBoundingClientRect(),rows=getNode(menuId)?.role==='main'?3:2;
+    const measured=panel.getBoundingClientRect(),rows=getNode(menuId)?.role==='main'?2:getNode(menuId)?.nodeKind==='question'?1:1;
     const coarse=matchMedia('(pointer:coarse)').matches,estimated=16+(coarse?44:28)+8+rows*(coarse?44:38)+(rows-1)*6;
     const height=measured.height>0&&measured.height<=400?measured.height:estimated;
     const rect={left:p.x*view.scale+view.x,right:(p.x+p.w)*view.scale+view.x,top:p.y*view.scale+view.y,bottom:(p.y+p.h)*view.scale+view.y,cx:p.cx*view.scale+view.x,cy:p.cy*view.scale+view.y};
@@ -1170,34 +1265,30 @@
     panel.style.left=place.x+'px';panel.style.top=place.y+'px';panel.dataset.side=place.side;panel.style.visibility='visible';
     ui('menu-layer').style.height=map.clientHeight+'px';
   }
-  function nodeMenuBlocked(){return !state||homeVisible||modal||draggedMessage||resizingPanel||drag||mainDragSession||manualDrag?.moved||menuPointerDown||Date.now()<mainDragClickUntil;}
+  function nodeMenuBlocked(){return !state||homeVisible||modal||draggedMessage||resizingPanel||drag||mainDragSession||subDragSession||manualDrag?.moved||menuPointerDown||Date.now()<mainDragClickUntil||Date.now()<(subDragClickSuppression?.until||0);}
   function openNodeMenu(id,options={}){
     if(nodeMenuBlocked())return;const n=getNode(id);if(!n)return;
     root.classList.add('wm-panels-visible');hideContextMenu();
     const source=options.source||'explicit';
     if(source==='mouse'&&menuId&&menuId!==id&&ui('menu-layer').contains(document.activeElement))return;
     cancelNodeMenuTimers();
-    if(menuId===id){menuSource=source;if(options.focus)ui('menu-layer').querySelector('[data-action="chat"]')?.focus({preventScroll:true});return;}
+    if(menuId===id){menuSource=source;if(options.focus)ui('menu-layer').querySelector('[data-action="review"]')?.focus({preventScroll:true});return;}
     closeNodeMenu(false);menuId=id;menuSource=source;
     if(source!=='mouse'){
       state.selectedId=id;root.querySelectorAll('.wm-node').forEach(el=>el.classList.toggle('wm-selected',el.dataset.node===id));save();
     }
-    const actions=[
-      {a:'chat',label:'대화 열기',aria:'대화 열기'},
-      {a:'review',label:'검토',aria:'아이디어 검토',provisional:true},
-      {a:'expand-toggle',label:'확장',trailing:' ▸',aria:'확장 개수 선택',provisional:true},
-      {a:'pin',label:'📌',aria:'글에 활용할 생각 '+(state.pins.includes(id)?'해제':'채택')}
-    ];
+    const actions=[{a:'review',label:'검토',aria:'아이디어 검토',provisional:true}];
+    if(n.nodeKind!=='question')actions.push({a:'expand-toggle',label:'확장',trailing:' ▸',aria:'질문 개수 선택',provisional:true});
     if(n.role==='main')actions.push({a:'develop',direction:'before',label:'↑ 앞문단',aria:'앞 문단에 아이디어 추가',provisional:true},{a:'develop',direction:'after',label:'↓ 뒷문단',aria:'뒷 문단에 아이디어 추가',provisional:true});
     const buttons=actions.map(a=>{
       const label=a.provisional?'<span class="wm-provisional">'+esc(a.label)+' *</span>'+(a.trailing||''):esc(a.label);
-      const button='<button type="button" class="wm-hover-action'+(a.provisional?' wm-provisional-action':'')+'" data-action="'+a.a+'" data-id="'+id+'" '+(a.direction?'data-direction="'+a.direction+'" ':'')+'aria-label="'+esc(a.aria)+(a.provisional?' · 추후 수정 예정':'')+'" '+(a.provisional?'title="추후 수정 예정" ':a.a==='pin'?'aria-pressed="'+state.pins.includes(id)+'" title="'+(state.pins.includes(id)?'핀을 빼면 채택을 해제할 수 있어요.':'채택하고 싶으면 핀을 꽂으세요!')+'"':'')+'>'+label+'</button>';
+      const button='<button type="button" class="wm-hover-action'+(a.provisional?' wm-provisional-action':'')+'" data-action="'+a.a+'" data-id="'+id+'" '+(a.direction?'data-direction="'+a.direction+'" ':'')+'aria-label="'+esc(a.aria)+(a.provisional?' · 추후 수정 예정':'')+'" '+(a.provisional?'title="추후 수정 예정" ':'')+'>'+label+'</button>';
       return a.a==='expand-toggle'?'<div class="wm-expand-wrap">'+button+'<div class="wm-expand-submenu" role="group" aria-label="추가할 세부 생각 개수">'+[1,2,3].map(count=>'<button type="button" data-action="expand" data-id="'+id+'" data-count="'+count+'">＋'+count+'</button>').join('')+'<div class="wm-expand-custom"><label for="wm-expand-count">개수</label><input id="wm-expand-count" type="number" min="1" max="12" value="4" aria-label="추가할 개수"><button type="button" data-action="expand" data-id="'+id+'" data-count="custom">추가</button></div></div></div>':button;
     }).join('');
     const layer=ui('menu-layer');ui('menu-backdrop').hidden=true;layer.hidden=false;
     layer.innerHTML='<div id="wm-node-actions" class="wm-hover-menu" role="group" aria-label="'+esc(n.title)+' 노드 메뉴" data-menu-node="'+id+'" style="visibility:hidden"><div class="wm-hover-heading"><span>'+esc(n.title)+'</span><button type="button" class="wm-hover-edit" data-action="edit" data-id="'+id+'" aria-label="노드 내용 수정 · 용어 추후 수정 예정">'+term('노드')+' 수정</button><button type="button" class="wm-hover-close" data-action="close-menu" aria-label="노드 메뉴 닫기">×</button></div><div class="wm-hover-actions">'+buttons+'</div></div>';
     markNodeMenu(id,true);positionNodeMenu();
-    if(options.focus)requestAnimationFrame(()=>{if(menuId===id)layer.querySelector('[data-action="chat"]')?.focus({preventScroll:true});});
+    if(options.focus)requestAnimationFrame(()=>{if(menuId===id)layer.querySelector('[data-action="review"]')?.focus({preventScroll:true});});
   }
   function requestNodeMenu(id){
     clearTimeout(menuCloseTimer);menuCloseTimer=null;
@@ -1257,7 +1348,7 @@
     window.addEventListener?.('blur',()=>{menuPointerDown=false;hoverNodeId=null;closeNodeMenu(false);});
   }
 
-  function branch(id,count=1){closeNodeMenu(false);const n=getNode(id);if(!n)return;count=Number(count);if(!Number.isInteger(count)||count<1||count>12){toast('1~12 사이의 개수를 입력해 주세요.');return;}const offset=n.expandOffset??(n.branchCount||0)*(n.role==='sub'?2:4),batch=engine.expand(n,ancestors(n),engineContext(),offset,count);if(!Array.isArray(batch)||batch.length!==count){toast('질문을 불러오지 못했어요.');return;}batch.forEach(b=>addNode({...b,type:'question',role:'sub',relation:'expand',origin:'ai'},n.id));n.expandOffset=offset+count;n.branchCount++;state.activity.branched=true;if(n.role==='sub')state.activity.rebranched=true;state.selectedId=n.id;render();fit();if(chatNodeId)updateChatContext();toast('확장: 세부 생각 '+count+'개를 추가했어요.');}
+  function branch(id,count=1){closeNodeMenu(false);const n=getNode(id);if(!n)return;if(n.nodeKind==='question'){toast('질문에 관해 대화한 뒤 대화 노드를 만들어 주세요.');openChat(id);return;}count=Number(count);if(!Number.isInteger(count)||count<1||count>12){toast('1~12 사이의 개수를 입력해 주세요.');return;}const offset=n.expandOffset??(n.branchCount||0)*(n.role==='sub'?2:4),batch=engine.expand(n,ancestors(n),engineContext(),offset,count);if(!Array.isArray(batch)||batch.length!==count){toast('질문을 불러오지 못했어요.');return;}batch.forEach(b=>addNode({...b,type:'question',nodeKind:'question',role:'sub',relation:'expand',origin:'ai'},n.id));n.expandOffset=offset+count;n.branchCount++;state.activity.branched=true;if(n.role==='sub')state.activity.rebranched=true;state.selectedId=n.id;render();fit();if(chatNodeId)updateChatContext();toast('새 질문 '+count+'개를 추가했어요. 질문을 클릭해 대화해 보세요.');}
   function hideContextMenu(){ui('context-menu').hidden=true;}
   function showContextMenu(event){
     if(!state||homeVisible||modal||event.target.closest('.wm-node,.wm-hover-menu,.wm-map-tools,.wm-context-menu'))return;
@@ -1331,27 +1422,37 @@
     if(!options?.length){toast('문단 선택지를 불러오지 못했어요.');return;}
     developChoices={sourceId:id,direction:side,options};openModal('develop',true);
     ui('dialog').innerHTML=header('문단 관계별로 하나를 골라 다음 생각을 만들어 보세요',side==='before'?'앞문단 선택':'뒷문단 선택',true)+
-      '<div class="wm-tab-content"><p class="wm-small" style="margin-bottom:15px">Mann & Thompson(1988)이 설명한 배경·근거·대조 등 글 사이의 관계를 질문 선택지에 응용했습니다. 하나를 선택해 '+term('메인 노드')+'로 추가한 뒤 내용을 직접 다듬으세요. <a href="https://www.sfu.ca/rst/05bibliographies/bibs/Mann_Thompson_1988.pdf" target="_blank" rel="noopener noreferrer">원문 보기</a></p><div class="wm-develop-choices">'+
+      '<div class="wm-tab-content"><p class="wm-small" style="margin-bottom:15px">Mann & Thompson(1988)이 설명한 배경·근거·대조 등 글 사이의 관계를 질문 선택지에 응용했습니다. 하나를 고른 다음 직접 아이디어를 적어 '+term('메인 노드')+'로 만드세요. <a href="https://www.sfu.ca/rst/05bibliographies/bibs/Mann_Thompson_1988.pdf" target="_blank" rel="noopener noreferrer">원문 보기</a></p><div class="wm-develop-choices">'+
       options.map((option,index)=>'<button type="button" class="wm-develop-choice" data-action="choose-develop" data-index="'+index+'"><small>문단 관계 · '+esc(option.title.split(' · ')[0])+'</small><strong>'+esc(option.title)+'</strong><span>'+esc(option.content.split('\n\n')[0])+'</span><em class="wm-choice-source">참고 · Mann & Thompson(1988), '+esc(methodDetail('rst',option.relation))+'</em></button>').join('')+
       '</div></div><div class="wm-dialog-footer"><span class="wm-small">관계를 고르는 방식은 시연용이며 문단 순서를 고정하는 규칙은 아닙니다.</span><button type="button" class="wm-btn" data-action="close">취소</button></div>';
     focusModal();
   }
   function chooseDevelop(index){
     if(modal!=='develop'||!developChoices)return;
-    const {sourceId,direction,options}=developChoices,source=getNode(sourceId),candidate=options[index];if(!source||!candidate)return;
-    const main=ownerMain(source),node=addNode({...candidate,type:'question',role:'main',relation:'develop',origin:'ai',developedFromId:source.id,direction},source.id);
+    const candidate=developChoices.options[index];if(!candidate)return;
+    developChoices.selectedIndex=index;
+    ui('dialog').innerHTML=header('문단 관계 · '+candidate.title,'이 문단에서 다룰 아이디어 작성',true)+
+      '<form class="wm-tab-content wm-form-stack" data-ui="develop-form"><p class="wm-callout">'+esc(candidate.content.split('\n\n')[0])+'</p><p class="wm-small">위 질문을 참고해 실제로 다루고 싶은 생각을 적어 주세요. 질문 문장이 메인 노드의 내용이 되지는 않습니다.</p><label>아이디어 내용<textarea class="wm-field" name="content" rows="7" maxlength="3000" required placeholder="이 문단에서 주장하거나 설명할 생각을 적어 주세요."></textarea></label><label>지도에 보일 요약 · 비워두면 내용에서 만듭니다<input class="wm-field" name="summary" maxlength="100" placeholder="직접 요약을 쓰거나 비워두세요."></label><div class="wm-dialog-footer"><button type="button" class="wm-btn" data-action="back-develop">다른 관계 고르기</button><button type="submit" class="wm-btn wm-primary">메인 '+term('노드')+' 만들기</button></div></form>';
+    focusModal();
+  }
+  function saveDevelop(form){
+    if(modal!=='develop'||!developChoices)return;
+    const {sourceId,direction,options,selectedIndex}=developChoices,source=getNode(sourceId),candidate=options[selectedIndex];
+    const content=form.elements.content.value.trim();if(!source||!candidate||!content)return;
+    const title=form.elements.summary.value.trim()||summaryDraft(content);
+    const main=ownerMain(source),node=addNode({title,content,type:'idea',nodeKind:'main',role:'main',relation:'develop',rhetoricalRelation:candidate.relation,origin:'user',parentId:null,developedFromId:source.id,direction},source.id);
     const position=state.mainOrder.indexOf(main.id);state.mainOrder.splice(position+(direction==='after'?1:0),0,node.id);
     source.developCount=source.developCount||{before:0,after:0};source.developCount[direction]++;
     state.activity.developed=true;state.selectedId=node.id;closeModal(false);render();fit();requestAnimationFrame(()=>focusNode(node.id));
-    toast('선택한 '+(direction==='before'?'앞':'뒤')+'문단 질문을 메인 노드에 추가했어요.');
+    toast('작성한 아이디어를 '+(direction==='before'?'앞':'뒤')+' 문단의 메인 노드로 추가했어요.');
   }
   function develop(id,direction='after'){openDevelopChoices(id,direction);}
   function togglePin(id){closeNodeMenu(false);const n=getNode(id);if(!n)return;const ix=state.pins.indexOf(id);if(ix<0)state.pins.push(id);else state.pins.splice(ix,1);n.pinned=ix<0;if(state.outline)state.outline.stale=true;render();if(chatNodeId)updateChatContext();if(modal==='outline')renderOutline();toast(ix<0?'📌 글에 활용할 생각으로 채택했어요.':'📌 채택을 해제했어요.');}
   function pinListHTML(){
-    sortPins();if(!state.pins.length)return '<div class="wm-pin-empty">마음에 드는 세부 생각에<br>📌를 눌러 모아 보세요.</div>';
-    return state.mainOrder.map((mainId,mi)=>{const list=state.pins.filter(id=>ownerMain(getNode(id))?.id===mainId);if(!list.length)return '';return '<section class="wm-pin-group"><h3>아이디어 '+(mi+1)+'</h3>'+list.map(id=>{const n=getNode(id);let depth=0,p=n;while(p&&p.role==='sub'){depth++;p=getNode(p.parentId);}return '<div class="wm-pin-item '+(state.selectedId===id?'wm-current-pin':'')+'" style="--wm-depth:'+Math.min(depth,3)+'"><div class="wm-pin-title"><span>'+(n.role==='main'?'▭':'↳')+'</span><button type="button" data-action="chat" data-id="'+id+'">'+esc(n.title)+'</button><button type="button" class="wm-unpin" data-action="pin" data-id="'+id+'" aria-label="'+esc(short(n.title,28))+' 채택 해제">📌</button></div></div>';}).join('')+'</section>';}).join('');
+    sortPins();if(!state.pins.length)return '<div class="wm-pin-empty">생각이나 질문을 담은 노드를<br>더블클릭해 📌로 모아 보세요.</div>';
+    return state.mainOrder.map((mainId,mi)=>{const list=state.pins.filter(id=>ownerMain(getNode(id))?.id===mainId);if(!list.length)return '';return '<section class="wm-pin-group"><h3>아이디어 '+(mi+1)+'</h3>'+list.map(id=>{const n=getNode(id);let depth=0,p=n;while(p&&p.role==='sub'){depth++;p=getNode(p.parentId);}return '<div class="wm-pin-item '+(state.selectedId===id?'wm-current-pin':'')+'" style="--wm-depth:'+Math.min(depth,3)+'"><div class="wm-pin-title"><span>'+(n.nodeKind==='main'?'▭':n.nodeKind==='question'?'◇':'▣')+'</span><button type="button" data-action="chat" data-id="'+id+'">'+esc(n.title)+'</button><button type="button" class="wm-unpin" data-action="pin" data-id="'+id+'" aria-label="'+esc(short(n.title,28))+' 채택 해제">📌</button></div></div>';}).join('')+'</section>';}).join('');
   }
-  function renderPins(){sortPins();root.querySelectorAll('[data-ui=pin-count]').forEach(el=>el.textContent=state.pins.length+'개');ui('pin-list').innerHTML=pinListHTML();ui('pin-footnote').innerHTML=state.pins.length?'지도의 아이디어·확장 순서로 자동 정렬':fixed('노드 메뉴의 📌로 모아 보세요.');}
+  function renderPins(){sortPins();root.querySelectorAll('[data-ui=pin-count]').forEach(el=>el.textContent=state.pins.length+'개');ui('pin-list').innerHTML=pinListHTML();ui('pin-footnote').innerHTML=state.pins.length?'지도의 아이디어·질문·대화 순서로 자동 정렬':fixed('노드를 더블클릭해 📌로 모아 보세요.');}
   function movePin(id,offset){const ix=state.pins.indexOf(id),to=ix+offset;if(ix<0||to<0||to>=state.pins.length)return;[state.pins[ix],state.pins[to]]=[state.pins[to],state.pins[ix]];if(state.outline)state.outline.stale=true;renderPins();save();if(modal==='outline')renderOutline();toast('📌 목록 순서를 바꿨어요. 개요에는 다시 만들 때 반영됩니다.');}
   function rememberDraft(){if(chatNodeId&&ui('chat-input'))drafts[chatNodeId]=ui('chat-input').value;}
   function syncSidePanel(){
@@ -1372,21 +1473,32 @@
     const id=chatNodeId;rememberDraft();chatNodeId=null;sideTab='pins';ui('chat-panel').innerHTML='<div class="wm-pin-empty">대화할 '+term('노드')+'를 선택하면<br>여기에 대화가 표시됩니다.</div>'+resizeHandleHTML('chat');syncSidePanel();
     if(state&&!homeVisible){renderMap();if(restore&&id)requestAnimationFrame(()=>focusNode(id));}
   }
-  function openModal(name,wide=false){cancelMainDrag();closeNodeMenu(false);rememberDraft();focusBack=document.activeElement;modal=name;ui('overlay').hidden=false;ui('overlay').classList.add('wm-centered');ui('dialog').classList.toggle('wm-wide',wide);root.querySelectorAll('.wm-home,[data-ui="workspace"]').forEach(el=>el.inert=true);}
+  function openModal(name,wide=false){clearTimeout(clickTimer);clickTimer=null;cancelMainDrag();cancelSubDrag(false);closeNodeMenu(false);rememberDraft();focusBack=document.activeElement;modal=name;ui('overlay').hidden=false;ui('overlay').classList.add('wm-centered');ui('dialog').classList.toggle('wm-wide',wide);root.querySelectorAll('.wm-home,[data-ui="workspace"]').forEach(el=>el.inert=true);}
   function focusModal(){requestAnimationFrame(()=>{const el=ui('dialog').querySelector('button:not(:disabled),input,textarea,select');if(el)el.focus({preventScroll:true});});}
-  function closeModal(restore=true){rememberDraft();if(typing&&ui('dialog').contains(typing.target))stopTyping();if(modal==='develop')developChoices=null;modal=null;ui('overlay').hidden=true;ui('dialog').innerHTML='';root.querySelectorAll('[inert]').forEach(el=>el.inert=false);if(restore){const target=focusBack?.isConnected?focusBack:root.querySelector('[data-node="'+state?.selectedId+'"] .wm-node-main')||ui('topic-input');target?.focus({preventScroll:true});}}
+  function closeModal(restore=true){rememberDraft();if(typing&&ui('dialog').contains(typing.target))stopTyping();if(modal==='develop')developChoices=null;if(modal==='conversation')conversationDraft=null;modal=null;ui('overlay').hidden=true;ui('dialog').innerHTML='';root.querySelectorAll('[inert]').forEach(el=>el.inert=false);if(restore){const target=focusBack?.isConnected?focusBack:root.querySelector('[data-node="'+state?.selectedId+'"] .wm-node-main')||ui('topic-input');target?.focus({preventScroll:true});}}
   function header(eyebrow,title,provisional=false){return '<div class="wm-dialog-header"><div><p class="wm-small">'+fixed(eyebrow)+'</p><h2 id="wm-dialog-title">'+fixed(title)+(provisional?'<span class="wm-provisional"> *</span>':'')+'</h2></div><button type="button" class="wm-close" data-action="close" aria-label="닫고 지도로 돌아가기">×</button></div>';}
   function openChat(id,tab='chat',options={}){
     const n=getNode(id);if(!n)return;
+    clearTimeout(clickTimer);clickTimer=null;
     rememberDraft();cancelMainDrag();closeNodeMenu(false);if(modal)closeModal(false);
-    chatNodeId=id;sideTab='chat';chatTab=tab==='evaluation'?'evaluation':'chat';state.selectedId=id;syncSidePanel();render();renderChat();
-    requestAnimationFrame(()=>{centerNode(id);(options.focus==='picker'?ui('chat-node-select'):chatTab==='chat'?ui('chat-input'):ui('chat-review-tab'))?.focus({preventScroll:true});});
+    chatNodeId=id;sideTab='chat';chatTab=tab==='evaluation'?'evaluation':'chat';state.selectedId=id;root.classList.add('wm-panels-visible');syncSidePanel();
+    // Keep the clicked map button in place so a second click can still reach it.
+    if(root.querySelector('[data-node="'+id+'"]')){
+      root.querySelectorAll('.wm-node').forEach(el=>{
+        const current=el.dataset.node===id;
+        el.classList.toggle('wm-selected',current);el.classList.toggle('wm-chatting',current);
+        el.querySelector('.wm-node-main')?.setAttribute('aria-expanded',String(current));
+      });
+      renderPins();save();
+    }else render();
+    renderChat();
+    requestAnimationFrame(()=>{if(options.center!==false)centerNode(id);(options.focus==='picker'?ui('chat-node-select'):chatTab==='chat'?ui('chat-input'):ui('chat-review-tab'))?.focus({preventScroll:true});});
   }
-  function nodeDisplayContent(n){return n.origin==='ai'?String(n.content||n.title).split(/\n\s*\n/)[0]:n.content||n.title;}
+  function nodeDisplayContent(n){return n.origin==='ai'&&!n.edited?String(n.content||n.title).split(/\n\s*\n/)[0]:n.content||n.title;}
   function displayReply(text){return String(text||'').replace(/^예시 응답\s*[·:]\s*(?:새 아이디어 후보|잠정 검토|생각 이어가기)\s*\n+/,'').replace(/^예시 응답\s*[·:]\s*/,'').replace('에 연결한 시연용 대안입니다.','에 연결한 대안입니다.').replace('AI 예시라는 이유로 더 나은 답으로 취급하지 않습니다.','');}
   function renderChatNodePicker(){
     const picker=ui('chat-node-select'),wrapper=ui('chat-node-switcher');if(!picker||!wrapper||!chatNodeId)return;
-    const ordered=orderedNodes();wrapper.hidden=ordered.length<2;
+    const ordered=orderedNodes();wrapper.hidden=ordered.length<2;ui('chat-heading').hidden=wrapper.hidden;
     picker.innerHTML=state.mainOrder.map((mainId,mi)=>{
       const main=getNode(mainId);if(!main)return '';
       const options=ordered.filter(n=>n.mainId===mainId).map(n=>{
@@ -1394,7 +1506,7 @@
         while(current?.role==='sub'){
           const siblings=siblingNodes(current);parts.unshift(siblings.findIndex(s=>s.id===current.id)+1);current=getNode(current.parentId);
         }
-        const path=[mi+1,...parts].join('.'),label=(state.pins.includes(n.id)?'📌 ':'')+path+' · '+(n.role==='main'?'메인':'서브')+' · '+n.title;
+        const path=[mi+1,...parts].join('.'),label=(state.pins.includes(n.id)?'📌 ':'')+path+' · '+(n.nodeKind==='main'?'메인':n.nodeKind==='question'?'질문':'대화')+' · '+n.title;
         return '<option value="'+n.id+'" '+(n.id===chatNodeId?'selected':'')+'>'+esc(label)+'</option>';
       }).join('');
       return '<optgroup label="'+esc('아이디어 '+(mi+1)+' · '+short(main.title,34))+'">'+options+'</optgroup>';
@@ -1409,88 +1521,156 @@
   function renderChatFocus(){
     const n=getNode(chatNodeId),host=ui('chat-focus');if(!n||!host)return;
     const parent=ancestors(n)[0],wasOpen=Boolean(host.querySelector('details')?.open);
-    host.innerHTML='<details class="wm-chat-context" '+(wasOpen?'open':'')+'><summary>'+fixed('노드 내용')+' · 이어진 생각</summary><div class="wm-chat-focus-content" data-focus-node="'+n.id+'">'+esc(nodeDisplayContent(n))+(parent?'\n\n부모 생각: '+esc(parent.title):'')+'\n\n처음 생각: '+esc(state.purpose)+'</div></details>'+(n.origin==='ai'&&!n.edited?(sourceHTML(n.method,n.facet)||'<p class="wm-evidence">'+(n.fromChat?'대화에서 저장한 문장입니다.':'이전 시연 문장입니다.')+' 연결된 참고 문헌 정보는 없습니다.</p>'):'');
+    host.innerHTML='<details class="wm-chat-context" '+(wasOpen?'open':'')+'><summary>'+fixed('노드 내용')+' · 이어진 생각</summary><div class="wm-chat-focus-content" data-focus-node="'+n.id+'">'+esc(nodeDisplayContent(n))+(parent?'\n\n이어진 '+(parent.nodeKind==='question'?'질문':'생각')+': '+esc(parent.title):'')+'\n\n처음 생각: '+esc(state.purpose)+'</div></details>'+(n.nodeKind==='question'&&n.method?sourceHTML(n.method,n.facet):'');
   }
   function updateChatContext(){
-    const n=getNode(chatNodeId);if(!n||!ui('chat-panel').querySelector('[data-ui="chat-title"]'))return;
-    ui('chat-title').textContent=n.title;
-    ui('chat-eyebrow').innerHTML=(n.role==='main'?term('메인 노드')+' · 아이디어 '+(state.mainOrder.indexOf(n.id)+1):term('서브 노드'))+' · '+(n.origin==='ai'?'제안':'내 생각');
+    const n=getNode(chatNodeId);if(!n||!ui('chat-node-select'))return;
     renderChatFocus();renderChatNodePicker();
   }
   function renderChat(){
     const n=getNode(chatNodeId);if(!n)return;
-    ui('chat-panel').innerHTML='<div class="wm-chat-panel"><div class="wm-chat-heading"><div><div class="wm-chat-node-switcher" data-ui="chat-node-switcher"><label for="wm-chat-node-select">대화 '+term('노드')+' 변경</label><select class="wm-chat-node-select" id="wm-chat-node-select" data-ui="chat-node-select" aria-label="대화할 노드 선택"></select></div><p class="wm-small" data-ui="chat-eyebrow"></p><h3 id="wm-chat-title" data-ui="chat-title"></h3></div><button type="button" class="wm-close" data-action="close-chat" aria-label="대화 닫기">×</button></div><div class="wm-chat-focus" data-ui="chat-focus" aria-label="현재 대화 중인 노드의 내용과 맥락"></div><div class="wm-tabs" role="tablist" aria-label="현재 노드의 대화와 검토"><button type="button" class="wm-tab" id="wm-chat-tab" role="tab" aria-selected="'+(chatTab==='chat')+'" aria-controls="wm-chat-pane" data-action="tab" data-tab="chat">대화 <span class="wm-small" data-ui="chat-count">'+n.messages.filter(m=>m.role==='user').length+'</span></button><button type="button" class="wm-tab" id="wm-eval-tab" data-ui="chat-review-tab" role="tab" aria-selected="'+(chatTab==='evaluation')+'" aria-controls="wm-eval-pane" data-action="tab" data-tab="evaluation" aria-label="검토 · 추후 수정 예정" title="추후 수정 예정"><span class="wm-provisional">검토 *</span></button></div><div class="wm-chat-view" id="wm-chat-pane" role="tabpanel" aria-labelledby="wm-chat-tab" '+(chatTab!=='chat'?'hidden':'')+'><div class="wm-messages" data-ui="messages" role="log" aria-label="현재 노드의 대화 기록" aria-live="polite" aria-relevant="additions text"></div><div class="wm-quick"><button type="button" data-action="quick" data-text="이 아이디어를 검토해줘." aria-label="검토해 줘 · 추후 수정 예정" title="추후 수정 예정"><span class="wm-provisional">검토해 줘 *</span></button><button type="button" data-action="quick" data-text="새로운 아이디어를 제안하고 장점과 한계를 알려줘." aria-label="다른 아이디어는? · 추후 수정 예정" title="추후 수정 예정"><span class="wm-provisional">다른 아이디어는? *</span></button><button type="button" data-action="quick" data-text="어떤 근거와 반론을 검토해야 할까?" aria-label="근거·반론 살펴보기 · 추후 수정 예정" title="추후 수정 예정"><span class="wm-provisional">근거·반론 살펴보기 *</span></button></div><form class="wm-compose" data-ui="chat-form"><div class="wm-compose-box"><textarea data-ui="chat-input" aria-label="현재 노드에 대한 메시지" maxlength="2000" placeholder="이 생각에 대해 이야기해 보세요."></textarea><button type="submit" class="wm-btn wm-primary">전송</button></div><p class="wm-compose-note">Enter 전송 · Shift+Enter 줄바꿈</p></form></div><div class="wm-tab-content" id="wm-eval-pane" role="tabpanel" aria-labelledby="wm-eval-tab" '+(chatTab!=='evaluation'?'hidden':'')+'></div></div>';
+    const hasAnswers=n.messages.some(m=>m.role==='user');
+    ui('chat-panel').innerHTML=
+      '<div class="wm-chat-panel"><div class="wm-chat-heading" data-ui="chat-heading"><div>'+
+      '<div class="wm-chat-node-switcher" data-ui="chat-node-switcher"><select class="wm-chat-node-select" id="wm-chat-node-select" data-ui="chat-node-select" aria-label="대화할 노드 선택"></select></div></div>'+
+      '</div>'+
+      '<div class="wm-chat-focus" data-ui="chat-focus" aria-label="현재 대화 중인 노드의 내용과 맥락"></div>'+
+      '<div class="wm-tabs" role="tablist" aria-label="현재 노드의 대화와 검토">'+
+      '<button type="button" class="wm-tab" id="wm-chat-tab" role="tab" aria-selected="'+(chatTab==='chat')+'" aria-controls="wm-chat-pane" data-action="tab" data-tab="chat">대화 <span class="wm-small" data-ui="chat-count">'+n.messages.filter(m=>m.role==='user').length+'</span></button>'+
+      '<button type="button" class="wm-tab" id="wm-eval-tab" data-ui="chat-review-tab" role="tab" aria-selected="'+(chatTab==='evaluation')+'" aria-controls="wm-eval-pane" data-action="tab" data-tab="evaluation" aria-label="검토 · 추후 수정 예정" title="추후 수정 예정"><span class="wm-provisional">검토 *</span></button></div>'+
+      '<div class="wm-chat-view" id="wm-chat-pane" role="tabpanel" aria-labelledby="wm-chat-tab" '+(chatTab!=='chat'?'hidden':'')+'>'+
+      '<div class="wm-messages" data-ui="messages" role="log" aria-label="현재 노드의 대화 기록" aria-live="polite" aria-relevant="additions text"></div>'+
+      '<form class="wm-compose" data-ui="chat-form"><div class="wm-compose-box"><textarea data-ui="chat-input" aria-label="현재 노드에 대한 메시지" maxlength="2000" placeholder="'+(n.nodeKind==='question'?'이 질문에 대해 떠오른 생각을 적어 주세요.':'이 생각을 구체화해 보세요.')+'"></textarea><div class="wm-compose-actions"><button type="button" class="wm-btn wm-compose-save" data-action="new-conversation" data-ui="new-conversation" '+(hasAnswers?'':'disabled')+'>대화 '+term('노드')+' 만들기</button><button type="submit" class="wm-btn wm-primary">전송</button></div></div></form></div>'+
+      '<div class="wm-tab-content" id="wm-eval-pane" role="tabpanel" aria-labelledby="wm-eval-tab" '+(chatTab!=='evaluation'?'hidden':'')+'></div></div>';
     ui('chat-input').value=drafts[n.id]||'';updateChatContext();renderMessages();renderChatPane();ui('chat-panel').insertAdjacentHTML('beforeend',resizeHandleHTML('chat'));
   }
 
-  function greeting(n){return n.role==='main'?'이 아이디어에서 무엇을 설명하고 싶나요? 떠오른 생각이나 더 살펴보고 싶은 부분을 적어주세요.':'“'+n.title+'”에 대해 어떤 생각이 드나요? 더 구체화하거나 다른 가능성을 살펴볼 수 있어요.';}
-  function savedMessageId(message,role){
-    return message.savedMessageNodes?.[role]||(role==='sub'&&!message.idea?message.savedNodeId:null);
+  function greeting(n){
+    if(n.nodeKind==='question')return '이 질문에서 떠오른 생각을 적어 주세요. 지금은 어떤 답이 떠오르나요?\n\n'+nodeDisplayContent(n);
+    if(n.nodeKind==='conversation')return '대화에서 정리한 이 생각을 더 구체화해 볼까요? 어떤 상황이나 경험을 덧붙이고 싶나요?';
+    return n.legacyDevelopmentPrompt?'이전 문단 질문을 바탕으로 이 문단에서 다룰 생각을 직접 적어 보세요.':'이 아이디어에서 무엇을 설명하고 싶나요? 떠오른 장면이나 생각을 적어 주세요.';
+  }
+  function savedThoughtIds(message){
+    return [...new Set([...(message.savedThoughts||[]),message.savedMessageNodes?.main,message.savedMessageNodes?.sub,message.savedNodeId].filter(Boolean))].filter(id=>getNode(id));
   }
   function renderMessages(){
     const n=getNode(chatNodeId),host=ui('messages');if(!n||!host)return;
     const method=engine.methods.questionFirst;
-    const first='<div class="wm-message"><div class="wm-message-text">'+esc(greeting(n))+'</div><p class="wm-interaction-source">진행 방식 · <a href="'+esc(method.url)+'" target="_blank" rel="noopener noreferrer">'+esc(method.citation)+'</a> — '+esc(method.basis)+'</p></div>';
+    const first='<div class="wm-message"><div class="wm-message-text">'+esc(greeting(n))+'</div><p class="wm-interaction-source">진행 방식 · <a href="'+esc(method.url)+'" target="_blank" rel="noopener noreferrer">'+esc(method.citation)+'</a> — 질문에 답하며 직접 아이디어를 발전시키는 시연입니다. 실제 AI 답변을 생성하지는 않습니다.</p></div>';
     const cards=n.messages.map((m,i)=>{
-      const main=savedMessageId(m,'main'),sub=savedMessageId(m,'sub'),idea=m.savedIdeaNodes?.sub||m.savedIdeaNodeId||m.savedNodeId;
-      const actions='<div class="wm-message-actions"><button type="button" data-action="save-message-main" data-index="'+i+'">'+(getNode(main)?'메인 '+term('노드')+' 열기':'메인 '+term('노드')+' 만들기')+'</button><button type="button" data-action="save-message-sub" data-index="'+i+'">'+(getNode(sub)?'서브 '+term('노드')+' 열기':'서브 '+term('노드')+' 만들기')+'</button><button type="button" class="wm-drag-message" draggable="true" data-drag-kind="message" data-index="'+i+'" title="빈 지도는 메인, 기존 노드 위는 서브로 생성">↗ 지도로 끌기</button></div>';
-      return '<div class="wm-message '+(m.role==='user'?'wm-user':'')+'">'+(m.role==='user'?'<div class="wm-message-label">나</div>':'')+'<div class="wm-message-text">'+esc(m.role==='user'?m.text:displayReply(m.text))+'</div>'+actions+(m.idea?'<div class="wm-add-idea"><span class="wm-tag">새 탐색 질문</span><p style="margin-top:7px">'+esc(m.idea.title)+'</p><div class="wm-message-actions"><button type="button" data-action="save-idea" data-index="'+i+'">'+(getNode(idea)?term('서브 노드')+' 열기':'이 질문을 '+term('서브 노드')+'로 추가')+'</button><button type="button" class="wm-drag-message" draggable="true" data-drag-kind="idea" data-index="'+i+'" title="질문을 지도로 끌기">↗ 지도로 끌기</button></div></div>':'')+'</div>';
+      const saved=savedThoughtIds(m);
+      const links=saved.length?'<div class="wm-conversation-list">'+saved.map(id=>{const node=getNode(id);return '<button type="button" data-action="chat" data-id="'+id+'" class="wm-drag-message" draggable="true" data-drag-kind="saved" data-saved-id="'+id+'" title="클릭해서 열기 · 지도로 끌어 위치 변경">'+esc(node.nodeKind==='main'?'메인 · '+node.title:'대화 · '+node.title)+'</button>';}).join('')+'</div>':'';
+      const actions=m.role==='user'?'<div class="wm-message-actions"><button type="button" data-action="new-conversation" data-index="'+i+'">이 답으로 대화 '+term('노드')+' 만들기</button><button type="button" data-action="new-conversation-main" data-index="'+i+'">메인 '+term('노드')+' 만들기</button><button type="button" class="wm-drag-message" draggable="true" data-drag-kind="message" data-index="'+i+'" title="지도에 놓은 다음 내용을 확인하고 수정하기">↗ 지도로 끌기</button></div>':'';
+      const legacy=m.idea?'<div class="wm-add-idea"><span class="wm-tag">이전 시연의 탐색 질문</span><p style="margin-top:7px">'+esc(m.idea.title)+'</p>'+(getNode(m.savedIdeaNodeId||m.savedIdeaNodes?.sub)?'<button type="button" class="wm-btn" data-action="chat" data-id="'+(m.savedIdeaNodeId||m.savedIdeaNodes?.sub)+'">저장된 질문 열기</button>':'')+'</div>':'';
+      return '<div class="wm-message '+(m.role==='user'?'wm-user':'')+'">'+(m.role==='user'?'<div class="wm-message-label">나</div>':'')+'<div class="wm-message-text">'+esc(m.role==='user'?m.text:displayReply(m.text))+'</div>'+actions+links+legacy+'</div>';
     });
     host.innerHTML=first+cards.join('');host.scrollTop=host.scrollHeight;
     ui('chat-count').textContent=n.messages.filter(m=>m.role==='user').length;
+    if(ui('new-conversation'))ui('new-conversation').disabled=!n.messages.some(m=>m.role==='user');
   }
-  function send(text){const n=getNode(chatNodeId);if(!n)return;text=text.trim();if(!text){toast('생각이나 질문을 입력해 주세요.');return;}n.messages.push({role:'user',text});const response=engine.reply(n,ancestors(n),engineContext(),text);n.messages.push({role:'assistant',text:response.text,...(response.idea?{idea:response.idea}:{})});n.evaluation=null;drafts[n.id]='';state.activity.chatted=true;if(ui('chat-input'))ui('chat-input').value='';if(/평가|검토/.test(text)){ensureEvaluation(n);state.activity.evaluated=true;}renderMessages();if(chatTab==='evaluation')renderChatPane();save();}
-  function saveMessage(index,ideaMode=false,role='sub',sourceId=chatNodeId,dropTargetId=null,dropY=null){
-    const source=getNode(sourceId),message=source?.messages[index];if(!message||(ideaMode&&!message.idea))return;
-    const saved=ideaMode?(message.savedIdeaNodes?.[role]||(role==='sub'?(message.savedIdeaNodeId||message.savedNodeId):null)):savedMessageId(message,role);
-    if(saved&&getNode(saved)){
-      if(dropTargetId===null&&dropY===null){openChat(saved);return;}
-      const existing=getNode(saved);
-      if(role==='sub'){
-        const parent=getNode(dropTargetId)||source;
-        if(existing.id===parent.id||ancestors(parent).some(node=>node.id===existing.id)){toast('자기 생각 아래에는 옮길 수 없어요.');return;}
-        existing.parentId=parent.id;
-        const mainId=ownerMain(parent).id;
-        existing.mainId=mainId;
-        state.nodes.forEach(node=>{if(node.id!==existing.id&&ancestors(node).some(ancestor=>ancestor.id===existing.id))node.mainId=mainId;});
-        if(state.outline)state.outline.stale=true;
-        state.selectedId=existing.id;render();if(chatNodeId===sourceId)renderMessages();requestAnimationFrame(()=>centerNode(existing.id));
-      }else{
-        const before=state.mainOrder.find(id=>id!==existing.id&&positions[id]?.cy>dropY)||null;
-        if(!reorderMain(existing.id,before)){state.selectedId=existing.id;render();fit();}
-      }
-      toast('이미 남긴 생각의 위치를 옮겼어요.');return;
-    }
-    const original=ideaMode?message.idea.content:message.role==='user'?message.text:displayReply(message.text);
-    const content=String(original||'').trim().slice(0,3000);if(!content)return;
-    const title=ideaMode?message.idea.title:nodeTitle(content);
-    const parent=role==='sub'?getNode(dropTargetId)||source:null;
-    const node=addNode({title,content,origin:ideaMode||message.role==='assistant'?'ai':'user',fromChat:!ideaMode,type:ideaMode?'question':'idea',role,relation:role==='main'?'chat':'expand',parentId:parent?.id||null,method:ideaMode?message.idea.method:null,facet:ideaMode?message.idea.facet:''},parent?.id||null);
-    if(role==='main'){
-      let insertion=dropY===null?state.mainOrder.indexOf(ownerMain(source)?.id)+1:state.mainOrder.findIndex(id=>positions[id]?.cy>dropY);
+  function send(text){
+    const n=getNode(chatNodeId);if(!n)return;text=text.trim();if(!text){toast('생각을 입력해 주세요.');return;}
+    n.messages.push({role:'user',text});
+    const response=engine.reply(n,ancestors(n),engineContext(),text);
+    n.messages.push({role:'assistant',text:response.text});
+    n.evaluation=null;drafts[n.id]='';state.activity.chatted=true;
+    if(ui('chat-input'))ui('chat-input').value='';
+    renderMessages();if(chatTab==='evaluation')renderChatPane();save();
+  }
+  function conversationChoices(source){
+    const entries=[];
+    let answerNumber=0;
+    source.messages.forEach((message,index)=>{
+      if(message.role!=='user'||!String(message.text||'').trim())return;
+      answerNumber++;
+      const original=String(message.text).trim().slice(0,3000);
+      entries.push({messageIndex:index,text:original,label:'답변 '+answerNumber+' · 전체 · '+short(original,58),whole:true});
+      const parts=original.split(/[,，;；\n]+/).map(part=>part.trim()).filter(part=>part.length>1);
+      if(parts.length>1)parts.slice(0,8).forEach((part,partIndex)=>entries.push({messageIndex:index,text:part,label:'답변 '+answerNumber+' · 생각 '+(partIndex+1)+' · '+short(part,52),whole:false}));
+    });
+    return entries;
+  }
+  function openConversationEditor(index=null,role='sub',sourceId=chatNodeId,dropTargetId=null,dropY=null){
+    const source=getNode(sourceId);if(!source)return;
+    const entries=conversationChoices(source);
+    if(!entries.length){toast('먼저 대화에 자신의 생각을 적어 주세요.');return;}
+    const selected=index===null?entries.findLastIndex(entry=>entry.whole):entries.findIndex(entry=>entry.messageIndex===index&&entry.whole);
+    conversationDraft={sourceId,role:role==='main'?'main':'sub',dropTargetId,dropY,entries};
+    openModal('conversation');
+    const optionIndex=selected<0?0:selected,entry=entries[optionIndex];
+    ui('dialog').innerHTML=header('대화에서 나온 내 생각을 나누어 지도에 남겨요',(role==='main'?'메인':'대화')+' 노드 만들기')+
+      '<form class="wm-tab-content wm-form-stack" data-ui="conversation-form">'+
+      '<p class="wm-conversation-hint">사용자가 실제로 적은 답변에서 시작합니다. 쉼표로 나눈 생각을 하나씩 선택하거나 내용을 직접 수정해 여러 노드를 만들 수 있어요.</p>'+
+      '<label>바탕이 되는 내 답변<select class="wm-source-select" name="source" data-ui="conversation-source">'+entries.map((choice,i)=>'<option value="'+i+'" '+(i===optionIndex?'selected':'')+'>'+esc(choice.label)+'</option>').join('')+'</select></label>'+
+      '<label>이 노드에 담을 생각<textarea class="wm-field" name="content" rows="7" maxlength="3000" required>'+esc(entry.text)+'</textarea></label>'+
+      '<label>지도에 표시할 제목 · 직접 수정 가능<input class="wm-field" name="summary" maxlength="100" required value="'+esc(summaryDraft(entry.text))+'"></label>'+
+      '<p class="wm-conversation-hint">현재 대화를 보관한 채 별도의 대화 노드를 계속 만들 수 있습니다. 내용은 저장하기 전에 직접 확인해 주세요.</p>'+
+      '<div class="wm-dialog-footer"><button type="button" class="wm-btn" data-action="close">취소</button><button type="submit" class="wm-btn wm-primary" data-action="save-conversation">'+term('노드')+' 만들기</button></div></form>';
+    focusModal();
+  }
+  function changeConversationSource(index){
+    const entry=conversationDraft?.entries[index],form=ui('conversation-form');if(!entry||!form)return;
+    form.elements.content.value=entry.text;form.elements.summary.value=summaryDraft(entry.text);
+  }
+  function saveConversation(form){
+    const draft=conversationDraft,source=getNode(draft?.sourceId);if(!source||!draft)return;
+    const entry=draft.entries[Number(form.elements.source.value)],content=form.elements.content.value.trim(),title=form.elements.summary.value.trim();
+    if(!entry||!content||!title){toast('내용과 제목을 확인해 주세요.');return;}
+    const parent=draft.role==='sub'?getNode(draft.dropTargetId)||source:null;
+    const node=addNode({title,content,origin:'user',fromChat:true,type:'idea',nodeKind:draft.role==='main'?'main':'conversation',role:draft.role,relation:draft.role==='main'?'chat':'conversation',parentId:parent?.id||null,sourceMessageIndex:entry.messageIndex,sourceExcerpt:entry.text,method:null,facet:''},parent?.id||null);
+    if(draft.role==='main'){
+      let insertion=draft.dropY===null?state.mainOrder.indexOf(ownerMain(source)?.id)+1:state.mainOrder.findIndex(id=>positions[id]?.cy>draft.dropY);
       if(insertion<0)insertion=state.mainOrder.length;
       state.mainOrder.splice(insertion,0,node.id);
     }
-    if(ideaMode){message.savedIdeaNodes=message.savedIdeaNodes||{};message.savedIdeaNodes[role]=node.id;if(role==='sub')message.savedIdeaNodeId=node.id;}
-    else{message.savedMessageNodes=message.savedMessageNodes||{};message.savedMessageNodes[role]=node.id;}
-    state.activity.idea=true;state.selectedId=node.id;render();
-    if(chatNodeId===sourceId)renderMessages();
-    if(role==='main')fit();else requestAnimationFrame(()=>centerNode(node.id));
-    toast((role==='main'?'메인':'서브')+' 노드로 지도에 남겼어요. 대화 내용은 그대로 보관됩니다.');
+    const message=source.messages[entry.messageIndex];
+    if(message){message.savedThoughts=Array.isArray(message.savedThoughts)?message.savedThoughts:[];message.savedThoughts.push(node.id);}
+    state.activity.idea=true;
+    closeModal(false);state.selectedId=source.id;render();if(chatNodeId===source.id)renderMessages();
+    if(draft.role==='main')fit();else requestAnimationFrame(()=>centerNode(node.id));
+    toast((draft.role==='main'?'메인':'대화')+' 노드를 만들었어요. 다른 생각도 같은 대화에서 남길 수 있어요.');
+  }
+  function saveMessage(index,ideaMode=false,role='sub',sourceId=chatNodeId,dropTargetId=null,dropY=null){
+    if(ideaMode){
+      const message=getNode(sourceId)?.messages[index],saved=message?.savedIdeaNodeId||message?.savedIdeaNodes?.sub;
+      if(saved&&getNode(saved))openChat(saved);else toast('새 질문은 아이디어 확장 메뉴에서 만들어 주세요.');
+      return;
+    }
+    openConversationEditor(index,role,sourceId,dropTargetId,dropY);
+  }
+  function moveSavedNode(id,targetId,worldY){
+    const existing=getNode(id);if(!existing)return;
+    if(existing.role==='main'){
+      const before=state.mainOrder.find(mainId=>mainId!==id&&positions[mainId]?.cy>worldY)||null;
+      if(!reorderMain(id,before)){state.selectedId=id;render();fit();}
+    }else{
+      const parent=getNode(targetId);
+      if(!parent){toast('대화 노드는 연결할 노드 위에 놓아 주세요.');return;}
+      if(existing.id===parent.id||ancestors(parent).some(node=>node.id===existing.id)){toast('자기 생각 아래에는 옮길 수 없어요.');return;}
+      existing.parentId=parent.id;const mainId=ownerMain(parent).id;existing.mainId=mainId;
+      state.nodes.forEach(node=>{if(node.id!==existing.id&&ancestors(node).some(ancestor=>ancestor.id===existing.id))node.mainId=mainId;});
+      if(state.outline)state.outline.stale=true;
+      state.selectedId=existing.id;render();requestAnimationFrame(()=>centerNode(existing.id));
+    }
+    toast('저장한 생각의 위치를 옮겼어요.');
   }
   function initializeMessageDragging(){
     const map=ui('map');
     const clear=()=>{map.classList.remove('wm-chat-drop-ready');root.querySelectorAll('.wm-chat-drop-target').forEach(el=>el.classList.remove('wm-chat-drop-target'));};
     root.addEventListener('dragstart',event=>{
       const handle=event.target.closest?.('.wm-drag-message');
-      if(!handle||modal||!chatNodeId||!getNode(chatNodeId)?.messages[Number(handle.dataset.index)])return;
-      closeNodeMenu(false);draggedMessage={sourceId:chatNodeId,index:Number(handle.dataset.index),idea:handle.dataset.dragKind==='idea'};
-      event.dataTransfer.effectAllowed='copy';
-      event.dataTransfer.setData('text/plain',draggedMessage.idea?getNode(chatNodeId).messages[draggedMessage.index].idea.title:getNode(chatNodeId).messages[draggedMessage.index].text);
+      if(!handle||modal||!chatNodeId)return;
+      const kind=handle.dataset.dragKind,index=Number(handle.dataset.index),savedId=handle.dataset.savedId;
+      if(kind==='saved'&&!getNode(savedId))return;
+      if(kind==='message'&&getNode(chatNodeId)?.messages[index]?.role!=='user')return;
+      closeNodeMenu(false);
+      draggedMessage=kind==='saved'?{kind,nodeId:savedId}:{kind,sourceId:chatNodeId,index};
+      event.dataTransfer.effectAllowed='copyMove';
+      event.dataTransfer.setData('text/plain',kind==='saved'?getNode(savedId).title:getNode(chatNodeId).messages[index].text);
     },true);
     map.addEventListener('dragover',event=>{
       if(!draggedMessage)return;
-      event.preventDefault();event.dataTransfer.dropEffect='copy';clear();
+      event.preventDefault();event.dataTransfer.dropEffect=draggedMessage.kind==='saved'?'move':'copy';clear();
       map.classList.add('wm-chat-drop-ready');event.target.closest?.('.wm-node[data-node]')?.classList.add('wm-chat-drop-target');
     });
     map.addEventListener('dragleave',event=>{if(!map.contains(event.relatedTarget))clear();});
@@ -1500,7 +1680,8 @@
       const targetId=event.target.closest?.('.wm-node[data-node]')?.dataset.node||null;
       const mapRect=map.getBoundingClientRect(),worldY=(event.clientY-mapRect.top-view.y)/view.scale;
       draggedMessage=null;clear();
-      saveMessage(transfer.index,transfer.idea,targetId?'sub':'main',transfer.sourceId,targetId,worldY);
+      if(transfer.kind==='saved')moveSavedNode(transfer.nodeId,targetId,worldY);
+      else openConversationEditor(transfer.index,targetId?'sub':'main',transfer.sourceId,targetId,worldY);
     });
     root.addEventListener('dragend',()=>{draggedMessage=null;clear();},true);
   }
@@ -1510,7 +1691,7 @@
   function openOriginal(){openModal('original');ui('dialog').innerHTML=header('입력한 과제와 글의 출발점','처음 입력한 생각')+'<div class="wm-tab-content"><div class="wm-callout" style="white-space:pre-wrap">'+esc(state.originalInput)+'</div><p class="wm-small">처음 입력한 과제입니다. '+term('메인 노드')+'는 이와 별도로 만들고 수정할 수 있어요.</p></div><div class="wm-dialog-footer">'+(getNode('n1')?'<button type="button" class="wm-btn" data-action="edit" data-id="n1">첫 '+term('메인 노드')+' 직접 수정</button>':'<span class="wm-small">아직 '+term('메인 노드')+'가 없습니다.</span>')+'<button type="button" class="wm-btn wm-primary" data-action="close">지도로 돌아가기</button></div>';focusModal();}
   function summaryDraft(content){const one=String(content||'').replace(/\s+/g,' ').trim();return short(one.split(/(?<=[.!?。])\s+/)[0]||one,66);}
   function openEdit(id){const n=getNode(id);if(!n)return;openModal('edit');ui('dialog').dataset.editId=id;ui('dialog').innerHTML=header('내용을 먼저 쓰고 요약을 직접 다듬으세요','노드 내용 다듬기')+'<form class="wm-tab-content wm-form-stack" data-ui="edit-form"><label>내용<textarea class="wm-field" name="content" rows="7" maxlength="3000" required>'+esc(n.content)+'</textarea></label><button type="button" class="wm-btn" data-action="summarize">요약하기</button><label>'+term('노드')+'에 표시할 요약 · 직접 수정 가능<input class="wm-field" name="summary" maxlength="100" required value="'+esc(n.title)+'"></label><p class="wm-small">요약하기는 이 시연 파일에서 입력한 문장을 간추린 초안을 만듭니다. 요약을 검토하고 자유롭게 고쳐 주세요.</p><button type="submit" class="wm-btn wm-primary">수정 저장</button></form>';focusModal();}
-  function saveEdit(form){const n=getNode(ui('dialog').dataset.editId),content=form.elements.content.value.trim(),title=form.elements.summary.value.trim();if(!title||!content){toast('내용과 요약을 입력해 주세요.');return;}n.title=title;n.content=content;n.edited=true;n.method=null;n.evaluation=null;state.nodes.forEach(child=>{if(ancestors(child).some(parent=>parent.id===n.id))child.evaluation=null;});if(state.outline)state.outline.stale=true;render();openChat(n.id);toast('직접 수정한 내용을 저장했어요.');}
+  function saveEdit(form){const n=getNode(ui('dialog').dataset.editId),content=form.elements.content.value.trim(),title=form.elements.summary.value.trim();if(!title||!content){toast('내용과 요약을 입력해 주세요.');return;}n.title=title;n.content=content;n.edited=true;if(n.nodeKind!=='question')n.method=null;if(n.legacyDevelopmentPrompt){n.legacyDevelopmentPrompt=false;n.type='idea';n.origin='user';}n.evaluation=null;state.nodes.forEach(child=>{if(ancestors(child).some(parent=>parent.id===n.id))child.evaluation=null;});if(state.outline)state.outline.stale=true;render();openChat(n.id);toast('직접 수정한 내용을 저장했어요.');}
   function openOutline(){openModal('outline',true);renderOutline();focusModal();}
   function pinnedOutlineText(){
     sortPins();
@@ -1518,7 +1699,7 @@
     return state.mainOrder.map((mainId,index)=>{
       const main=getNode(mainId),picked=state.pins.map(getNode).filter(n=>n&&ownerMain(n)?.id===mainId);
       if(!picked.length)return '';
-      return '아이디어 '+(index+1)+' · '+main.title+'\n'+picked.map((n,i)=>(i+1)+'. '+(n.id===mainId?'중심 생각: ':'세부 생각: ')+(n.origin==='ai'&&!n.edited?String(n.content||n.title).split('\n\n')[0]:(n.content||n.title))).join('\n');
+      return '아이디어 '+(index+1)+' · '+main.title+'\n'+picked.map((n,i)=>(i+1)+'. '+(n.nodeKind==='main'?'중심 생각: ':n.nodeKind==='question'?'탐색 질문: ':'대화에서 정리한 생각: ')+(n.origin==='ai'&&!n.edited?String(n.content||n.title).split('\n\n')[0]:(n.content||n.title))).join('\n');
     }).filter(Boolean).join('\n\n');
   }
   function renderOutline(){
@@ -1533,12 +1714,13 @@
   function openPatchNotes(){
     openModal('patch-notes');
     ui('dialog').innerHTML=header('버전별 변경 기록','패치노트')+'<div class="wm-tab-content">'+
-      '<section class="wm-patch-version"><h3>1.4 · 현재 버전</h3><ul><li>두 시연 과제 중 하나를 선택하면 주제가 타이핑되고, 생각 펼치기를 눌러 시작</li><li>빈 지도를 우클릭해 메인 노드를 만들면 과제에 맞는 첫 생각이 타이핑됨</li><li>RST 관계를 활용한 앞·뒷문단 선택지, MAIKE·소크라테스식 검토 질문, 문제 재구성·대안 탐색·SCAMPER 방식의 확장 질문 제공</li><li>전개·검토·확장 질문마다 참고 문헌에서 응용한 질문 방식을 설명하고 원문 링크 제공; 지도 노드에는 짧은 출처를 연하게 표시하고 칸을 넓혀 읽기 쉽게 개선</li><li>사용자가 질문에 답하며 직접 생각을 발전시키는 대화 방식 적용</li><li>대화 메시지를 메인·서브 노드로 저장하거나 지도에 끌어 놓아 연결; 다시 끌면 기존 노드의 위치를 변경</li><li>대화·모은 생각 패널의 안쪽 세로 변으로 폭을, 아래 변으로 높이를 조절하고 크기를 저장</li><li>추후 수정할 노드 용어에 빨간 별표 표시</li></ul></section>'+
+      '<section class="wm-patch-version"><h3>1.5 · 최종 버전</h3><ul><li>메인·질문·대화 노드를 색·크기·형태·이름으로 구분</li><li>노드 클릭으로 해당 대화 열기; 메뉴의 핀·대화 열기 제거, 더블클릭 핀 유지</li><li>메인 또는 대화 노드를 확장해 질문 노드 생성, 질문의 대화를 거쳐 대화 노드 작성</li><li>사용자의 실제 답변을 나누어 확인·수정한 뒤 한 대화에서 여러 대화 노드 생성</li><li>질문·대화 노드를 다른 서브 노드 위로 끌어 앞에 끼우거나 뒤에 잇고, 같은 가지 안의 순서를 변경; 하위 연결·핀·대화 내용 유지</li><li>대화에서 검토·다른 아이디어 단축 버튼 제거, 질문에 대한 생각을 구체화하는 후속 질문 제공</li><li>대화창의 중복된 노드 제목·안내 문구·닫기 버튼을 없애고 대화 노드 만들기를 전송 옆으로 옮겨 대화 기록 공간을 넓힘</li><li>이전 작업 기록과 핀·대화를 새 노드 유형에 맞게 불러오기</li></ul></section>'+
+      '<section class="wm-patch-version"><h3>1.4 · 이전 버전</h3><ul><li>두 시연 과제 중 하나를 선택하면 주제가 타이핑되고, 생각 펼치기를 눌러 시작</li><li>빈 지도를 우클릭해 메인 노드를 만들면 과제에 맞는 첫 생각이 타이핑됨</li><li>RST 관계를 활용한 앞·뒷문단 선택지, MAIKE·소크라테스식 검토 질문, 문제 재구성·대안 탐색·SCAMPER 방식의 확장 질문 제공</li><li>전개·검토·확장 질문마다 참고 문헌에서 응용한 질문 방식을 설명하고 원문 링크 제공; 지도 노드에는 짧은 출처를 연하게 표시하고 칸을 넓혀 읽기 쉽게 개선</li><li>사용자가 질문에 답하며 직접 생각을 발전시키는 대화 방식 적용</li><li>대화 메시지를 메인·서브 노드로 저장하거나 지도에 끌어 놓아 연결; 다시 끌면 기존 노드의 위치를 변경</li><li>대화·모은 생각 패널의 안쪽 세로 변으로 폭을, 아래 변으로 높이를 조절하고 크기를 저장</li><li>추후 수정할 노드 용어에 빨간 별표 표시</li></ul></section>'+
       '<section class="wm-patch-version"><h3>1.3 · 이전 버전</h3><ul><li>시작 입력을 주제·아이디어·평가 기준 중심으로 수정하고 메인 노드를 아이디어로 표시</li><li>지도의 빈 곳 우클릭으로 메인 노드 생성, 드래그로 이동·연결</li><li>확장 개수 선택, 앞·뒷문단 이름 변경, 핀 안내, 메인 노드 클릭 안내</li><li>노드 내용의 요약 초안 생성과 직접 수정 지원</li><li>노드에 마우스를 올리면 양쪽 패널 표시, 지도 안내문과 불필요한 문구 제거</li><li>추후 수정할 검토·확장·앞문단·뒷문단과 시연용 질문에 빨간 별표 표시</li><li>새 메인 노드를 다른 아이디어 위·아래에 끼워 넣고 모든 메인 노드를 세로로 연결</li></ul></section>'+
       '<section class="wm-patch-version"><h3>1.2 · 이전 버전</h3><ul><li>선택 노드 메뉴와 안내 문구가 있던 줄 전체 제거</li><li>대화 창 표시 오류 수정 및 핀이 없어도 개요 창 열기 가능</li></ul></section>'+
       '<section class="wm-patch-version"><h3>1.1 · 이전 버전</h3><ul><li>대화 패널을 왼쪽, 모은 생각을 오른쪽에 배치하고 지도를 가운데에 유지</li><li>개요 정리를 수정 가능한 초안 대신 📌 노드의 문단별 텍스트 목록으로 변경</li><li>노드를 더블클릭하면 📌 채택과 해제가 전환되도록 추가</li><li>처음 입력·다른 주제로 시작 옆에 버전별 패치노트 창 추가</li></ul></section>'+
       '<section class="wm-patch-version"><h3>1.0 · 이전 버전</h3><ul><li>주제를 입력해 메인 노드와 생각 지도를 시작</li><li>확장으로 세부 생각을 만들고 전개로 앞뒤 문단 노드를 추가</li><li>노드별 대화와 생각 검토, 노드 직접 수정 기능 제공</li><li>📌로 활용할 생각을 모으고 순서를 관리</li><li>핀 목록을 바탕으로 수정 가능한 개요 초안을 생성</li><li>지도 이동·확대, 노드 메뉴와 메인 노드 순서 변경 지원</li></ul></section>'+
-      '</div><div class="wm-dialog-footer"><span class="wm-small">현재 수정은 1.4 변경 기록에 반영되었습니다.</span><button type="button" class="wm-btn wm-primary" data-action="close">닫기</button></div>';
+      '</div><div class="wm-dialog-footer"><span class="wm-small">1.5 최종 변경 기록입니다.</span><button type="button" class="wm-btn wm-primary" data-action="close">닫기</button></div>';
     focusModal();
   }
   // Hold a main paragraph for 420 ms, then move it between paragraph slots.
@@ -1550,6 +1732,7 @@
   }
   function consumeDragClick(event){
     if(event?.detail===0)return false; // Native keyboard activation remains available.
+    if(subDragClickSuppression&&Date.now()<subDragClickSuppression.until&&event.target.closest?.('.wm-node-main[data-action="node"]')?.dataset.id===subDragClickSuppression.id){event.preventDefault();event.stopPropagation();return true;}
     if(Date.now()>mainDragClickUntil)return false;
     mainDragClickUntil=0;event?.preventDefault?.();event?.stopPropagation?.();return true;
   }
@@ -1670,38 +1853,141 @@
     },true);
   }
 
+  function subDragActive(){return Boolean(subDragSession?.active);}
+  function cancelSubDrag(suppressClick=true){
+    const session=subDragSession;if(!session)return;
+    subDragSession=null;
+    if(session.active&&suppressClick)subDragClickSuppression={id:session.id,until:Date.now()+400};
+    try{ui('map').releasePointerCapture?.(session.pointerId);}catch(e){}
+    root.classList.remove('wm-sub-dragging');
+    root.querySelectorAll('.wm-sub-lifted,.wm-sub-drop-target,.wm-sub-drop-invalid').forEach(el=>el.classList.remove('wm-sub-lifted','wm-sub-drop-target','wm-sub-drop-invalid'));
+    const layer=ui('drag-layer');layer.innerHTML='';layer.hidden=true;
+  }
+  function activateSubDrag(session){
+    if(subDragSession!==session||modal||homeVisible||mainDragSession||manualDrag?.moved)return;
+    const node=getNode(session.id),p=positions[session.id];if(!node||!p)return;
+    session.active=true;session.ignoredIds=subTreeIds(node.id);
+    closeNodeMenu(false);drag=null;ui('map').classList.remove('wm-dragging');
+    root.classList.add('wm-sub-dragging');
+    root.querySelector('[data-node="'+node.id+'"]')?.classList.add('wm-sub-lifted');
+    const layer=ui('drag-layer');layer.innerHTML='';layer.hidden=false;layer.style.height=ui('map').clientHeight+'px';
+    const ghost=document.createElement('div');ghost.className='wm-drag-ghost wm-sub-drag-ghost';ghost.dataset.kind=node.nodeKind;
+    ghost.style.width=Math.max(150,Math.min(260,p.w*view.scale))+'px';ghost.style.height=Math.max(85,Math.min(145,p.h*view.scale))+'px';
+    const label=document.createElement('span');label.className='wm-drag-ghost-label';label.innerHTML=term(node.nodeKind==='question'?'질문 노드':'대화 노드')+' · 이동 중';
+    const title=document.createElement('span');title.className='wm-drag-ghost-title';title.textContent=node.title;ghost.append(label,title);
+    const slot=document.createElement('div');slot.className='wm-sub-drop-slot';slot.setAttribute('role','status');slot.setAttribute('aria-live','polite');slot.hidden=true;
+    layer.append(ghost,slot);session.ghost=ghost;session.slot=slot;
+    try{ui('map').setPointerCapture(session.pointerId);}catch(e){}
+  }
+  function placeSubDrag(session,event){
+    const map=ui('map'),rect=map.getBoundingClientRect(),sx=event.clientX-rect.left,sy=event.clientY-rect.top;
+    session.ghost.style.left=sx+'px';session.ghost.style.top=sy+'px';
+    root.querySelectorAll('.wm-sub-drop-target,.wm-sub-drop-invalid').forEach(el=>el.classList.remove('wm-sub-drop-target','wm-sub-drop-invalid'));
+    const candidates=state.nodes.filter(n=>n.role==='sub'&&n.id!==session.id).map(n=>{
+      const p=positions[n.id];if(!p)return null;
+      const dx=sx-(p.cx*view.scale+view.x),dy=sy-(p.cy*view.scale+view.y);
+      const halfW=p.w*view.scale/2,halfH=p.h*view.scale/2;
+      if(Math.abs(dx)>Math.max(halfW+22,35)||Math.abs(dy)>Math.max(halfH+22,32))return null;
+      return {id:n.id,p,dx,dy,score:Math.hypot(dx/Math.max(halfW,35),dy/Math.max(halfH,25))};
+    }).filter(Boolean).sort((a,b)=>a.score-b.score);
+    const nearest=candidates[0];session.targetId=nearest?.id||null;session.placement=null;session.issue=null;
+    if(!nearest){session.slot.hidden=true;return;}
+    const {id,p,dx,dy}=nearest,outward=dx*(p.side||1)/Math.max(35,p.w*view.scale/2);
+    const placement=outward<-.38?'insert':outward>.38?'continue':dy<0?'sibling-before':'sibling-after';
+    session.placement=placement;session.issue=subPlacementIssue(session.id,id,placement);
+    const target=root.querySelector('[data-node="'+id+'"]');target?.classList.add('wm-sub-drop-target');
+    if(session.issue)target?.classList.add('wm-sub-drop-invalid');
+    const labels={insert:'앞에 끼워 연결',continue:'뒤에 이어 붙이기','sibling-before':'같은 가지 위에 배치','sibling-after':'같은 가지 아래에 배치'};
+    const px=placement==='insert'||placement==='continue'?p.cx+(p.side||1)*(placement==='insert'?-1:1)*(p.w/2+38):p.cx;
+    const py=placement.startsWith('sibling')?p.cy+(placement==='sibling-before'?-1:1)*(p.h/2+32):p.cy-p.h/2-28;
+    const slot=session.slot;slot.hidden=false;slot.classList.toggle('wm-sub-drop-invalid',Boolean(session.issue));
+    slot.textContent=session.issue||labels[placement];
+    slot.style.left=Math.max(65,Math.min(map.clientWidth-65,px*view.scale+view.x))+'px';
+    slot.style.top=Math.max(22,Math.min(map.clientHeight-22,py*view.scale+view.y))+'px';
+  }
+  function initializeSubDrag(){
+    if(subDragInitialized)return;subDragInitialized=true;
+    root.addEventListener('pointerdown',event=>{
+      if(homeVisible||modal||menuId||mainDragSession||resizingPanel||event.isPrimary===false||(event.button!==undefined&&event.button!==0))return;
+      const button=event.target.closest?.('.wm-node-main[data-action="node"]'),node=getNode(button?.dataset.id);
+      if(node?.role!=='sub'||!ui('map').contains(button))return;
+      subDragSession={id:node.id,pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,active:false,targetId:null,placement:null,issue:null};
+    },true);
+    root.addEventListener('pointermove',event=>{
+      const session=subDragSession;if(!session||session.pointerId!==event.pointerId)return;
+      if(!session.active){if(Math.hypot(event.clientX-session.startX,event.clientY-session.startY)<9)return;activateSubDrag(session);}
+      if(!session.active)return;
+      event.preventDefault();event.stopPropagation();placeSubDrag(session,event);
+    },true);
+    root.addEventListener('pointerup',event=>{
+      const session=subDragSession;if(!session||session.pointerId!==event.pointerId)return;
+      if(!session.active){subDragSession=null;return;}
+      event.preventDefault();event.stopPropagation();
+      const {id,targetId,placement,issue}=session;cancelSubDrag();
+      if(issue){toast(issue);return;}
+      if(!targetId||!placement){toast('다른 서브 노드 위에 놓아 연결 위치를 선택해 주세요.');return;}
+      const result=moveSubNode(id,targetId,placement);
+      if(!result.ok){toast(result.reason);return;}
+      if(result.changed)toast(placement==='insert'?'기존 연결 사이에 노드를 끼워 넣었어요.':placement==='continue'?'다른 서브 노드 뒤에 이어 붙였어요.':'같은 가지에서 노드의 위치를 바꿨어요.');
+    },true);
+    root.addEventListener('pointercancel',event=>{if(subDragSession?.pointerId===event.pointerId)cancelSubDrag();},true);
+    root.addEventListener('pointerleave',event=>{if(event.target===root&&subDragSession&&!subDragSession.active)subDragSession=null;},true);
+    window.addEventListener('pointerup',event=>{if(subDragSession?.pointerId===event.pointerId)cancelSubDrag();});
+    window.addEventListener('pointercancel',event=>{if(subDragSession?.pointerId===event.pointerId)cancelSubDrag();});
+    root.addEventListener('lostpointercapture',event=>{if(subDragSession?.active&&subDragSession.pointerId===event.pointerId)cancelSubDrag();},true);
+    root.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&subDragSession?.active){event.preventDefault();event.stopImmediatePropagation();cancelSubDrag();return;}
+      if(!event.altKey||modal||homeVisible||!['ArrowUp','ArrowDown'].includes(event.key))return;
+      const button=event.target.closest?.('.wm-node-main[data-action="node"]'),node=getNode(button?.dataset.id);
+      if(node?.role!=='sub')return;
+      const siblings=siblingNodes(node),index=siblings.findIndex(n=>n.id===node.id),target=siblings[index+(event.key==='ArrowUp'?-1:1)];
+      if(!target)return;
+      event.preventDefault();const result=moveSubNode(node.id,target.id,event.key==='ArrowUp'?'sibling-before':'sibling-after');
+      if(!result.ok)toast(result.reason);
+    },true);
+  }
+
   root.addEventListener('dblclick',e=>{
     const node=e.target.closest('.wm-node-main[data-action="node"]');
     if(!node||!root.contains(node))return;
+    if(subDragClickSuppression?.id===node.dataset.id&&Date.now()<subDragClickSuppression.until){e.preventDefault();e.stopPropagation();return;}
+    clearTimeout(clickTimer);clickTimer=null;
     e.preventDefault();e.stopPropagation();togglePin(node.dataset.id);
   },true);
   root.addEventListener('click',e=>{
     if(consumeDragClick(e))return;
     const b=e.target.closest('[data-action]');if(!b||!root.contains(b))return;
     const a=b.dataset.action,id=b.dataset.id;
+    if(a!=='node'){clearTimeout(clickTimer);clickTimer=null;}
     if(a==='scenario')chooseScenario(b.dataset.scenario);
     else if(a==='resume')resume();else if(a==='home')beginHome();else if(a==='original')openOriginal();else if(a==='patch-notes')openPatchNotes();else if(a==='close')closeModal();
-    else if(a==='node'){openNodeMenu(id,{source:e.detail===0?'keyboard':'click',focus:e.detail===0});if(getNode(id)?.role==='main')toast(getNode(id).manualPosition?'이 노드를 다른 메인 노드 위쪽이나 아래쪽에 놓으면 세로 순서에 들어갑니다.':'메인 노드를 길게 누르면 위치를 옮길 수 있어요.');}
+    else if(a==='node'){
+      if(e.detail>1)return;
+      if(!getNode(id)||homeVisible)return;
+      openChat(id,'chat',{center:e.detail===0});
+      if(getNode(id)?.role==='main')toast(getNode(id).manualPosition?'이 노드를 다른 메인 노드 위쪽이나 아래쪽에 놓으면 세로 순서에 들어갑니다.':'메인 노드를 길게 누르면 위치를 옮길 수 있어요.');
+    }
     else if(a==='close-menu')dismissNodeMenu();
-    else if(a==='close-chat')closeChat();
     else if(a==='side-tab')showSideTab(b.dataset.tab);
     else if(a==='chat'||a==='source')openChat(id);
     else if(a==='review')openChat(id,'evaluation');
     else if(a==='expand-toggle')b.closest('.wm-expand-wrap')?.classList.toggle('wm-expand-open');
     else if(a==='expand')branch(id,b.dataset.count==='custom'?b.closest('.wm-expand-wrap').querySelector('input').value:b.dataset.count);
     else if(a==='develop')develop(id,b.dataset.direction);
-    else if(a==='choose-develop')chooseDevelop(+b.dataset.index);
+    else if(a==='choose-develop')chooseDevelop(+b.dataset.index);else if(a==='back-develop'&&developChoices){const previous=developChoices;closeModal(false);openDevelopChoices(previous.sourceId,previous.direction);}
     else if(a==='pin')togglePin(id);
     else if(a==='pin-up')movePin(id,-1);else if(a==='pin-down')movePin(id,1);
     else if(a==='zoom-in')zoom(1.18);else if(a==='zoom-out')zoom(1/1.18);else if(a==='fit')fit();else if(a==='center')centerNode();
     else if(a==='tab'){rememberDraft();chatTab=b.dataset.tab;renderChatPane();}
-    else if(a==='quick')send(b.dataset.text);else if(a==='save-idea')saveMessage(+b.dataset.index,true);else if(a==='save-message'||a==='save-message-sub')saveMessage(+b.dataset.index,false,'sub');else if(a==='save-message-main')saveMessage(+b.dataset.index,false,'main');
+    else if(a==='new-conversation')openConversationEditor(b.dataset.index===undefined?null:Number(b.dataset.index));
+    else if(a==='new-conversation-main')openConversationEditor(Number(b.dataset.index),'main');
+    else if(a==='save-idea')saveMessage(Number(b.dataset.index),true);
     else if(a==='new-main')openNewMain();else if(a==='summarize'){const form=ui('edit-form'),content=form.elements.content.value.trim();if(!content){toast('요약할 내용을 입력해 주세요.');return;}form.elements.summary.value=summaryDraft(content);form.elements.summary.focus();}
     else if(a==='edit')openEdit(id);else if(a==='outline')openOutline();else if(a==='generate-outline')generateOutline();else if(a==='confirm-outline')generateOutline(true);else if(a==='cancel-regenerate')ui('regenerate-confirm').hidden=true;else if(a==='copy-outline')copyOutline();
   });
-  root.addEventListener('submit',e=>{if(e.target===ui('start-form')){e.preventDefault();submitStart();}else if(e.target===ui('chat-form')){e.preventDefault();send(ui('chat-input').value);}else if(e.target===ui('edit-form')){e.preventDefault();saveEdit(e.target);}else if(e.target===ui('new-main-form')){e.preventDefault();saveNewMain(e.target);}});
+  root.addEventListener('submit',e=>{if(e.target===ui('start-form')){e.preventDefault();submitStart();}else if(e.target===ui('chat-form')){e.preventDefault();send(ui('chat-input').value);}else if(e.target===ui('edit-form')){e.preventDefault();saveEdit(e.target);}else if(e.target===ui('new-main-form')){e.preventDefault();saveNewMain(e.target);}else if(e.target===ui('conversation-form')){e.preventDefault();saveConversation(e.target);}else if(e.target===ui('develop-form')){e.preventDefault();saveDevelop(e.target);}});
   root.addEventListener('pointerdown',e=>{if(!e.target.closest('.wm-context-menu'))hideContextMenu();},true);
-  root.addEventListener('change',e=>{if(e.target===ui('chat-node-select'))switchChatNode(e.target.value);});
+  root.addEventListener('change',e=>{if(e.target===ui('chat-node-select'))switchChatNode(e.target.value);else if(e.target===ui('conversation-source'))changeConversationSource(Number(e.target.value));});
   root.addEventListener('input',e=>{if(e.isTrusted&&typing?.target===e.target)stopTyping();if(e.target===ui('topic-input')&&e.isTrusted){selectedScenario=null;root.querySelectorAll('[data-action="scenario"]').forEach(b=>b.setAttribute('aria-pressed','false'));ui('start-error').hidden=true;}if(e.target===ui('chat-input'))drafts[chatNodeId]=e.target.value;if(e.target.dataset.outlineField){const f=e.target.dataset.outlineField,index=e.target.dataset.outlineIndex;if(f==='name'){state.outline.name=e.target.value;state.documentTitle=e.target.value;}else state.outline.sections[+index][f]=e.target.value;state.outline.dirty=true;ui('outline-edit-status').textContent='직접 수정한 초안 · 자동 저장';save();}});
   root.addEventListener('keydown',e=>{
     if((e.target===ui('topic-input')||e.target===ui('chat-input'))&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(e.target===ui('topic-input'))submitStart();else send(e.target.value);}
@@ -1721,15 +2007,16 @@
   ui('map').addEventListener('pointermove',e=>{if(!drag)return;view.x=drag.vx+e.clientX-drag.x;view.y=drag.vy+e.clientY-drag.y;transform();});
   const endDrag=()=>{drag=null;ui('map').classList.remove('wm-dragging');};ui('map').addEventListener('pointerup',endDrag);ui('map').addEventListener('pointercancel',endDrag);
   ui('map').addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=ui('map').getBoundingClientRect();zoom(e.deltaY<0?1.08:1/1.08,e.clientX-r.left,e.clientY-r.top);},{passive:false});
-  new ResizeObserver(()=>{if(!state||homeVisible||modal||mainDragActive()||resizingPanel)return;closeNodeMenu(false);fit();}).observe(ui('map'));
+  new ResizeObserver(()=>{if(!state||homeVisible||modal||mainDragActive()||subDragActive()||resizingPanel)return;closeNodeMenu(false);fit();}).observe(ui('map'));
   initializeNodeHover();
   initializeMainDrag();
+  initializeSubDrag();
   initializeManualDrag();
   initializeMessageDragging();
   initializePanelResizing();
   applyPanelSizes();
   syncSidePanel();
-  root.__writingDemo={get state(){return state;},get menuId(){return menuId;},get chatNodeId(){return chatNodeId;},get sideTab(){return sideTab;},engine,start,resume,branch,expand:branch,develop,openNodeMenu,closeNodeMenu,dismissNodeMenu,nodeMenuPlacement,positionNodeMenu,openChat,switchChatNode,closeChat,showSideTab,send,saveMessage,togglePin,movePin,openOutline,generateOutline,closeModal,positions:()=>positions,nodeDimensions,valid,migrate,reorderMain,orderedNodes,sortPins,isShrunk,mainDragActive,mainDropBefore,cancelMainDrag};
+  root.__writingDemo={get state(){return state;},get menuId(){return menuId;},get chatNodeId(){return chatNodeId;},get sideTab(){return sideTab;},engine,start,resume,branch,expand:branch,develop,openNodeMenu,closeNodeMenu,dismissNodeMenu,nodeMenuPlacement,positionNodeMenu,openChat,switchChatNode,closeChat,showSideTab,send,saveMessage,togglePin,movePin,moveSubNode,subPlacementIssue,openOutline,generateOutline,closeModal,positions:()=>positions,nodeDimensions,valid,migrate,reorderMain,orderedNodes,sortPins,isShrunk,mainDragActive,mainDropBefore,cancelMainDrag,subDragActive,cancelSubDrag};
   })();
   </script>
 </div>
